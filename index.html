@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-b9BR5rLqo/hEaz2o2f5somacvtX0MLqc4K8V4e8nBbo='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self' blob: data:; connect-src 'self' data: blob: https://gtwxkyudwrmmynelifcc.supabase.co; worker-src 'self' blob:; manifest-src 'self'; frame-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-YQFLyXlOTPdZApp+9rooPAUhaPDA3hVBkobZenOzFLg='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self' blob: data:; connect-src 'self' data: blob: https://gtwxkyudwrmmynelifcc.supabase.co; worker-src 'self' blob:; manifest-src 'self'; frame-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
 <meta name="robots" content="noindex,nofollow">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>MK · Gestão</title>
@@ -351,6 +351,16 @@ details.card[open]>summary{margin-bottom:14px}
  .so1 main{padding-bottom:40px}
  .aviso.col{flex-direction:column;align-items:flex-start}
 }
+/* crítica 4 */
+.mini a .pill{align-self:center}
+details.mais{grid-column:1/-1}
+details.mais>summary{cursor:pointer;font-size:14px;font-weight:600;color:var(--mut);padding:6px 0;list-style:none}
+details.mais>summary::-webkit-details-marker{display:none}
+details.mais>summary::before{content:'+ '}
+details.mais[open]>summary::before{content:'− '}
+details.mais[open]>summary{margin-bottom:10px}
+.fim{justify-content:space-between;margin:0}
+.kpi.dk small{font-size:14px;font-weight:600;color:#e9e2d8}
 </style>
 </head>
 <body>
@@ -415,7 +425,7 @@ const NAV={obras:'Obras',clientes:'Clientes',orcamentos:'Orçamentos',financeiro
 const ETAPAS=[['orcamento','Orçamento'],['apresentacao','Apresentação do projeto'],['producao','Produção'],['instalacao','Instalação'],['entregue','Entregue']];
 const ENOME=Object.fromEntries([...ETAPAS,['perdido','Não fechou']]);
 const ECURTO={orcamento:'Orçamento',apresentacao:'Apresentação',producao:'Produção',instalacao:'Instalação',entregue:'Entregue',perdido:'Não fechou'};
-const OST={aguardando:'Aguardando aprovação',aprovado:'Aprovado',recusado:'Recusado'};
+const OST={aguardando:'Aguardando aprovação',aprovado:'Aprovado',recusado:'Recusado',substituido:'Trocado por versão nova'};
 const PAGS=['Pix','Dinheiro','Cartão de crédito','Cartão de débito','Boleto','Transferência'];
 
 /* ---------- nuvem (Supabase). Vazio = versão de teste, tudo fica no aparelho ---------- */
@@ -588,7 +598,7 @@ const totOrc=o=>o.itens.reduce((a,i)=>a+num(i.qtd)*num(i.val),0);
 const fotosDe=cid=>S.fotos.filter(f=>f.clienteId===cid).sort((a,b)=>b.t-a.t);
 const proxAniv=c=>{if(!c.nasc)return null;const y=+TODAY.slice(0,4);let d=y+'-'+c.nasc.slice(5);if(d<TODAY)d=(y+1)+'-'+c.nasc.slice(5);return d};
 const dias=(a,b)=>Math.round((new Date(b+'T12:00')-new Date(a+'T12:00'))/864e5);
-const prazo=o=>{if(!o.entrega)return'<span class="mut">sem data</span>';if(o.etapa==='entregue')return`<span class="mut">entregue ${fdc(o.entrega)}</span>`;const n=dias(TODAY,o.entrega);if(n<0)return`<span class="late">atrasada ${-n} dia${n<-1?'s':''}</span>`;if(n===0)return'<span class="late">entrega hoje</span>';if(n<=7)return`<span class="soon">${n===1?'amanhã':'em '+n+' dias'} · ${fdc(o.entrega)}</span>`;return fd(o.entrega)};
+const prazo=o=>{if(!o.entrega&&!o.entregueEm)return'<span class="mut">sem data</span>';if(o.etapa==='entregue')return`<span class="mut">entregue ${fdc(o.entregueEm||o.entrega)}</span>`;const n=dias(TODAY,o.entrega);if(n<0)return`<span class="late">atrasada ${-n} dia${n<-1?'s':''}</span>`;if(n===0)return'<span class="late">entrega hoje</span>';if(n<=7)return`<span class="soon">${n===1?'amanhã':'em '+n+' dias'} · ${fdc(o.entrega)}</span>`;return fd(o.entrega)};
 const bairro=e=>{const p=String(e||'').split(',').map(x=>x.trim()).filter(Boolean);const r=p.slice(1).filter(x=>!/^\d/.test(x));return r.length?r.slice(-2).join(', '):e||''};
 const comemor=()=>{const y=+TODAY.slice(0,4);const out=[];for(const a of[y,y+1]){const dom2=m=>{const d=new Date(a,m,1);return ds(new Date(a,m,1+((7-d.getDay())%7)+7))};out.push(['ano',a+'-01-01','Ano Novo'],['maes',dom2(4),'Dia das Mães'],['pais',dom2(7),'Dia dos Pais'],['cliente',a+'-09-15','Dia do Cliente'],['natal',a+'-12-25','Natal'])}return out.filter(x=>x[1]>=TODAY).sort((p,q)=>p[1]<q[1]?-1:1).slice(0,5)};
 const anivProx=(n=45)=>S.clientes.map(c=>({c,d:proxAniv(c)})).filter(x=>x.d&&dias(TODAY,x.d)<=n).sort((a,b)=>a.d<b.d?-1:1);
@@ -597,7 +607,9 @@ const msg=(k,c)=>(S.cfg.msgs[k]||'').replace(/\{nome\}/g,prim(c.nome));
 const condAuto=o=>{if(o.pent==null&&o.nparc==null)return'';const t=totOrc(o);const pc=Math.max(0,Math.min(100,num(o.pent)));const ent=o.entR!=null?Math.min(t,o.entR):Math.round(t*pc)/100,resto=Math.round((t-ent)*100)/100;const n=Math.max(0,Math.round(num(o.nparc)));
  if(pc>=100||resto<=0)return'À vista'+(t?` (${R(t)})`:'');
  const rs=n>=1?`em ${n}x de ${R(Math.round(resto/n*100)/100)}`:'na entrega';
- return pc>0?(o.entR!=null&&pc%1?`Entrada de ${R(ent)} e o restante ${rs}`:`Entrada de ${String(pc).replace('.',',')}% (${R(ent)}) e o restante ${rs}`):rs.charAt(0).toUpperCase()+rs.slice(1)};
+ return pc>0?(o.entR!=null?`Entrada de ${R(ent)} e o restante ${rs}`:`Entrada de ${String(pc).replace('.',',')}% (${R(ent)}) e o restante ${rs}`):rs.charAt(0).toUpperCase()+rs.slice(1)};
+const pentV=o=>o.pent==null?'':o.entR!=null?Math.round(o.pent):o.pent;
+const cprevH=(o,bloq)=>{const a=condAuto(o);if(!a)return bloq?'':'Preencha a entrada e as vezes para a condição sair pronta na proposta.';return'Sai na proposta: <b>'+esc(a)+'</b>'+(/\d+\s*%|\d+\s*(x\b|vezes|parcela)/i.test(o.cond||'')?'<br><span class="late">O texto em "Mais alguma condição" também fala de entrada ou parcelas e sai junto. Confira se bate.</span>':'')};
 const condTodo=o=>[condAuto(o),o.cond].filter(Boolean).join('. ');
 /* pagamentos de uma obra (ou do cliente, nos lançamentos antigos sem obra) */
 const finDe=(obraId,cid)=>{const l=S.fin.filter(f=>f.tipo==='r'&&f.obraId===obraId);return l.length?l:S.fin.filter(f=>f.tipo==='r'&&f.clienteId===cid&&!f.obraId)};
@@ -646,11 +658,9 @@ VIEWS.obras=()=>{
  const cob=gestor()?S.obras.filter(o=>o.etapa==='entregue').map(o=>({o,l:finDe(o.id,o.clienteId).filter(f=>!f.pago&&f.venc<=add(TODAY,7))})).filter(x=>x.l.length):[];
  if(gestor())setTimeout(avisaHoje,800);
  const eqEnt=gestor()?S.obras.filter(o=>o.etapa==='entregue'&&o.etPor&&o.etPor.v==='entregue'&&dias(o.etPor.dia,TODAY)<=3):[];
- const falt=P().telas.includes('ajustes')&&!localStorage.getItem(KEY+'-setup')?[!S.cfg.assin&&'Assine pela empresa: a assinatura sai pronta em toda proposta e contrato',![S.cfg.missao,S.cfg.visao,S.cfg.valores].some(x=>String(x||'').trim())&&'Escreva missão, visão e valores da MK'].filter(Boolean):[];
  const busca=base.length>10||st.q,filt=!EQ&&(st.filt||st.fe||st.ord!=='entrega');
  return{t:'Obras',sub:`${h<12?'Bom dia':h<18?'Boa tarde':'Boa noite'}, ${esc(prim(me.nome))}. ${resumo}.${anHj.length?` Aniversário hoje: <a href="#datas">${anHj.map(c=>esc(prim(c.nome))).join(', ')}</a>.`:''}`,tools:gestor()?`<a class="btn w" href="#orc/novo">+ Novo orçamento</a>`:'',h:`
  ${avisoLocal()}
- ${falt.length?`<div class="aviso col"><span><b>Antes da primeira proposta.</b> ${falt.join('. ')}.</span><span style="display:flex;gap:6px;flex-shrink:0"><a class="btn s" href="#ajustes">Abrir Ajustes</a><button class="btn s g" data-a="setupNao">Agora não</button></span></div>`:''}
  ${eqEnt.length?`<div class="aviso"><span><b>A equipe marcou como entregue:</b> ${eqEnt.map(o=>`<a href="#obra/${o.id}">${esc(prim(cli(o.clienteId).nome))}</a> (${esc(o.etPor.nome)}, ${o.etPor.dia===TODAY?'hoje':fdc(o.etPor.dia)})`).join(', ')}</span></div>`:''}
  ${cob.length?`<div class="aviso"><span><b>Obra entregue com parcela para cobrar:</b> ${cob.map(({o,l})=>`<a href="#obra/${o.id}">${esc(prim(cli(o.clienteId).nome))}</a> (${R(l.reduce((a,f)=>a+f.valor,0))})`).join(', ')}</span></div>`:''}
  <div class="bar"><div class="chips rol">${[['todas','Em andamento'],...ETAPAS.filter(([k])=>!(EQ&&['orcamento','apresentacao'].includes(k))).map(([k])=>[k,ECURTO[k]])].map(([k,n])=>`<button class="chip ${st.et===k?'on':''}" data-a="et" data-id="${k}" aria-pressed="${st.et===k}">${n}<b>${cnt(k)}</b></button>`).join('')}</div></div>
@@ -663,14 +673,14 @@ DET.obra=id=>{
  const orc=S.orcs.filter(x=>x.obraId===o.id).pop();const fs=fotosDe(c.id);
  const idx=ETAPAS.findIndex(([k])=>k===o.etapa);
  return{t:esc(c.nome),back:['#obras','Obras'],sub:`${esc(o.ambiente)} · ${ENOME[o.etapa]}`,tools:`${c.tel?`<a class="btn zap" href="${wa(c.tel)}" target="_blank" rel="noopener">${icon('zap')} WhatsApp</a>`:''}${gestor()?`<button class="btn" data-a="obraEd" data-id="${o.id}">Editar</button>`:''}`,h:`
- ${o.etapa==='perdido'?'<div class="aviso">Esse orçamento não fechou.</div>':`<div class="steps" role="group" aria-label="Status da obra">${ETAPAS.map(([k,n],i)=>`<button class="step ${i<idx?'feito':''} ${i===idx?'on':''}" data-a="etapa" data-id="${o.id}" data-v="${k}" aria-pressed="${i===idx}" ${!gestor()&&i!==idx+1?'disabled':''}><small>${i<idx?'Feito':i===idx?'Agora':'Passo '+(i+1)}</small><b>${n}</b></button>`).join('')}</div>${!gestor()&&idx<4?`<p class="mut" style="font-size:13.5px;margin:-8px 0 14px">Terminou esta etapa? Toque em <b>${ETAPAS[idx+1][1]}</b>.</p>`:''}`}
+ ${o.etapa==='perdido'?'<div class="aviso">Esse orçamento não fechou.</div>':`<div class="steps" role="group" aria-label="Status da obra">${ETAPAS.map(([k,n],i)=>`<button class="step ${i<idx?'feito':''} ${i===idx?'on':''}" data-a="etapa" data-id="${o.id}" data-v="${k}" aria-pressed="${i===idx}" ${!gestor()&&i>idx+1?'disabled':''}><small>${i<idx?'Feito':i===idx?'Agora':'Passo '+(i+1)}</small><b>${n}</b></button>`).join('')}</div>${!gestor()&&idx<4?`<p class="mut" style="font-size:13.5px;margin:-8px 0 14px">Terminou esta etapa? Toque em <b>${ETAPAS[idx+1][1]}</b>.</p>`:''}`}
  ${(()=>{const cFotos=`<div class="card"><div class="ch"><h2>Fotos das medidas</h2></div>
    <div class="fotos">${fs.map(f=>`<button class="ft" data-a="verFoto" data-id="${f.id}"><img data-foto="${f.id}" alt="${esc(f.legenda||'Foto')}"><span>${esc(f.legenda||'Sem legenda')}</span>${f.marcas.length?`<i>${f.marcas.length} medida${f.marcas.length>1?'s':''}</i>`:''}</button>`).join('')}<button class="addft" data-a="foto" data-id="${c.id}">${icon('cam','style="width:24px;height:24px"')}Tirar ou escolher foto</button></div></div>`;
   const cObs=o.obs?`<div class="card"><h2>Observações</h2><p style="margin:0;white-space:pre-wrap">${esc(o.obs)}</p></div>`:'';
   const ns=o.notas||[],nab=ns.filter(n=>!n.feito),nok=ns.filter(n=>n.feito).slice(-3);
   const cNotas=`<div class="card"><div class="ch"><h2>Pendências e anotações</h2>${nab.length?`<small class="late">${nab.length} em aberto</small>`:''}</div>
    ${ns.length?`<div class="mini">${[...nab,...nok].map(n=>`<div class="pgl ${n.feito?'feita':''}"><span><span style="white-space:pre-wrap">${esc(n.t)}</span><br><small class="mut">${esc(n.por)} · ${fdc(n.quando.slice(0,10))}${n.feito?' · resolvido':''}</small></span><button class="btn s ${n.feito?'g':''}" data-a="notaOk" data-id="${o.id}|${n.id}">${n.feito?'Reabrir':'Resolvido'}</button></div>`).join('')}</div>`:'<p class="mut" style="margin:0;font-size:14px">Faltou peça, parede fora de esquadro, pedido novo do cliente: anote aqui para todo mundo ver.</p>'}
-   <form data-f="nota" data-id="${o.id}" class="notaf"><textarea name="t" rows="1" placeholder="Ex.: faltou um puxador na gaveta da pia" aria-label="Nova anotação" required></textarea><button class="btn s" type="submit">Anotar</button></form></div>`;
+   <form data-f="nota" data-id="${o.id}" class="notaf"><textarea name="t" rows="2" placeholder="Ex.: faltou um puxador na gaveta da pia" aria-label="Nova anotação" required></textarea><button class="btn s" type="submit">Anotar</button></form></div>`;
   const cObra=`<div class="card"><h2>Obra</h2><dl class="kv">
    <dt>Entrega</dt><dd>${prazo(o)}</dd>
    <dt>Endereço</dt><dd>${esc(c.end||'não cadastrado')}${c.end?`<div class="acts" style="margin-top:6px"><a class="btn s" href="${maps(c.end)}" target="_blank" rel="noopener">${icon('pin')} Maps</a><a class="btn s" href="${waze(c.end)}" target="_blank" rel="noopener">Waze</a></div>`:''}</dd>
@@ -716,9 +726,11 @@ VIEWS.orcamentos=()=>{
  const q=norm(st.oq);
  const l=S.orcs.filter(o=>(st.os==='todos'||o.status===st.os)&&(!q||norm(cli(o.clienteId).nome+' '+o.titulo+' '+o.num).includes(q))).sort((a,b)=>a.data<b.data?1:-1);
  const cnt=k=>S.orcs.filter(o=>k==='todos'||o.status===k).length;
+ const semAss=P().telas.includes('ajustes')&&!S.cfg.assin&&!localStorage.getItem(KEY+'-setup');
  const parados=S.orcs.filter(o=>o.status==='aguardando'&&o.enviado&&dias(o.enviado,TODAY)>=5);
  return{t:'Orçamentos',sub:'Monte, mande e acompanhe a aprovação',tools:'<a class="btn w" href="#orc/novo">+ Novo orçamento</a>',h:`
  <div class="bar"><div class="chips">${[['aguardando','Aguardando aprovação'],['aprovado','Aprovados'],['recusado','Recusados'],['todos','Todos']].map(([k,n])=>`<button class="chip ${st.os===k?'on':''}" data-a="os" data-id="${k}" aria-pressed="${st.os===k}">${n}<b>${cnt(k)}</b></button>`).join('')}</div><span class="sp"></span><input type="search" id="oq" placeholder="Buscar cliente ou número" value="${esc(st.oq)}" aria-label="Buscar orçamento"></div>
+ ${semAss?`<div class="aviso"><span><b>Assine pela empresa em Ajustes:</b> a assinatura sai pronta em toda proposta e contrato.</span><span style="display:flex;gap:6px;flex-shrink:0"><a class="btn s" href="#ajustes">Assinar</a><button class="btn s g" data-a="setupNao">Agora não</button></span></div>`:''}
  ${parados.length?`<div class="aviso"><span><b>Sem resposta há mais de 5 dias:</b> ${parados.map(o=>`<a href="#orc/${o.id}">${esc(prim(cli(o.clienteId).nome))}</a>`).join(', ')}. Vale chamar de novo.</span></div>`:''}
  <div class="list">${l.map(o=>`<a class="row" href="#orc/${o.id}"><div><b>${esc(cli(o.clienteId).nome)}</b><small>${esc(o.num)} · ${esc(o.titulo)}${o.status==='aguardando'?segue(o):''}</small></div><small>${fd(o.data)}</small><div><span class="pill s-${o.status}">${OST[o.status]}</span></div><b style="font-size:15px">${R(totOrc(o))}</b><span class="go">›</span></a>`).join('')||'<p class="empty">Nenhum orçamento aqui</p>'}</div>`};
 };
@@ -733,24 +745,25 @@ DET.orc=(id,qs)=>{
  else{o=S.orcs.find(x=>x.id===id);if(!o)return null;st.rasc=null}
  const ob=o.obraId?S.obras.find(b=>b.id===o.obraId):null;
  const ent=o.id?(ob&&ob.entrega)||'':o.entrega||'';
- const bloq=o.status==='aprovado';
+ const bloq=['aprovado','substituido'].includes(o.status);
  const tr=(i,k)=>`<tr><td><input type="text" name="amb" value="${esc(i.amb)}" placeholder="Ambiente (ex.: Cozinha)" aria-label="Ambiente"></td><td><input type="text" name="desc" value="${esc(i.desc)}" placeholder="O que vai ser feito" aria-label="Descrição"></td><td data-l="Qtd."><input type="number" name="qtd" value="${esc(i.qtd)}" min="1" step="1" aria-label="Quantidade"></td><td data-l="Valor (R$)"><input type="text" inputmode="decimal" name="val" value="${i.val===''?'':esc(RV(num(i.val)))}" placeholder="0,00" aria-label="Valor"></td><td>${R(num(i.qtd)*num(i.val))}</td><td>${o.itens.length>1&&!bloq?`<button type="button" class="btn g s" data-a="itDel" data-id="${k}" aria-label="Tirar item">✕</button>`:''}</td></tr>`;
  const mats=(()=>{const cont={};S.orcs.filter(x=>x!==o).forEach(x=>x.materiais.forEach(m=>{cont[m]=(cont[m]||0)+1}));return Object.keys(cont).filter(m=>!o.materiais.includes(m)).sort((a,b)=>cont[b]-cont[a]).slice(0,8)})();
  const ult=S.orcs.filter(x=>x!==o&&x.materiais.length).sort((a,b)=>a.data<b.data?1:-1)[0];
  const abertas=!o.id&&o.clienteId?S.obras.filter(b=>b.clienteId===o.clienteId&&!['entregue','perdido'].includes(b.etapa)):[];
- return{t:o.id?`Orçamento ${esc(o.num)}`:'Novo orçamento',back:['#orcamentos','Orçamentos'],sub:o.id?`${esc(cli(o.clienteId).nome)} · <span class="pill s-${o.status}">${OST[o.status]}</span>`:st.rascRec?'Rascunho recuperado. <button class="btn g s" data-a="rascLimpa">Começar do zero</button>':'Preencha e salve. Depois é só gerar a proposta e mandar.',
- tools:o.id?(bloq?`<button class="btn p" data-a="docCont" data-id="${o.id}">${icon('doc')} Contrato</button><button class="btn" data-a="docProp" data-id="${o.id}">Ver proposta</button><button class="btn" data-a="mandar" data-id="${o.id}">${icon('zap')} Mandar proposta</button>`:`<button class="btn" data-a="docProp" data-id="${o.id}">${icon('doc')} Ver proposta</button><button class="btn zap" data-a="mandar" data-id="${o.id}">${icon('zap')} Mandar proposta</button>`)+`<button class="btn" data-a="duplicar" data-id="${o.id}">Usar como modelo</button>`:'',h:`
+ return{t:o.id?`Orçamento ${esc(o.num)}`:'Novo orçamento',back:['#orcamentos','Orçamentos'],sub:(o.id?`${esc(cli(o.clienteId).nome)} · <span class="pill s-${o.status}">${OST[o.status]}</span>`:st.rascRec?'Rascunho recuperado. <button class="btn g s" data-a="rascLimpa">Começar do zero</button>':'Preencha e salve. Depois é só mandar a proposta.')+(bloq||o.status==='substituido'?'':` <span class="autos" id="autos" role="status">${o.id?'· Salva sozinho enquanto você digita':''}</span>`),
+ tools:o.status==='substituido'?'':o.id?(bloq?`<button class="btn p" data-a="docCont" data-id="${o.id}">${icon('doc')} Contrato</button><button class="btn" data-a="mandar" data-id="${o.id}">${icon('zap')} Mandar proposta</button>`:`<button class="btn zap" data-a="mandar" data-id="${o.id}">${icon('zap')} Mandar proposta</button>`):'',h:`
  <form data-f="orc" class="stack" novalidate>
-  ${bloq?`<div class="aviso" style="margin:0"><span><b>Aprovado e travado.</b> Assim a proposta e o contrato batem com o que o cliente aprovou.</span><button type="button" class="btn s" data-a="novaVersao" data-id="${o.id}">Mudar o orçamento</button></div>`:''}
+  ${o.status==='aprovado'?`<div class="aviso" style="margin:0"><span><b>Aprovado.</b> Agora é o contrato, no botão lá em cima. A proposta e o contrato ficam travados como o cliente aprovou.</span><span style="display:flex;gap:6px;flex-shrink:0;flex-wrap:wrap">${o.obraId?`<a class="btn s" href="#obra/${o.obraId}">Ver a obra</a>`:''}<button type="button" class="btn s" data-a="novaVersao" data-id="${o.id}">Mudar o orçamento</button></span></div>`:''}${o.status==='substituido'?`<div class="aviso" style="margin:0"><span><b>Este orçamento foi trocado por uma versão nova.</b> As parcelas dele saíram do Financeiro.</span></div>`:''}
   ${o.id&&o.status==='aguardando'?(()=>{const v=valOrc(o);const n=o.enviado?dias(o.enviado,TODAY):0;const tel=cli(o.clienteId).tel;const tx=o.enviado?`Proposta mandada ${n?'há '+n+' dia'+(n>1?'s':''):'hoje'}`:'A proposta ainda não foi mandada';return`<div class="aviso" style="margin:0"><span><b>${tx}.</b> ${v?(v<TODAY?`A validade venceu em ${fd(v)}.`:`Vale até ${fd(v)}.`):''}</span>${o.enviado&&n>=3&&tel?`<a class="btn s" href="${wa(tel,chamarTx(o))}" target="_blank" rel="noopener">${icon('zap')} Chamar o cliente</a>`:''}</div>`})():''}
   <fieldset class="stack" ${bloq?'disabled':''}>
   <div class="card"><div class="fg">
    <label class="f">Cliente<select name="cli" required><option value="">Escolha o cliente</option>${S.clientes.slice().sort((a,b)=>a.nome.localeCompare(b.nome,'pt')).map(c=>`<option value="${c.id}" ${c.id===o.clienteId?'selected':''}>${esc(c.nome)}</option>`).join('')}</select>${bloq?'':'<button type="button" class="btn g s" data-a="cliNovo" data-id="orc" style="align-self:flex-start;padding-left:0">+ Cliente novo</button>'}</label>
    ${abertas.length?`<label class="f">Para qual obra?<select name="obra"><option value="">Uma obra nova</option>${abertas.map(b=>`<option value="${b.id}" ${b.id===o.obraId?'selected':''}>${esc(b.ambiente)} · ${ECURTO[b.etapa]}</option>`).join('')}</select></label>`:''}
-   <label class="f">Nome do orçamento<input type="text" name="titulo" value="${esc(o.titulo)}" placeholder="Ex.: Cozinha e lavanderia" required></label>
+   <label class="f">Nome do orçamento <small>opcional</small><input type="text" name="titulo" value="${esc(o.titulo)}" placeholder="Se ficar vazio, usa o nome dos ambientes"></label>
+   <details class="mais" ${ent?'open':''}><summary>Data, validade e previsão de entrega</summary><div class="fg">
    <label class="f">Data<input type="date" name="data" value="${esc(o.data)}"></label>
    <label class="f">Vale por quantos dias<input type="number" name="validade" value="${esc(o.validade)}" min="0"></label>
-   <label class="f">Previsão de entrega (opcional)<input type="date" name="entrega" value="${esc(ent)}"></label>
+   <label class="f">Previsão de entrega (opcional)<input type="date" name="entrega" value="${esc(ent)}"></label></div></details>
   </div></div>
   <div class="card"><h2>Serviços</h2>
    <table class="itens"><thead><tr><th>Ambiente</th><th>Descrição</th><th>Qtd.</th><th>Valor</th><th style="text-align:right">Subtotal</th><th></th></tr></thead><tbody>${o.itens.map(tr).join('')}</tbody></table>
@@ -758,8 +771,8 @@ DET.orc=(id,qs)=>{
   <div class="g2">
    <div class="card"><h2>Materiais</h2><label class="f">Um por linha, sai na proposta sem preço<textarea name="materiais" rows="5" placeholder="MDF 15 mm Branco TX&#10;MDF 15 mm Freijó">${esc(o.materiais.join('\n'))}</textarea></label>${bloq?'':`${mats.length?`<div class="chips mats" aria-label="Materiais já usados">${mats.map(m=>`<button type="button" class="chip" data-a="matAdd" data-id="${esc(m)}">+ ${esc(m)}</button>`).join('')}</div>`:''}${ult&&!o.materiais.length?`<button type="button" class="btn g s" data-a="matUlt" data-id="${ult.id}" style="padding-left:0;margin-top:6px">Copiar do orçamento ${esc(ult.num)}</button>`:''}`}</div>
    <div class="card"><h2>Pagamento</h2><div class="cks">${PAGS.map(p=>`<label><input type="checkbox" name="pag" value="${p}" ${o.pagamento.includes(p)?'checked':''}>${p}</label>`).join('')}</div>
-    <div class="fg" style="margin-top:12px"><label class="f">Entrada (%)<input type="number" name="pent" value="${esc(o.pent??'')}" min="0" max="100" placeholder="ex.: 40"></label><label class="f">Restante em quantas vezes<input type="number" name="nparc" value="${esc(o.nparc??'')}" min="0" max="36" placeholder="ex.: 4"></label></div>
-    <p class="cprev" id="condprev">${condAuto(o)?'Sai na proposta: <b>'+esc(condAuto(o))+'</b>':'Preencha a entrada e as vezes para a condição sair pronta na proposta.'}</p>
+    <div class="fg" style="margin-top:12px"><label class="f">Entrada (%)<input type="number" name="pent" value="${esc(pentV(o))}" min="0" max="100" placeholder="ex.: 40"></label><label class="f">Restante em quantas vezes<input type="number" name="nparc" value="${esc(o.nparc??'')}" min="0" max="36" placeholder="ex.: 4"></label></div>
+    ${cprevH(o,bloq)?`<p class="cprev" id="condprev">${cprevH(o,bloq)}</p>`:''}
     <label class="f" style="margin-top:12px">Mais alguma condição (opcional)<input type="text" name="cond" value="${esc(o.cond)}" placeholder="Ex.: restante pago na entrega dos móveis"></label>
     <label class="f" style="margin-top:12px">Observações<textarea name="obs" rows="2" placeholder="Aparece no fim do orçamento">${esc(o.obs)}</textarea></label></div>
   </div>
@@ -770,28 +783,29 @@ DET.orc=(id,qs)=>{
    ${o.id?'':'<button class="btn p" type="submit">Salvar</button>'}
    ${o.id&&o.status==='aguardando'?`<button type="button" class="btn w" data-a="aprovar" data-id="${o.id}">Cliente aprovou</button><button type="button" class="btn g bad" data-a="recusar" data-id="${o.id}">Não fechou</button>`:''}
    ${o.id&&o.status==='recusado'?`<button type="button" class="btn" data-a="reabrir" data-id="${o.id}">Reabrir</button>`:''}
-   <span class="autos" id="autos" role="status">${o.id?'Salva sozinho enquanto você digita':''}</span><span class="sp"></span>${o.id?`<button type="button" class="btn g bad s" data-a="orcDel" data-id="${o.id}">Apagar</button>`:''}
   </div>`}
+  ${o.id?`<div class="acts fim"><button type="button" class="btn g s" data-a="duplicar" data-id="${o.id}">Usar como modelo</button>${bloq?'':`<button type="button" class="btn g bad s" data-a="orcDel" data-id="${o.id}">Apagar orçamento</button>`}</div>`:''}
  </form>`};
 };
+const tituloAuto=o=>o.titulo||o.itens.map(i=>i.amb).filter(Boolean).join(' e ')||'Orçamento';
 const lerOrc=(o,fd)=>{
  o.clienteId=fd.get('cli')||'';o.titulo=String(fd.get('titulo')||'').trim();o.data=fd.get('data')||TODAY;o.validade=num(fd.get('validade'));o.entrega=fd.get('entrega')||'';
  const a=fd.getAll('amb'),d=fd.getAll('desc'),q=fd.getAll('qtd'),v=fd.getAll('val');
  o.itens=a.map((x,i)=>({amb:String(x).trim(),desc:String(d[i]).trim(),qtd:num(q[i])||1,val:v[i]===''?'':num(v[i])}));
  o.materiais=String(fd.get('materiais')||'').split('\n').map(x=>x.trim()).filter(Boolean);
  o.pagamento=fd.getAll('pag');o.cond=String(fd.get('cond')||'').trim();o.obs=String(fd.get('obs')||'').trim();
- o.entR=null;o.pent=fd.get('pent')===''||fd.get('pent')==null?null:num(fd.get('pent'));o.nparc=fd.get('nparc')===''||fd.get('nparc')==null?null:num(fd.get('nparc'));
+ if(String(fd.get('pent')??'')!==String(pentV(o)))o.entR=null;o.pent=fd.get('pent')===''||fd.get('pent')==null?null:num(fd.get('pent'));o.nparc=fd.get('nparc')===''||fd.get('nparc')==null?null:num(fd.get('nparc'));
  if(!o.id){if(fd.has('obra'))o.obraId=fd.get('obra')||null;if(o.obraId&&!S.obras.some(b=>b.id===o.obraId&&b.clienteId===o.clienteId))o.obraId=null}
 };
 const aplicarObra=o=>{const b=S.obras.find(x=>x.id===o.obraId);if(b){b.clienteId=o.clienteId;if(b.etapa==='orcamento'){b.ambiente=o.titulo;if(o.status!=='aprovado')b.valor=totOrc(o)}b.entrega=o.entrega||b.entrega}delete o.entrega};
-const autoOrc=()=>{clearTimeout(st.ta);const sp=$('#autos');if(sp)sp.textContent='';st.ta=setTimeout(()=>{const f=$('form[data-f=orc]');if(!f)return;const o=orcAtual();if(!o||o.status==='aprovado')return;const fd=new FormData(f);if(o.id){if(!fd.get('cli')||!String(fd.get('titulo')||'').trim()){const s3=$('#autos');const nm=!fd.get('cli')?'cli':'titulo';const i=$(`form [name=${nm}]`);if(i)i.classList.add('inv');if(s3){s3.textContent=nm==='cli'?'Não salvou: escolha o cliente':'Não salvou: falta o nome do orçamento';s3.classList.add('err')}return}lerOrc(o,fd);aplicarObra(o);save()}else{lerOrc(o,fd);try{localStorage.setItem(KEY+'-rasc',JSON.stringify(o))}catch(x){}}const s2=$('#autos');if(s2){s2.textContent=o.id?'Alterações salvas':'Rascunho guardado';s2.classList.remove('err')}const cp=$('#condprev');if(cp)cp.innerHTML=condAuto(o)?'Sai na proposta: <b>'+esc(condAuto(o))+'</b>':'Preencha a entrada e as vezes para a condição sair pronta na proposta.'},700)};
+const autoOrc=()=>{clearTimeout(st.ta);const sp=$('#autos');if(sp)sp.textContent='';st.ta=setTimeout(()=>{const f=$('form[data-f=orc]');if(!f)return;const o=orcAtual();if(!o||o.status==='aprovado')return;const fd=new FormData(f);if(o.id){if(!fd.get('cli')){const s3=$('#autos');const i=$('form [name=cli]');if(i)i.classList.add('inv');if(s3){s3.textContent='· Não salvou: escolha o cliente';s3.classList.add('err')}return}lerOrc(o,fd);if(!o.titulo)o.titulo=tituloAuto(o);aplicarObra(o);save()}else{lerOrc(o,fd);try{localStorage.setItem(KEY+'-rasc',JSON.stringify(o))}catch(x){}}const s2=$('#autos');if(s2){s2.textContent=o.id?'· Alterações salvas':'· Rascunho guardado';s2.classList.remove('err')}const cp=$('#condprev');if(cp)cp.innerHTML=cprevH(o,false)},700)};
 const erroCampo=(nome,m)=>{$$('.ferr').forEach(x=>x.remove());$$('.inv').forEach(x=>x.classList.remove('inv'));const i=$(`form [name=${nome}]`);if(!i){toast(m);return}i.classList.add('inv');const p=document.createElement('span');p.className='ferr';p.setAttribute('role','alert');p.textContent=m;(i.closest('label')||i.parentNode).appendChild(p);i.focus();i.scrollIntoView({block:'center'})};
 
 VIEWS.financeiro=()=>{
  const m=st.fm;const doMes=S.fin.filter(f=>f.venc.slice(0,7)===m);
  const ent=doMes.filter(f=>f.tipo==='r'&&f.pago).reduce((a,f)=>a+f.valor,0),sai=doMes.filter(f=>f.tipo==='d'&&f.pago).reduce((a,f)=>a+f.valor,0);
  const atr=S.fin.filter(f=>f.tipo==='r'&&!f.pago&&f.venc<TODAY);
- const linha=f=>{const c=f.clienteId?S.clientes.find(x=>x.id===f.clienteId):null;const ob=f.obraId?S.obras.find(b=>b.id===f.obraId):null;const late=!f.pago&&f.venc<TODAY;const vb=f.tipo==='r'?['Recebi','Recebido']:['Paguei','Pago'];return`<div class="fl ${f.pago?'pago':''}"><div><b>${esc(f.desc)}</b>${c?`<small class="fcl"><a href="#cliente/${c.id}">${esc(c.nome)}</a>${ob?' · '+esc(ob.ambiente):''}</small>`:''}</div><small class="${late?'late':'mut'}">${late?'venceu ':''}${fdc(f.venc)}</small><b style="text-align:right">${R(f.valor)}</b><span class="fa">${f.tipo==='r'&&!f.pago&&c&&c.tel&&f.venc<=add(TODAY,5)?`<a class="btn s" data-a="nada" href="${wa(c.tel,cobrarTx(c,f))}" target="_blank" rel="noopener">Cobrar</a>`:''}<button class="btn s rc ${f.pago?'feito':''}" data-a="pago" data-id="${f.id}" aria-pressed="${f.pago}">${f.pago?'✓ '+vb[1]:vb[0]}</button><button class="btn s g" data-a="finEd" data-id="${f.id}" aria-label="Editar conta">${icon('pen','style="width:16px;height:16px"')}</button></span></div>`};
+ const linha=f=>{const c=f.clienteId?S.clientes.find(x=>x.id===f.clienteId):null;const ob=f.obraId?S.obras.find(b=>b.id===f.obraId):null;const late=!f.pago&&f.venc<TODAY;const vb=f.tipo==='r'?['Recebi','Recebido']:['Paguei','Pago'];return`<div class="fl ${f.pago?'pago':''}"><div><b>${esc(c&&String(f.desc).includes(' · ')?String(f.desc).split(' · ').slice(1).join(' · '):f.desc)}</b>${c?`<small class="fcl"><a href="#cliente/${c.id}">${esc(c.nome)}</a>${ob?' · '+esc(ob.ambiente):''}</small>`:''}</div><small class="${late?'late':'mut'}">${late?'venceu ':''}${fdc(f.venc)}</small><b style="text-align:right">${R(f.valor)}</b><span class="fa">${f.tipo==='r'&&!f.pago&&c&&c.tel&&f.venc<=add(TODAY,5)?`<a class="btn s" data-a="nada" href="${wa(c.tel,cobrarTx(c,f))}" target="_blank" rel="noopener">Cobrar</a>`:''}<button class="btn s rc ${f.pago?'feito':''}" data-a="pago" data-id="${f.id}" aria-pressed="${f.pago}">${f.pago?'✓ '+vb[1]:vb[0]}</button><button class="btn s g" data-a="finEd" data-id="${f.id}" aria-label="Editar conta">${icon('pen','style="width:16px;height:16px"')}</button></span></div>`};
  const fq=norm(st.fq||'');const achou=fq?S.fin.filter(f=>norm(f.desc+' '+(f.clienteId?cli(f.clienteId).nome:'')).includes(fq)).sort((a,b)=>(a.pago-b.pago)||(a.venc<b.venc?1:-1)):[];
  const busca=`<div class="bar"><input type="search" id="fq" placeholder="Buscar conta ou cliente" value="${esc(st.fq||'')}" aria-label="Buscar conta"></div>`;
  const falta=doMes.filter(f=>f.tipo==='r'&&!f.pago).reduce((a,f)=>a+f.valor,0);
@@ -801,7 +815,7 @@ VIEWS.financeiro=()=>{
  ${atr.length?`<div class="aviso"><span><b>${atr.length} parcela${atr.length>1?'s':''} de cliente vencida${atr.length>1?'s':''}</b>, total de ${R(atr.reduce((a,f)=>a+f.valor,0))}: ${atr.map(f=>esc(prim(cli(f.clienteId).nome))+' ('+fdc(f.venc)+')').join(', ')}.</span>${atr.some(f=>f.venc.slice(0,7)!==m)?`<button class="btn s" data-a="mesIr" data-id="${atr.map(f=>f.venc).sort()[0].slice(0,7)}">Ver a mais antiga</button>`:''}</div>`:''}
  ${busca}${fq?`<div class="card" style="padding:0"><div class="ch" style="padding:16px 16px 0"><h2>Resultado da busca</h2><small class="mut">${achou.length} conta${achou.length===1?'':'s'}</small></div><div>${achou.map(linha).join('')||'<p class="empty">Nada encontrado</p>'}</div></div>`:`
  <div class="bar"><button class="btn" data-a="mes" data-id="-1" aria-label="Mês anterior">←</button><h2 style="min-width:150px;text-align:center;text-transform:capitalize">${MES[mm-1]} ${y}</h2><button class="btn" data-a="mes" data-id="1" aria-label="Próximo mês">→</button></div>
- <div class="kpis"><div class="kpi"><span>Entrou</span><b>${R(ent)}</b><small>falta receber ${R(falta)}</small></div><div class="kpi"><span>Saiu</span><b>${R(sai)}</b><small>falta pagar ${R(doMes.filter(f=>f.tipo==='d'&&!f.pago).reduce((a,f)=>a+f.valor,0))}</small></div><div class="kpi dk"><span>Saldo do mês</span><b class="${ent-sai<0?'neg':''}">${R(ent-sai)}</b><small>se tudo for pago: ${R(ent-sai+falta-faltaP)}</small></div></div>
+ <div class="kpis"><div class="kpi"><span>Entrou</span><b>${R(ent)}</b><small>falta receber ${R(falta)}</small></div><div class="kpi"><span>Saiu</span><b>${R(sai)}</b><small>falta pagar ${R(doMes.filter(f=>f.tipo==='d'&&!f.pago).reduce((a,f)=>a+f.valor,0))}</small></div><div class="kpi dk"><span>Saldo do mês</span><b class="${ent-sai<0&&ent-sai+falta-faltaP<0?'neg':''}">${R(ent-sai)}</b><small>se tudo for pago: ${R(ent-sai+falta-faltaP)}</small></div></div>
  <p class="kpil">Falta receber <b>${R(falta)}</b> · Falta pagar <b>${R(faltaP)}</b></p>
  <div class="g2"><div class="card" style="padding:0"><div class="ch" style="padding:16px 16px 0"><h2>A receber</h2><small class="mut">${R(rec.filter(f=>!f.pago).reduce((a,f)=>a+f.valor,0))} em aberto</small></div><div>${rec.map(linha).join('')||'<p class="empty">Nada neste mês</p>'}</div></div>
  <div class="card" style="padding:0"><div class="ch" style="padding:16px 16px 0"><h2>A pagar</h2><small class="mut">${R(pag.filter(f=>!f.pago).reduce((a,f)=>a+f.valor,0))} em aberto</small></div><div>${pag.map(linha).join('')||'<p class="empty">Nada neste mês</p>'}</div></div></div>`}`};
@@ -834,7 +848,7 @@ VIEWS.datas=()=>{
 
 VIEWS.ajustes=()=>{
  const c=S.cfg;const M=[['aniv','Aniversário'],['natal','Natal'],['ano','Ano Novo'],['maes','Dia das Mães'],['pais','Dia dos Pais'],['cliente','Dia do Cliente']];
- return{t:'Ajustes',sub:'Dados que aparecem na proposta, no contrato e nas mensagens',h:`
+ return{t:'Ajustes',sub:'Dados que aparecem na proposta, no contrato e nas mensagens. <span class="autos" id="cfgs" role="status">Salva sozinho.</span>',h:`
  <form data-f="cfg" class="stack">
   <div class="card" ${c.assin?'':'style="border-color:var(--wood)"'}><h2>Assinatura da empresa</h2>
    <div class="ch" style="margin:0 0 8px"><span class="mut" style="font-size:14px">${c.assin?'Assine uma vez e ela já sai pronta em toda proposta e contrato.':'<b style="color:var(--ink)">Ainda sem assinatura.</b> Assine uma vez e ela já sai pronta em toda proposta e contrato.'}</span><button type="button" class="btn s ${c.assin?'':'p'}" data-a="assinEmp">${icon('pen')} ${c.assin?'Refazer':'Assinar'}</button></div>
@@ -870,7 +884,6 @@ VIEWS.ajustes=()=>{
    <textarea name="contrato" rows="16" style="font-family:ui-monospace,Consolas,monospace;font-size:13px">${esc(c.contrato)}</textarea></div>
   </div></details>
   <div class="card"><h2>Backup</h2><p class="mut" style="margin:-6px 0 12px;font-size:14px">${NV?'Os dados ficam guardados na nuvem e aparecem em todos os aparelhos. Se quiser, baixe uma cópia de vez em quando.':'Enquanto os dados ficam só neste aparelho, baixe um backup de vez em quando. Para trocar de aparelho, baixe aqui e restaure no novo.'} ${c.backup?'Última cópia em '+fd(c.backup)+'.':''}</p><div class="acts" style="margin:0"><button type="button" class="btn" data-a="backup">Baixar backup</button><button type="button" class="btn g" data-a="restaurar">Restaurar de um arquivo</button></div></div>
-  <div class="bar sbar"><button class="btn p" type="submit">Salvar ajustes</button></div>
  </form>`};
 };
 
@@ -931,11 +944,11 @@ function fotoModal(){
  const lns=f.marcas.filter(m=>m.x2!=null).map(m=>lin(m,{x:m.x2,y:m.y2})).join('')+(st.fv.pt&&st.fv.p2?lin(st.fv.pt,st.fv.p2):'');
  const pts=f.marcas.filter(m=>m.x2!=null).map(m=>`<span class="pt" style="left:${m.x}%;top:${m.y}%"></span><span class="pt" style="left:${m.x2}%;top:${m.y2}%"></span>`).join('')+(st.fv.pt?`<span class="pt nv" style="left:${st.fv.pt.x}%;top:${st.fv.pt.y}%"></span>`:'')+(st.fv.p2?`<span class="pt nv" style="left:${st.fv.p2.x}%;top:${st.fv.p2.y}%"></span>`:'');
  const meio=m=>m.x2!=null?{x:(m.x+m.x2)/2,y:(m.y+m.y2)/2}:m;
- modal(`<h2>${esc(f.legenda||'Foto')}</h2>
+ modal(`<h2>${esc(f.legenda||'Foto')}</h2>${st.fv.add&&!st.fv.pt?'<p class="dica mut" style="margin:-4px 0 8px">Toque na foto onde começa a medida.</p>':''}
  <div style="text-align:center"><div class="fv ${st.fv.add?'add':''}" id="fv"><img data-foto="${f.id}" alt="${esc(f.legenda||'Foto')}" id="fvi">${lns?`<svg class="ln" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">${lns}</svg>`:''}${pts}${f.marcas.map((m,i)=>`<span class="mk" style="left:${meio(m).x}%;top:${meio(m).y}%">${esc(m.t)}${st.fv.add&&meu(m)?`<button type="button" data-a="mkDel" data-id="${i}" aria-label="Tirar medida ${esc(m.t)}">✕</button>`:''}</span>`).join('')}</div></div>
  ${st.fv.pt?`<form data-f="mk" class="fvb" style="flex-direction:row"><input type="text" name="t" value="${esc(st.fv.txt||'')}" placeholder="Medida (ex.: 2,40 m)" required style="max-width:240px" aria-label="Medida"><button class="btn p" type="submit">Pôr na foto</button><button type="button" class="btn g" data-a="mkCancel">Cancelar</button></form><p class="dica mut">${st.fv.p2?'Linha marcada de ponta a ponta. Escreva a medida e toque em Pôr na foto. Para mudar o fim, toque de novo na foto.':'Para medir de ponta a ponta, toque agora no outro lado. Ou escreva já para marcar só um ponto.'}</p>`:
- `<div class="fvb"><button type="button" class="btn ${st.fv.add?'w':''}" data-a="mkModo">${st.fv.add?'Toque onde começa a medida · Pronto':'Marcar medida'}</button><span class="mut" style="font-size:13.5px">${fd(ds(f.t))}</span><span style="flex:1"></span>${pode?`<button type="button" class="btn g bad s" data-a="fotoDel" data-id="${f.id}">Apagar foto</button>`:''}</div>
- <form data-f="leg" class="fvb" style="flex-direction:row"><input type="text" name="leg" value="${esc(f.legenda)}" placeholder="Legenda (ex.: parede da pia)" style="max-width:340px"><button class="btn s" type="submit">Salvar legenda</button></form>`}`,true);
+ `<div class="fvb"><button type="button" class="btn ${st.fv.add?'w':''}" data-a="mkModo">${st.fv.add?'Pronto':'Marcar medida'}</button><span class="mut" style="font-size:13.5px">${fd(ds(f.t))}</span><span style="flex:1"></span></div>
+ <form data-f="leg" class="fvb" style="flex-direction:row"><input type="text" name="leg" value="${esc(f.legenda)}" placeholder="Legenda (ex.: parede da pia)" style="max-width:340px"><button class="btn s" type="submit">Salvar legenda</button></form>${pode?`<button type="button" class="btn g bad s" style="margin-top:14px" data-a="fotoDel" data-id="${f.id}">Apagar foto</button>`:''}`}`,true);
  hidratar();
  if(st.fv.pt){const i=$('#box input[name=t]');i&&i.focus()}
 }
@@ -984,7 +997,7 @@ function docProposta(o,mandar){
  st.pdf=mandar?{nome:`Proposta ${o.num} - ${c.nome}.pdf`.replace(/[\\/:*?"<>|]/g,''),tx:zapTx,tel:c.tel,arq:null,p:null,oid:o.id}:null;
  const extra=mandar?(PODE?`<button class="btn s zap" data-a="pdfEnviar" id="pdfb" data-r="${esc(icon('zap'))} Enviar PDF" disabled>Preparando PDF...</button>`:`<button class="btn s" data-a="pdfBaixar" id="pdfb" data-r="1. Baixar PDF" disabled>Preparando PDF...</button>${c.tel?`<a class="btn s zap" href="${wa(c.tel,zapTx)}" target="_blank" rel="noopener" data-a="enviou">${icon('zap')} 2. WhatsApp</a>`:''}`):'';
  const falta=[['missão',cf.missao],['visão',cf.visao],['valores',cf.valores]].filter(x=>!x[1].trim()).map(x=>x[0]);
- const nota=falta.length&&me.papel!=='adm'?`Faltam ${falta.join(', ')} em Ajustes. Preencha para aparecer na página "Quem somos".`:'';
+ const nota=falta.length&&me.papel==='m8'?`Faltam ${falta.join(', ')} em Ajustes. Preencha para aparecer na página "Quem somos".`:'';
  const mvv=[['Missão',cf.missao],['Visão',cf.visao],['Valores',cf.valores]].filter(x=>x[1].trim());
  const val=o.validade?add(o.data,o.validade):'';
  abrirDoc(`Proposta ${o.num} · ${c.nome}`,`
@@ -997,7 +1010,7 @@ function docProposta(o,mandar){
   <div class="k" style="margin-top:6mm">Trabalhos entregues</div><div class="gal">${galSel().map(galImg).join('')}</div>${rod(o)}</section>
  <section class="pg pin" style="padding-bottom:26mm"><div class="k">Orçamento ${esc(o.num)}</div><h2>${esc(o.titulo)}</h2>
   <div class="cols" style="margin-bottom:4mm"><div><span class="mut">Cliente</span><br><b>${esc(c.nome)}</b><br>${esc(c.tel)}</div><div><span class="mut">Endereço da obra</span><br>${esc(c.end||'a combinar')}</div></div>
-  <table class="tb"><thead><tr><th>Ambiente</th><th>Descrição</th><th>Qtd.</th><th>Valor</th></tr></thead><tbody>${o.itens.filter(i=>i.amb||i.desc).map(i=>`<tr><td><b>${esc(i.amb)}</b></td><td>${esc(i.desc)}</td><td>${esc(i.qtd)}</td><td>${R(num(i.qtd)*num(i.val))}</td></tr>`).join('')}</tbody></table>
+  ${(()=>{const q1=o.itens.every(i=>num(i.qtd)<=1);return`<table class="tb"><thead><tr><th>Ambiente</th><th>Descrição</th>${q1?'':'<th>Qtd.</th>'}<th>Valor</th></tr></thead><tbody>${o.itens.filter(i=>i.amb||i.desc).map(i=>`<tr><td><b>${esc(i.amb)}</b></td><td>${esc(i.desc)}</td>${q1?'':`<td>${esc(i.qtd)}</td>`}<td>${R(num(i.qtd)*num(i.val))}</td></tr>`).join('')}</tbody></table>`})()}
   <div class="tt"><span>Total</span><b>${R(tot)}</b></div>
   <div class="cols"><div>${o.materiais.length?`<b>Materiais</b><ul style="margin:2mm 0 0;padding-left:5mm">${o.materiais.map(m=>`<li>${esc(m)}</li>`).join('')}</ul>`:''}</div>
   <div><b>Pagamento</b><p style="margin:2mm 0 0">${[condAuto(o),o.cond].filter(Boolean).map(esc).join('<br>')||'a combinar'}${o.pagamento.length?`<br><span class="mut">Aceitamos ${esc(o.pagamento.join(', '))}</span>`:''}</p>${val?`<p style="margin:3mm 0 0"><b>Validade</b><br>até ${fd(val)}</p>`:''}</div></div>
@@ -1011,7 +1024,7 @@ function docContrato(o){
  const corpo=esc(cf.contrato.replace(/\{(\w+)\}/g,(m,k)=>k in v?v[k]:m));
  const [tit,...resto]=corpo.split('\n');
  abrirDoc(`Contrato ${o.num} · ${c.nome}`,`<section class="pg ctr"><h1>${tit}</h1>${resto.join('\n').trim()}
- <div class="sg" style="white-space:normal"><div>${cf.assin?`<img src="${cf.assin}" alt="">`:''}<b>${esc(cf.empresa)}</b><br>Contratada</div><div>${o.assin?`<img src="${o.assin.img}" alt="">`:''}<b>${esc(c.nome)}</b><br>Contratante</div></div></section>`,'',c.doc?'':`Falta o CPF ou CNPJ de ${esc(c.nome)}: no contrato sai uma linha em branco. <a href="#cliente/${c.id}">Abrir o cadastro</a>`);
+ <div class="sg" style="white-space:normal"><div>${cf.assin?`<img src="${cf.assin}" alt="">`:''}<b>${esc(cf.empresa)}</b><br>Contratada</div><div>${o.assin?`<img src="${o.assin.img}" alt="">`:''}<b>${esc(c.nome)}</b><br>Contratante</div></div></section>`,'',[cf.contrato===CONTRATO?'Modelo provisório de contrato: confira com o Pedro antes de mandar para o cliente.':'',c.doc?'':`Falta o CPF ou CNPJ de ${esc(c.nome)}: no contrato sai uma linha em branco. <a href="#cliente/${c.id}">Abrir o cadastro</a>`].filter(Boolean).join('<br>'));
 }
 
 /* ---------- ações ---------- */
@@ -1029,9 +1042,9 @@ const A={
  filt:()=>{st.filt=true;render()},
  setupNao:()=>{try{localStorage.setItem(KEY+'-setup','1')}catch(x){}render()},
  enviou:()=>{const p=st.pdf;const o=p&&S.orcs.find(x=>x.id===p.oid);if(o&&o.status!=='aprovado'){o.enviado=TODAY;save()}},
- etapa:(id,el)=>{const o=S.obras.find(x=>x.id===id);const v=el.dataset.v;if(o.etapa===v)return;const i0=ETAPAS.findIndex(([k])=>k===o.etapa),i1=ETAPAS.findIndex(([k])=>k===v);if(!gestor()&&i1!==i0+1)return;const nm=esc(prim(cli(o.clienteId).nome));
-  const faz=()=>{const ant={etapa:o.etapa,entrega:o.entrega,etPor:o.etPor};if(v==='entregue'&&!o.entrega)o.entrega=TODAY;o.etapa=v;if(!gestor())o.etPor={nome:me.nome,dia:TODAY,v};save();render();const falta=v==='entregue'&&gestor()?finDe(o.id,o.clienteId).filter(f=>!f.pago).reduce((a,f)=>a+f.valor,0):0;toast(`${prim(cli(o.clienteId).nome)}: ${ENOME[v]}${falta?'. Falta receber '+R(falta):''}`,()=>{Object.assign(o,ant);save();render()})};
-  if(!gestor()&&v==='entregue')return ask(`Obra de ${nm} entregue?`,'O escritório vê o aviso na tela de Obras.',faz,'Sim, entreguei');
+ etapa:(id,el)=>{const o=S.obras.find(x=>x.id===id);const v=el.dataset.v;if(o.etapa===v)return;const i0=ETAPAS.findIndex(([k])=>k===o.etapa),i1=ETAPAS.findIndex(([k])=>k===v);if(!gestor()&&i1<i0){toast('Avançou por engano? Peça ao escritório para voltar a etapa.');return}if(!gestor()&&i1!==i0+1)return;const nm=esc(prim(cli(o.clienteId).nome));const pend=(o.notas||[]).filter(n=>!n.feito);
+  const faz=()=>{const ant={etapa:o.etapa,entrega:o.entrega,etPor:o.etPor,entregueEm:o.entregueEm};if(v==='entregue')o.entregueEm=TODAY;o.etapa=v;if(!gestor())o.etPor={nome:me.nome,dia:TODAY,v};save();render();const falta=v==='entregue'&&gestor()?finDe(o.id,o.clienteId).filter(f=>!f.pago).reduce((a,f)=>a+f.valor,0):0;toast(`${prim(cli(o.clienteId).nome)}: ${ENOME[v]}${falta?'. Falta receber '+R(falta):''}`,()=>{Object.assign(o,ant);save();render()})};
+  if(!gestor()&&v==='entregue')return ask(`Obra de ${nm} entregue?`,pend.length?`Ainda tem ${pend.length} pendência${pend.length>1?'s':''} em aberto: ${pend.map(n=>esc(n.t)).join('; ')}. Entregar assim?`:'O escritório vê o aviso na tela de Obras.',faz,'Sim, entreguei');
   if(gestor()&&(i1>i0+1||i1<i0))return ask(i1<i0?`Voltar para ${ENOME[v]}?`:`Pular para ${ENOME[v]}?`,i1<i0?`A obra de ${nm} volta para uma etapa anterior.`:`A obra de ${nm} pula ${i1-i0-1} etapa${i1-i0-1>1?'s':''}.`,faz,i1<i0?'Voltar':'Pular');
   faz()},
  notaOk:id=>{const [oid,nid]=id.split('|');const o=S.obras.find(x=>x.id===oid);const n=(o.notas||[]).find(x=>x.id===nid);if(!n)return;n.feito=!n.feito;save();render();toast(n.feito?'Marcado como resolvido':'Reaberto',()=>{n.feito=!n.feito;save();render()})},
@@ -1068,7 +1081,7 @@ const A={
  itAdd:()=>{const o=orcAtual();lerOrc(o,new FormData($('form[data-f=orc]')));o.itens.push({amb:'',desc:'',qtd:1,val:''});render();const a=$$('input[name=amb]');a.length&&a[a.length-1].focus()},
  itDel:i=>{const o=orcAtual();lerOrc(o,new FormData($('form[data-f=orc]')));o.itens.splice(+i,1);render()},
  mandar:id=>{const o=S.orcs.find(x=>x.id===id);if(!cli(o.clienteId).tel)toast('Esse cliente está sem WhatsApp no cadastro');docProposta(o,true)},
- novaVersao:id=>{const o=S.orcs.find(x=>x.id===id);const ob=S.obras.find(b=>b.id===o.obraId);st.rasc={...JSON.parse(JSON.stringify(o)),id:null,num:'',status:'aguardando',assin:null,data:TODAY,entrega:ob?ob.entrega:'',titulo:o.titulo+' (nova versão)'};st.rascRec=false;try{localStorage.setItem(KEY+'-rasc',JSON.stringify(st.rasc))}catch(x){}go('#orc/novo')},
+ novaVersao:id=>{const o=S.orcs.find(x=>x.id===id);const ob=S.obras.find(b=>b.id===o.obraId);st.rasc={...JSON.parse(JSON.stringify(o)),id:null,num:'',status:'aguardando',assin:null,data:TODAY,entrega:ob?ob.entrega:'',titulo:o.titulo+' (nova versão)',substitui:o.id};st.rascRec=false;try{localStorage.setItem(KEY+'-rasc',JSON.stringify(st.rasc))}catch(x){}go('#orc/novo')},
  rascLimpa:()=>{localStorage.removeItem(KEY+'-rasc');st.rasc=novoOrc('');st.rascRec=false;render()},
  docProp:id=>docProposta(S.orcs.find(x=>x.id===id)),
  docCont:id=>docContrato(S.orcs.find(x=>x.id===id)),
@@ -1078,16 +1091,17 @@ const A={
  assinDel:id=>{const o=S.orcs.find(x=>x.id===id);o.assin=null;save();render()},
  assinEmp:()=>padModal('Assinatura da empresa',false,img=>{S.cfg.assin=img;save();render();toast('Assinatura da empresa salva')}),
  padLimpa:()=>padFn&&padFn.limpa(),
- aprovar:id=>{const o=S.orcs.find(x=>x.id===id);const t=totOrc(o);const obA=S.obras.find(b=>b.id===o.obraId);const pc=o.pent!=null?o.pent:(+((o.cond||'').match(/(\d{1,3})\s*%/)||[])[1]||40);const mN=(o.cond||'').match(/(\d{1,2})\s*(x|vezes|parcelas)/i);const np=o.nparc!=null?o.nparc:mN?+mN[1]:/entrega/i.test(o.cond||'')?1:4;modal(`<h2>Cliente aprovou</h2><p class="mut" style="margin-top:-6px">${esc(cli(o.clienteId).nome)} · ${R(t)}. A obra vai para Apresentação do projeto e as parcelas entram no financeiro.</p>
-  <form data-f="aprovar" data-id="${o.id}"><div class="fg">
-   <label class="f">Entrada em reais (${pc}%)<input type="text" inputmode="decimal" name="ent" value="${RV(Math.round(t*pc)/100)}"></label>
+ aprovar:id=>{const o=S.orcs.find(x=>x.id===id);const t=totOrc(o);const obA=S.obras.find(b=>b.id===o.obraId);const pc=o.pent!=null?o.pent:(+((o.cond||'').match(/(\d{1,3})\s*%/)||[])[1]||40);const mN=(o.cond||'').match(/(\d{1,2})\s*(x|vezes|parcelas)/i);const np=o.nparc!=null?o.nparc:mN?+mN[1]:/entrega/i.test(o.cond||'')?0:4;const ja=S.fin.filter(f=>f.tipo==='r'&&o.obraId&&f.obraId===o.obraId);const jaP=ja.filter(f=>f.pago).reduce((a,f)=>a+f.valor,0),jaA=ja.filter(f=>!f.pago);const entD=Math.max(0,Math.round(t*pc)/100-jaP);modal(`<h2>Cliente aprovou</h2><p class="mut" style="margin-top:-6px">${esc(cli(o.clienteId).nome)} · ${R(t)}. A obra vai para Apresentação do projeto e as parcelas entram no financeiro.</p>${ja.length?`<div class="aviso" style="margin:0 0 12px"><span>Esta obra já tem ${jaP?`<b>${R(jaP)} recebido</b>, que conta neste total`:'parcelas lançadas'}${jaA.length?`${jaP?' e ':': '}${jaA.length} em aberto, que saem e dão lugar às novas`:''}.</span></div>`:''}
+  <form data-f="aprovar" data-id="${o.id}" data-t="${t}" data-p="${jaP}"><div class="fg">
+   <label class="f">${jaP?'Entrada que ainda falta (R$)':'Entrada (R$)'}<input type="text" inputmode="decimal" name="ent" value="${RV(entD)}"></label>
    <label class="f">Data da entrada<input type="date" name="dent" value="${TODAY}"></label>
-   <label class="f">Restante em quantas vezes<input type="number" name="n" value="${np}" min="0" max="36"></label>
+   <label class="f">Restante em quantas vezes <small>0 = na entrega</small><input type="number" name="n" value="${np}" min="0" max="36"></label>
    <label class="f">Primeira parcela<input type="date" name="d1" value="${addM(TODAY,1)}"></label>
    <label class="f">Previsão de entrega (sai no contrato)<input type="date" name="entr" value="${esc(obA&&obA.entrega||'')}"></label></div>
+   <p class="cprev" id="aprev" style="grid-column:1/-1;margin:0"></p>
    <label class="f">Mais alguma condição (sai na proposta e no contrato)<input type="text" name="cond" value="${esc(o.cond)}" placeholder="Ex.: restante pago na entrega dos móveis"></label>
    <div class="cks"><label><input type="checkbox" name="pago">Já recebi a entrada</label></div>
-   <div class="acts"><button class="btn w" type="submit">Confirmar aprovação</button></div></form>`)},
+   <div class="acts"><button class="btn w" type="submit">Confirmar aprovação</button></div></form>`);aprevAtu()},
  recusar:id=>ask('Marcar que não fechou?','O orçamento vai para Recusados e a obra sai da lista. Dá para reabrir depois.',()=>{const o=S.orcs.find(x=>x.id===id);o.status='recusado';const b=S.obras.find(x=>x.id===o.obraId);if(b)b.etapa='perdido';save();render()},'Não fechou'),
  reabrir:id=>{const o=S.orcs.find(x=>x.id===id);o.status='aguardando';const b=S.obras.find(x=>x.id===o.obraId);if(b)b.etapa='orcamento';save();render()},
  orcDel:id=>ask('Apagar este orçamento?','Ele some da lista junto com a obra de orçamento.',()=>{const o=S.orcs.find(x=>x.id===id);S.orcs=S.orcs.filter(x=>x.id!==id);S.obras=S.obras.filter(b=>!(b.id===o.obraId&&['orcamento','perdido'].includes(b.etapa)));save();go('#orcamentos');toast('Orçamento apagado')},'Apagar'),
@@ -1118,6 +1132,10 @@ const A={
  bloq:async id=>{const u=S.users.find(x=>x.id===id);if(NV){try{await sb('/rest/v1/rpc/bloquear',{method:'POST',body:JSON.stringify({alvo:u.id,liberar:!u.ativo})});await carregaUsers();render();toast(u.ativo?'Acesso bloqueado':'Acesso liberado')}catch(e){toast('Não deu para mudar. Confira a internet.')}return}u.ativo=!u.ativo;save();render()}
 };
 const ultTela=()=>{try{return localStorage.getItem(KEY+'-ult-'+me.id)||''}catch(x){return''}};
+const aprevAtu=()=>{const f=$('form[data-f=aprovar]'),p=$('#aprev');if(!f||!p)return;const t=+f.dataset.t,jaP=+f.dataset.p;const fd=new FormData(f);const ent=Math.max(0,Math.min(t-jaP,num(fd.get('ent'))));const n=Math.max(0,Math.round(num(fd.get('n'))));const resto=Math.round((t-jaP-ent)*100)/100;const d1=fd.get('d1')||addM(TODAY,1);const pc=t?Math.round((ent+jaP)/t*100):0;
+ p.innerHTML=`${jaP?`Já recebido ${R(jaP)}. `:''}Entrada <b>${R(ent)}</b>${jaP?'':` (${pc}%)`} em ${fdc(fd.get('dent')||TODAY)}${resto>0?(n?` + <b>${n}x de ${R(Math.floor(resto/n*100)/100)}</b>, de ${fdc(d1)} a ${fdc(addM(d1,n-1))}`:` + <b>${R(resto)}</b> na entrega${fd.get('entr')?' ('+fdc(fd.get('entr'))+')':''}`):''}.`};
+const guardaCfg=fd=>F.cfgX(fd);
+const autoCfg=()=>{clearTimeout(st.tc);st.tc=setTimeout(()=>{const f=$('form[data-f=cfg]');if(!f)return;guardaCfg(new FormData(f));const s=$('#cfgs');if(s)s.textContent='Ajustes salvos.'},700)};
 const orcAtual=()=>{const id=location.hash.slice(1).split('?')[0].split('/')[1];return id==='novo'?st.rasc:S.orcs.find(x=>x.id===id)};
 
 /* ---------- formulários ---------- */
@@ -1139,19 +1157,20 @@ const F={
   if(st.cliDe==='orc'){const o=orcAtual();const form=$('form[data-f=orc]');if(o&&form){lerOrc(o,new FormData(form));o.clienteId=c.id}render()}else go('#cliente/'+c.id);toast('Cliente cadastrado')},
  obraNova:fd=>{const b={id:'b'+uid(),clienteId:fd.get('cli'),ambiente:String(fd.get('ambiente')).trim(),etapa:fd.get('etapa')||'producao',entrega:fd.get('entrega')||'',valor:num(fd.get('valor')),obs:'',criado:TODAY};S.obras.push(b);save();fechar();go('#obra/'+b.id);toast('Obra criada')},
  finEd:(fd,f)=>{const x=S.fin.find(y=>y.id===f.dataset.id);x.desc=String(fd.get('desc')).trim();x.valor=num(fd.get('valor'));x.venc=fd.get('venc');x.pago=!!fd.get('pago');save();fechar();render();toast('Conta salva')},
- obra:(fd,f)=>{const o=S.obras.find(x=>x.id===f.dataset.id);o.ambiente=String(fd.get('ambiente')).trim();o.entrega=fd.get('entrega')||'';o.valor=num(fd.get('valor'));o.obs=String(fd.get('obs')||'').trim();save();fechar();render();toast('Obra salva')},
+ obra:(fd,f)=>{const o=S.obras.find(x=>x.id===f.dataset.id);o.ambiente=String(fd.get('ambiente')).trim();o.entrega=fd.get('entrega')||'';if(o.entrega)S.fin.forEach(x=>{if(x.obraId===o.id&&!x.pago&&/restante na entrega$/.test(x.desc))x.venc=o.entrega});o.valor=num(fd.get('valor'));o.obs=String(fd.get('obs')||'').trim();save();fechar();render();toast('Obra salva')},
  orc:fd=>{const id=location.hash.slice(1).split('?')[0].split('/')[1];const nova=id==='novo';const o=nova?st.rasc:S.orcs.find(x=>x.id===id);lerOrc(o,fd);
-  if(!o.clienteId){erroCampo('cli','Escolha o cliente');return}if(!o.titulo){erroCampo('titulo','Dê um nome ao orçamento');return}
-  o.itens=o.itens.filter(i=>i.amb||i.desc||num(i.val));if(!o.itens.length)o.itens=[{amb:'',desc:'',qtd:1,val:''}];
+  if(!o.clienteId){erroCampo('cli','Escolha o cliente');return}
+  o.itens=o.itens.filter(i=>i.amb||i.desc||num(i.val));if(!o.itens.length)o.itens=[{amb:'',desc:'',qtd:1,val:''}];o.titulo=tituloAuto(o);
   if(nova){localStorage.removeItem(KEY+'-rasc');o.id='o'+uid();const y=TODAY.slice(0,4);const n=S.orcs.filter(x=>x.num.startsWith(y)).reduce((a,x)=>Math.max(a,+x.num.split('-')[1]||0),0)+1;o.num=y+'-'+String(n).padStart(3,'0');
    if(!o.obraId||!S.obras.some(b=>b.id===o.obraId)){const b={id:'b'+uid(),clienteId:o.clienteId,ambiente:o.titulo,etapa:'orcamento',entrega:o.entrega,valor:totOrc(o),obs:'',criado:TODAY};S.obras.push(b);o.obraId=b.id}else aplicarObra(o);delete o.entrega;S.orcs.push(o);st.rasc=null;save();go('#orc/'+o.id);toast('Orçamento salvo');return}
   if(o.status==='aprovado'){render();return}aplicarObra(o);save();render();toast('Orçamento salvo')},
- aprovar:(fd,f)=>{const o=S.orcs.find(x=>x.id===f.dataset.id);const t=totOrc(o);const ent=Math.min(t,num(fd.get('ent')));const n=Math.max(0,Math.round(num(fd.get('n'))));const c=cli(o.clienteId);const nm=prim(c.nome);
+ aprovar:(fd,f)=>{const o=S.orcs.find(x=>x.id===f.dataset.id);const t=totOrc(o);const c=cli(o.clienteId);const nm=prim(c.nome);const ja=S.fin.filter(x=>x.tipo==='r'&&o.obraId&&x.obraId===o.obraId);const jaP=ja.filter(x=>x.pago).reduce((a,x)=>a+x.valor,0);S.fin=S.fin.filter(x=>!(ja.includes(x)&&!x.pago));S.orcs.forEach(x=>{if(x!==o&&x.obraId&&x.obraId===o.obraId&&x.status==='aprovado')x.status='substituido'});const ent=Math.max(0,Math.min(t-jaP,num(fd.get('ent'))));const n=Math.max(0,Math.round(num(fd.get('n'))));const b0=S.obras.find(x=>x.id===o.obraId);const dEnt=fd.get('entr')||(b0&&b0.entrega)||fd.get('d1')||addM(TODAY,1);
   if(ent>0)S.fin.push({id:uid(),tipo:'r',desc:`${nm} · entrada`,valor:ent,venc:fd.get('dent')||TODAY,pago:!!fd.get('pago'),clienteId:c.id,obraId:o.obraId||''});
-  const resto=Math.round((t-ent)*100)/100;if(resto>0){const n2=n||1;const p=Math.floor(resto/n2*100)/100;for(let i=0;i<n2;i++){const v=i===n2-1?Math.round((resto-p*(n2-1))*100)/100:p;S.fin.push({id:uid(),tipo:'r',desc:`${nm} · parcela ${i+1}/${n2}`,valor:v,venc:addM(fd.get('d1')||addM(TODAY,1),i),pago:false,clienteId:c.id,obraId:o.obraId||''})}}
-  o.pent=t?Math.round(ent/t*1000)/10:0;o.entR=ent;if(fd.has('cond'))o.cond=String(fd.get('cond')||'').trim();o.nparc=resto>0?(n||1):0;o.status='aprovado';const b=S.obras.find(x=>x.id===o.obraId);if(b){b.valor=t;if(fd.get('entr'))b.entrega=fd.get('entr');if(b.etapa==='orcamento')b.etapa='apresentacao'}save();fechar();render();toast('Aprovado. Parcelas lançadas no financeiro')},
+  const resto=Math.round((t-jaP-ent)*100)/100;if(resto>0&&n===0)S.fin.push({id:uid(),tipo:'r',desc:`${nm} · restante na entrega`,valor:resto,venc:dEnt,pago:false,clienteId:c.id,obraId:o.obraId||''});else if(resto>0){const n2=n;const p=Math.floor(resto/n2*100)/100;for(let i=0;i<n2;i++){const v=i===n2-1?Math.round((resto-p*(n2-1))*100)/100:p;S.fin.push({id:uid(),tipo:'r',desc:`${nm} · parcela ${i+1}/${n2}`,valor:v,venc:addM(fd.get('d1')||addM(TODAY,1),i),pago:false,clienteId:c.id,obraId:o.obraId||''})}}
+  o.pent=t?Math.round((ent+jaP)/t*1000)/10:0;o.entR=ent+jaP;if(fd.has('cond'))o.cond=String(fd.get('cond')||'').trim();o.nparc=resto>0?n:0;o.status='aprovado';const b=S.obras.find(x=>x.id===o.obraId);if(b){b.valor=t;if(fd.get('entr'))b.entrega=fd.get('entr');if(b.etapa==='orcamento')b.etapa='apresentacao'}save();fechar();render();toast('Aprovado. Parcelas lançadas no financeiro')},
  fin:fd=>{const rep=Math.min(24,Math.max(1,Math.round(num(fd.get('rep'))||1)));for(let i=0;i<rep;i++)S.fin.push({id:uid(),tipo:fd.get('tipo'),desc:String(fd.get('desc')).trim()+(rep>1?` (${i+1}/${rep})`:''),valor:num(fd.get('valor')),venc:addM(fd.get('venc'),i),pago:i===0&&!!fd.get('pago'),clienteId:fd.get('cli')||''});st.fm=String(fd.get('venc')).slice(0,7);save();fechar();render();toast('Conta lançada')},
- cfg:fd=>{const c=S.cfg;['empresa','tel','end','cidade','insta','sobre','missao','visao','valores','frase','contrato'].forEach(k=>c[k]=String(fd.get(k)||'').trim());c.difs=[0,1,2].map(i=>({t:String(fd.get('dif_t'+i)||'').trim(),d:String(fd.get('dif_d'+i)||'').trim()}));c.validade=num(fd.get('validade'));c.pagamento=fd.getAll('pag');Object.keys(c.msgs).forEach(k=>c.msgs[k]=String(fd.get('msg_'+k)||'').trim());save();render();toast('Ajustes salvos')},
+ cfg:fd=>{guardaCfg(fd);render();toast('Ajustes salvos')},
+ cfgX:fd=>{const c=S.cfg;['empresa','tel','end','cidade','insta','sobre','missao','visao','valores','frase','contrato'].forEach(k=>c[k]=String(fd.get(k)||'').trim());c.difs=[0,1,2].map(i=>({t:String(fd.get('dif_t'+i)||'').trim(),d:String(fd.get('dif_d'+i)||'').trim()}));c.validade=num(fd.get('validade'));c.pagamento=fd.getAll('pag');Object.keys(c.msgs).forEach(k=>c.msgs[k]=String(fd.get('msg_'+k)||'').trim());save()},
  senha:async(fd,f)=>{const u=S.users.find(x=>x.id===f.dataset.id);const s=String(fd.get('s')||'');if(s.length<4){toast('Use pelo menos 4 caracteres');return}if(NV){try{await sb('/rest/v1/rpc/trocar_senha',{method:'POST',body:JSON.stringify({alvo:u.id,senha:s})});fechar();toast('Senha trocada')}catch(e){toast('Não deu para trocar. Confira a internet.')}return}u.h=await hashSenha(u.id,s);save();fechar();toast('Senha trocada')},
  mk:fd=>{const f=S.fotos.find(x=>x.id===st.fv.id);const t=String(fd.get('t')||'').trim();let m=null;if(t&&st.fv.pt){m={...st.fv.pt,...(st.fv.p2?{x2:st.fv.p2.x,y2:st.fv.p2.y}:{}),t,por:me.id};f.marcas.push(m)}st.fv.pt=null;st.fv.p2=null;st.fv.txt='';st.fv.add=false;save();fotoModal();render();if(m)toast('Medida na foto',()=>{f.marcas=f.marcas.filter(x=>x!==m);save();render();if($('#ov').classList.contains('on'))fotoModal()})},
  leg:fd=>{const f=S.fotos.find(x=>x.id===st.fv.id);f.legenda=String(fd.get('leg')||'').trim();save();fotoModal();render();toast('Legenda salva')},
@@ -1173,9 +1192,9 @@ document.addEventListener('click',e=>{
  a(el.dataset.id,el,e)});
 $('#ov').addEventListener('click',e=>{if(e.target.id==='ov')fechar()});
 document.addEventListener('input',e=>{const id=e.target.id;if(['q','cq','oq','fq'].includes(id)){st[id]=e.target.value;const pos=e.target.selectionStart;render();const n=$('#'+id);n.focus();n.setSelectionRange(pos,pos)}
- if(e.target.closest('form[data-f=orc]')){autoOrc();if(e.target.classList.contains('inv')){e.target.classList.remove('inv');const p=e.target.closest('label');p&&p.querySelector('.ferr')?.remove()}}
+ if(e.target.closest('form[data-f=cfg]'))autoCfg();if(e.target.closest('form[data-f=aprovar]'))aprevAtu();if(e.target.closest('form[data-f=orc]')){autoOrc();if(e.target.classList.contains('inv')){e.target.classList.remove('inv');const p=e.target.closest('label');p&&p.querySelector('.ferr')?.remove()}}
  if(e.target.closest('form[data-f=orc]')&&['qtd','val'].includes(e.target.name)){const tr=e.target.closest('tr');const q=num(tr.querySelector('[name=qtd]').value),v=num(tr.querySelector('[name=val]').value);tr.children[4].textContent=R(q*v);const tot=$$('form[data-f=orc] tbody tr').reduce((a,r)=>a+num(r.querySelector('[name=qtd]').value)*num(r.querySelector('[name=val]').value),0);$('.tot b').textContent=R(tot)}});
-document.addEventListener('change',e=>{if(e.target.id==='ord'){st.ord=e.target.value;render()}if(e.target.id==='fe'){st.fe=e.target.value;render()}if(e.target.closest('form[data-f=orc]')&&e.target.name==='val'&&e.target.value.trim())e.target.value=RV(num(e.target.value));if(e.target.closest('form[data-f=orc]')){if(e.target.name==='cli'){const o=orcAtual();if(o&&!o.id){lerOrc(o,new FormData(e.target.form));render();return}}autoOrc()}});
+document.addEventListener('change',e=>{if(e.target.closest('form[data-f=cfg]'))autoCfg();if(e.target.closest('form[data-f=aprovar]'))aprevAtu();if(e.target.id==='ord'){st.ord=e.target.value;render()}if(e.target.id==='fe'){st.fe=e.target.value;render()}if(e.target.closest('form[data-f=orc]')&&e.target.name==='val'&&e.target.value.trim())e.target.value=RV(num(e.target.value));if(e.target.closest('form[data-f=orc]')){if(e.target.name==='cli'){const o=orcAtual();if(o&&!o.id){lerOrc(o,new FormData(e.target.form));render();return}}autoOrc()}});
 const b64blob=u=>{const [h,d]=u.split(',');const bin=atob(d);const a=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)a[i]=bin.charCodeAt(i);return new Blob([a],{type:(h.match(/data:([^;]+)/)||[])[1]||'image/jpeg'})};
 $('#bkp').addEventListener('change',async e=>{const file=e.target.files[0];if(!file)return;let d;try{d=JSON.parse(await file.text())}catch(x){toast('Esse arquivo não é um backup da MK');return}if(!d||d.mk!==1||!d.S||d.S.v!==1){toast('Esse arquivo não é um backup da MK');return}
  ask('Restaurar o backup?',`${NV?'Os dados de todos os aparelhos':'Os dados deste aparelho'} serão trocados pelos do backup de ${fd(String(d.quando).slice(0,10))}.`,async()=>{for(const [k,u] of Object.entries(d.fotos||{})){try{await IDB.put(k,b64blob(u));nvFoto(k)}catch(x){}}const us=S.users;S=d.S;if(NV)S.users=us;if(!S.cfg.difs)S.cfg.difs=DIFS.map(x=>({...x}));const u=S.users.find(x=>x.id===me.id);me=u||me;save();render();toast('Backup restaurado')},'Restaurar')});
