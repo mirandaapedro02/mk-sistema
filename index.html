@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-EUaVmwwvn+joYkRfgIjujGBAsUVuFyq7ptgxxqKwWTI='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self' blob: data:; connect-src 'self' data: blob: https://gtwxkyudwrmmynelifcc.supabase.co; worker-src 'self' blob:; manifest-src 'self'; frame-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-cT8i/wjuyz35L3USuNpEs/nosdW4sbqM2GYfJ882zeE='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self' blob: data:; connect-src 'self' data: blob: https://gtwxkyudwrmmynelifcc.supabase.co; worker-src 'self' blob:; manifest-src 'self'; frame-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
 <meta name="robots" content="noindex,nofollow">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>MK · Gestão</title>
@@ -264,6 +264,34 @@ label.f small{font-weight:400;color:var(--mut)}
 .cb .sgc div{border-top:1px solid #141210;padding-top:2mm;font-size:10pt;position:relative;min-height:9mm}
 .cb .sgc img{position:absolute;bottom:100%;left:0;height:18mm;max-width:70mm;object-fit:contain}
 .cb .pn{position:absolute;left:20mm;right:20mm;bottom:9mm;display:flex;justify-content:space-between;font-size:8.5pt;color:var(--mut)}
+.cb h3.h0{margin-top:0}
+.crb{display:block;font-size:7.5pt;color:var(--mut);font-weight:400;margin-top:1.5mm;line-height:1.35}
+/* página do cliente assinar pelo link */
+.asn{max-width:720px;margin:0 auto;background:#fff;min-height:100vh;color:#141210}
+.asn .ah{background:#0f0e0d center/cover;color:#fff;padding:26px 22px 26px;position:relative}
+.asn .ah:before{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(15,14,13,.45),rgba(15,14,13,.88))}
+.asn .ah>*{position:relative}
+.asn .ah img{width:84px;margin-bottom:34px;display:block}
+.asn .ah h1{font-family:'Playfair Display',Georgia,serif;font-size:28px;line-height:1.15;color:#fff;margin:0 0 8px}
+.asn .ah p{color:#e7ddd1;margin:0}
+.asn .ac{padding:22px;font-size:15.5px;line-height:1.6}
+.asn .ac h3{font-family:'Playfair Display',Georgia,serif;font-size:20px;margin:28px 0 8px}
+.asn .ac p{margin:0 0 10px}
+.asn .ac .it{display:grid;grid-template-columns:110px 1fr;gap:10px;border-bottom:1px solid #e4dfd7;padding:8px 0;margin:0}
+.asn .ac ul{padding-left:20px;margin:0 0 10px}
+.asn .ac .vl{display:flex;justify-content:space-between;align-items:baseline;background:#141210;color:#fff;padding:12px 14px;margin:6px 0 10px}
+.asn .ac .vl b{font-size:20px}
+.asn .ac .frase{font-size:19px}
+.asn .ac .mvv{grid-template-columns:1fr;gap:12px;margin:14px 0}
+.asn .ac .gal{gap:6px;margin:14px 0 0}
+.asn .fm{border-top:1px solid #e4dfd7;padding:22px 22px 40px;background:#faf7f2}
+.asn .fm h2{font-family:'Playfair Display',Georgia,serif;font-size:22px;margin:0 0 4px}
+.asn canvas{width:100%;height:190px;background:#fff;border:1px solid #cfc6ba;border-radius:var(--r);touch-action:none;display:block;margin:6px 0 8px}
+.asn .ck{display:flex;gap:10px;align-items:flex-start;font-size:15px}
+.asn .ck input{width:22px;height:22px;flex-shrink:0;margin-top:1px}
+.asn .okA{background:#eaf4ea;border:1px solid #b9d8b9;padding:12px 14px;border-radius:var(--r);margin-bottom:14px}
+.asn .asg{max-width:260px;max-height:110px;display:block;margin:6px 0 2px}
+.asn .crb{font-size:12px}
 .ctr h1{font-size:15pt;text-align:center;margin-bottom:8mm;font-family:'Hanken Grotesk',sans-serif;letter-spacing:.02em}
 @page{size:A4;margin:0}
 @media print{
@@ -662,7 +690,7 @@ async function nvDesce(forca){
 async function nvSync(cheio){
  if(!NV||!ses||!me)return;if(nv.rodando){nv.deNovo=true;return}nv.rodando=true;const off0=nv.off;let mudou=false;
  try{if(Date.now()-(nv.pf||0)>300000){const [p]=await (await sb('/rest/v1/perfis?select=id,login,nome,papel,ativo&id=eq.'+ses.uid)).json();nv.pf=Date.now();if(!p||!p.ativo){nv.rodando=false;sessaoCaiu();return}if(p.papel!==me.papel||p.nome!==me.nome){me=p;ses.perfil=p;grava(SES,ses);mudou=true}}
-  if(cheio){mudou=(await nvDesce(true))||mudou;await nvSobe()}else{await nvSobe();mudou=(await nvDesce(false))||mudou}nv.off=false}
+  if(cheio){mudou=(await nvDesce(true))||mudou;await nvSobe()}else{await nvSobe();mudou=(await nvDesce(false))||mudou}mudou=(await buscaAssin().catch(()=>false))||mudou;nv.off=false}
  catch(e){if(e.status===401||e.status===403){if(e.status===401)sessaoCaiu()}nv.off=!navigator.onLine||!e.status||e.status>=500;if(e.status&&e.status<500&&e.status!==401)console.warn('nuvem',e.status,e.message)}
  finally{nv.rodando=false}
  if(mudou||off0!==nv.off){if(ocupado())nv.sujo=true;else render()}
@@ -838,7 +866,7 @@ DET.orc=(id,qs)=>{
  return{t:o.id?`Orçamento ${esc(o.num)}`:'Novo orçamento',back:['#orcamentos','Orçamentos'],sub:(o.id?`${esc(cli(o.clienteId).nome)} · <span class="pill s-${o.status}">${OST[o.status]}</span>`:st.rascRec?'Rascunho recuperado. <button class="btn g s" data-a="rascLimpa">Começar do zero</button>':'Preencha e salve. Depois é só mandar a proposta.')+(bloq||o.status==='substituido'?'':` <span class="autos" id="autos" role="status">${o.id?'· Salva sozinho enquanto você digita':''}</span>`),
  tools:o.status==='substituido'?'':o.id?(bloq?`<button class="btn p" data-a="docCont" data-id="${o.id}">${icon('doc')} Contrato</button><button class="btn zap" data-a="docContB" data-id="${o.id}">${icon('zap')} Contrato para enviar</button><button class="btn" data-a="mandar" data-id="${o.id}">Mandar proposta</button>`:`<button class="btn zap" data-a="mandar" data-id="${o.id}">${icon('zap')} Mandar proposta</button>`):'',h:`
  <form data-f="orc" class="stack" novalidate>
-  ${o.status==='aprovado'?`<div class="aviso" style="margin:0"><span><b>Aprovado.</b> Agora é o contrato, no botão lá em cima. A proposta e o contrato ficam travados como o cliente aprovou.</span><span style="display:flex;gap:6px;flex-shrink:0;flex-wrap:wrap">${o.obraId?`<a class="btn s" href="#obra/${o.obraId}">Ver a obra</a>`:''}<button type="button" class="btn s" data-a="novaVersao" data-id="${o.id}">Mudar o orçamento</button></span></div>`:''}${o.status==='substituido'?`<div class="aviso" style="margin:0"><span><b>Este orçamento foi trocado por uma versão nova.</b> As parcelas dele saíram do Financeiro.</span></div>`:''}
+  ${o.status==='aprovado'?`<div class="aviso" style="margin:0"><span><b>Aprovado.</b> ${o.assin&&o.assin.remoto?`Contrato assinado por ${esc(o.assin.nome)} pelo link em ${fd(o.assin.quando.slice(0,10))} às ${o.assin.quando.slice(11,16)}.`:o.link?'Contrato mandado para o cliente assinar pelo link. Quando ele assinar, aparece aqui.':'Agora é o contrato, no botão lá em cima. A proposta e o contrato ficam travados como o cliente aprovou.'}</span><span style="display:flex;gap:6px;flex-shrink:0;flex-wrap:wrap">${o.obraId?`<a class="btn s" href="#obra/${o.obraId}">Ver a obra</a>`:''}<button type="button" class="btn s" data-a="novaVersao" data-id="${o.id}">Mudar o orçamento</button></span></div>`:''}${o.status==='substituido'?`<div class="aviso" style="margin:0"><span><b>Este orçamento foi trocado por uma versão nova.</b> As parcelas dele saíram do Financeiro.</span></div>`:''}
   ${o.id&&o.status==='aguardando'?(()=>{const v=valOrc(o);const n=o.enviado?dias(o.enviado,TODAY):0;const tel=cli(o.clienteId).tel;const tx=o.enviado?`Proposta mandada ${n?'há '+n+' dia'+(n>1?'s':''):'hoje'}`:'A proposta ainda não foi mandada';return`<div class="aviso" style="margin:0"><span><b>${tx}.</b> ${v?(v<TODAY?`A validade venceu em ${fd(v)}.`:`Vale até ${fd(v)}.`):''}</span>${o.enviado&&n>=3&&tel?`<a class="btn s" href="${wa(tel,chamarTx(o))}" target="_blank" rel="noopener">${icon('zap')} Chamar o cliente</a>`:''}</div>`})():''}
   <fieldset class="stack" ${bloq?'disabled':''}>
   <div class="card"><div class="fg">
@@ -979,6 +1007,7 @@ VIEWS.acessos=()=>({t:'Acessos',sub:'Só você mexe aqui. Login e senha de cada 
 
 /* ---------- moldura ---------- */
 function render(){
+ if(location.hash.startsWith('#assinar/'))return renderAssinar();
  if(!me)return renderLogin();
  const [rota,qs]=location.hash.slice(1).split('?');const [v0,id]=rota.split('/');
  const mapa={obra:'obras',cliente:'clientes',orc:'orcamentos'};
@@ -1105,13 +1134,13 @@ function docProposta(o,mandar){
  if(st.pdf){const pb=()=>$('#pdfb');st.pdf.p=gerarPdf(st.pdf.nome).then(f=>{if(st.pdf)st.pdf.arq=f;const b=pb();if(b){b.disabled=false;b.innerHTML=b.dataset.r}return f},e=>{const b=pb();if(b){b.disabled=false;b.innerHTML=b.dataset.r}throw e});st.pdf.p.catch(()=>{})}
 }
 /* contrato: o mesmo texto (Ajustes) em dois jeitos. bonito = para mandar ao cliente que não está na marcenaria */
-function contratoValores(o){
+function contratoValores(o,dia){
  const c=cli(o.clienteId),cf=S.cfg,ob=S.obras.find(b=>b.id===o.obraId);
- return {cliente:c.nome,cpf_cliente:c.doc||'____________________',telefone_cliente:c.tel||'____________________',endereco_cliente:c.end||'____________________',numero:o.num,data_orcamento:fd(o.data),itens:o.itens.filter(i=>i.amb||i.desc).map(i=>`- ${(i.amb||'Item').toUpperCase()}: ${i.desc||''}${num(i.qtd)>1?' ('+i.qtd+' un.)':''}`).join('\n'),materiais:o.materiais.length?o.materiais.map(m=>'• '+m).join('\n'):'• Conforme combinado',total:R(totOrc(o)),pagamento:(condTodo(o)||'a combinar').replace(/\.\s*$/,''),condicoes:o.pagamento.length?'Formas aceitas: '+o.pagamento.join(', ')+'.':'',entrega:ob&&ob.entrega?fd(ob.entrega):'a combinar',empresa:(cf.empresa||'').toUpperCase(),cnpj_empresa:cf.cnpj||'____________________',endereco_empresa:cf.end,telefone_empresa:cf.tel,cidade:cf.cidade,hoje:fext(TODAY)};
+ return {cliente:c.nome,cpf_cliente:c.doc||'____________________',telefone_cliente:c.tel||'____________________',endereco_cliente:c.end||'____________________',numero:o.num,data_orcamento:fd(o.data),itens:o.itens.filter(i=>i.amb||i.desc).map(i=>`- ${(i.amb||'Item').toUpperCase()}: ${i.desc||''}${num(i.qtd)>1?' ('+i.qtd+' un.)':''}`).join('\n'),materiais:o.materiais.length?o.materiais.map(m=>'• '+m).join('\n'):'• Conforme combinado',total:R(totOrc(o)),pagamento:(condTodo(o)||'a combinar').replace(/\.\s*$/,''),condicoes:o.pagamento.length?'Formas aceitas: '+o.pagamento.join(', ')+'.':'',entrega:ob&&ob.entrega?fd(ob.entrega):'a combinar',empresa:(cf.empresa||'').toUpperCase(),cnpj_empresa:cf.cnpj||'____________________',endereco_empresa:cf.end,telefone_empresa:cf.tel,cidade:cf.cidade,hoje:fext(dia||TODAY)};
 }
 /* texto do contrato em blocos (um por linha), já com negrito e títulos */
-function contratoBlocos(o,bonito){
- const v=contratoValores(o);
+function contratoBlocos(o,bonito,dia){
+ const v=contratoValores(o,dia);
  const linhas=S.cfg.contrato.replace(/\{(\w+)\}/g,(m,k)=>k in v?v[k]:m).split('\n');
  const tit=(linhas.shift()||'').trim();
  const neg=t=>t.replace(/\b(CONTRATADO|CONTRATANTE|CONTRATADA)\b/g,'<b>$1</b>');
@@ -1137,46 +1166,132 @@ function paginar(fila,nova){
   if(ar.scrollHeight>ar.clientHeight+2&&ar.childNodes.length>nodes.length){nodes.forEach(n=>ar.removeChild(n));const ant=ar.lastElementChild;const leva=ant&&ant.tagName==='H3'&&ar.children.length>1?[ant]:[];leva.forEach(n=>ar.removeChild(n));ar=nova();pgs.push(ar);[...leva,...nodes].forEach(n=>ar.appendChild(n))}}
  return pgs.length;
 }
-function docContrato(o,bonito){
+/* cópia congelada do contrato: o que vai para o link e o que o PDF mostra */
+const fotoTag=(g,cls)=>g.startsWith('img/')?`<img${cls?` class="${cls}"`:''} src="${esc(g)}" alt="">`:`<img${cls?` class="${cls}"`:''} data-foto="${esc(g)}" alt="">`;
+const fmtDoc=d=>{d=String(d||'').replace(/\D/g,'');return d.length===11?d.replace(/(\d{3})(\d{3})(\d{3})(\d{2})/,'$1.$2.$3-$4'):d.length===14?d.replace(/(\d{2})(\d{3})(\d{3})(\d{4})(\d{2})/,'$1.$2.$3/$4-$5'):d};
+const quandoLocal=iso=>{const t=Date.parse(iso);return isNaN(t)?String(iso||''):new Date(t-new Date().getTimezoneOffset()*6e4).toISOString()};
+const carimbo=a=>a&&a.remoto?`<small class="crb">Assinado eletronicamente pelo link em ${fd(a.quando.slice(0,10))} às ${a.quando.slice(11,16)}${a.cpf?` · CPF ${esc(fmtDoc(a.cpf))}`:a.cpfFim?` · CPF terminado em ${esc(a.cpfFim)}`:''}${a.ip?` · IP ${esc(a.ip)}`:''}${a.hash?` · código ${esc(a.hash.slice(0,12).toUpperCase())}`:''}</small>`:'';
+const limpaHtml=h=>{const t=document.createElement('template');t.innerHTML=String(h||'');const ok={P:1,B:1,I:1,H3:1,UL:1,LI:1,DIV:1,SPAN:1};
+ const anda=n=>[...n.childNodes].forEach(x=>{if(x.nodeType===1){if(!ok[x.tagName]){x.replaceWith(document.createTextNode(x.textContent));return}[...x.attributes].forEach(a=>{if(a.name!=='class')x.removeAttribute(a.name)});anda(x)}else if(x.nodeType!==3)x.remove()});
+ anda(t.content);const d=document.createElement('div');d.appendChild(t.content);return d.innerHTML};
+function contratoSnap(o,dia,publico){
+ const c=cli(o.clienteId),cf=S.cfg;const {tit,blocos}=contratoBlocos(o,true,dia);const fotos=galSel();const fp=fotos.filter(g=>g.startsWith('img/'));
+ return {v:1,num:o.num,titulo:o.titulo,cliente:c.nome,empresa:cf.empresa,tel:cf.tel,insta:cf.insta,sobre:cf.sobre||'',frase:cf.frase||'',
+  difs:(cf.difs||[]).filter(x=>x&&x.t&&x.t.trim()).map(x=>({t:x.t,d:x.d||''})),mvv:[['Missão',cf.missao],['Visão',cf.visao],['Valores',cf.valores]].filter(x=>(x[1]||'').trim()),
+  fotos:publico?(fp.length?fp:GAL):fotos,assinEmp:cf.assin||null,tit,blocos,dia:dia||TODAY};
+}
+function capaContrato(d){
+ const capa=(d.fotos||[]).find(g=>g.startsWith('img/'))||'img/ripado-led.jpg';
+ return `<section class="pg fix cap" style="background-image:url('${esc(capa)}')"><img class="lgo" src="img/logo-branca.png" alt="MK Ambientes Planejados">
+  <div><h1>Contrato de prestação de serviços</h1><div class="meta"><div>Contratante<b>${esc(d.cliente)}</b></div><div style="text-align:right">${esc(d.titulo)}<br>Orçamento ${esc(d.num)} · ${fext(d.dia)}</div></div></div></section>
+ <section class="pg fix pin"><div class="k">Quem somos</div><h2>${esc(d.empresa)}</h2><p style="font-size:12.5pt">${esc(d.sobre)}</p>
+  ${d.difs.length?`<div class="dif" style="grid-template-columns:repeat(${d.difs.length},1fr)">${d.difs.map(x=>`<div><b>${esc(x.t)}</b><span class="mut">${esc(x.d)}</span></div>`).join('')}</div>`:''}
+  ${d.mvv.length?`<div class="mvv" style="grid-template-columns:repeat(${d.mvv.length},1fr)">${d.mvv.map(([k,x])=>`<div><b>${esc(k)}</b>${esc(x)}</div>`).join('')}</div>`:''}
+  ${d.frase?`<div class="frase">“${esc(d.frase)}”<cite>Maxwel, ${esc(d.empresa)}</cite></div>`:''}
+  <div class="k" style="margin-top:6mm">Trabalhos entregues</div><div class="gal">${d.fotos.map(g=>fotoTag(g)).join('')}</div>
+  <div class="rod"><span>${esc(d.empresa)} · ${esc(d.tel)} · ${esc(d.insta)}</span><span>Orçamento ${esc(d.num)}</span></div></section>`;
+}
+function folhasContrato(d,box,assin){
+ let n=0;const fot=d.fotos.length?d.fotos:['img/ripado-led.jpg'];
+ const nova=()=>{n++;const sec=document.createElement('section');sec.className='pg fix cb';sec.innerHTML=`${fotoTag(fot[n%fot.length],'fu')}<div class="cab"><img src="img/logo.png" alt="MK"><span>Contrato · orçamento ${esc(d.num)}</span></div><div class="ar"></div><div class="pn"><span>${esc(d.empresa)} · ${esc(d.tel)} · ${esc(d.insta)}</span><span></span></div>`;box.appendChild(sec);return sec.querySelector('.ar')};
+ const sg=`<div class="sgc"><div>${assin&&assin.img?`<img src="${esc(assin.img)}" alt="">`:''}<b>${esc(d.cliente)}</b><br>Contratante (cliente)${carimbo(assin)}</div><div>${d.assinEmp?`<img src="${esc(d.assinEmp)}" alt="">`:''}<b>${esc(d.empresa)}</b><br>Contratado (empresa)</div></div>`;
+ paginar(['<h3 class="h0">As partes</h3>',...d.blocos.map(limpaHtml),sg],nova);
+ const tot=[...box.querySelectorAll('.pn span:last-child')];tot.forEach((x,i)=>x.textContent=`Página ${i+1} de ${tot.length}`);
+}
+function docContrato(o,bonito,link){
  const c=cli(o.clienteId),cf=S.cfg;
- const {tit,blocos}=contratoBlocos(o,bonito);
- const sgImg=x=>x?`<img src="${x}" alt="">`:'';
- const assinaturas=bonito?`<div class="sgc"><div>${sgImg(o.assin&&o.assin.img)}<b>${esc(c.nome)}</b><br>Contratante (cliente)</div><div>${sgImg(cf.assin)}<b>${esc(cf.empresa)}</b><br>Contratado (empresa)</div></div>`:`<div class="sgc"><div>${sgImg(o.assin&&o.assin.img)}CONTRATANTE (CLIENTE)</div><div>${sgImg(cf.assin)}CONTRATADO (EMPRESA)</div></div>`;
+ const dia=o.link&&o.link.dia;
  const falta=[c.doc?'':`Falta o CPF ou CNPJ de ${esc(c.nome)}: no contrato sai uma linha em branco. <a href="#cliente/${c.id}">Abrir o cadastro</a>`,c.end?'':`Falta o endereço de ${esc(c.nome)}.`,cf.cnpj?'':'Falta o CNPJ da MK em Ajustes.'];
  const nomeArq=`Contrato ${o.num} - ${c.nome}.pdf`.replace(/[\\/:*?"<>|]/g,'');
- let extra='';
  if(bonito){
-  const zapTx=`Oi ${prim(c.nome)}, tudo bem? Segue o contrato da ${cf.empresa} para ${o.titulo}. Qualquer dúvida é só me chamar.`;
+  const url=link?location.origin+location.pathname+'#assinar/'+link:'';
+  const zapTx=`Oi ${prim(c.nome)}, tudo bem? Segue o contrato da ${cf.empresa} para ${o.titulo}.${url?` Para assinar, é só abrir este link e assinar com o dedo: ${url}`:''} Qualquer dúvida é só me chamar.`;
   const PODE=!!(navigator.canShare&&window.File&&(()=>{try{return navigator.canShare({files:[new File(['x'],'x.pdf',{type:'application/pdf'})]})}catch(e){return false}})());
   st.pdf={nome:nomeArq,tx:zapTx,tel:c.tel,arq:null,p:null,oid:o.id};
-  extra=PODE?`<button class="btn s zap" data-a="pdfEnviar" id="pdfb" data-r="${esc(icon('zap'))} Enviar PDF" disabled>Preparando PDF...</button>`:`<button class="btn s" data-a="pdfBaixar" id="pdfb" data-r="1. Baixar PDF" disabled>Preparando PDF...</button>${c.tel?`<a class="btn s zap" href="${wa(c.tel,zapTx)}" target="_blank" rel="noopener">${icon('zap')} 2. WhatsApp</a>`:''}`;
-  const fotos=galSel();const fundo=i=>fotos.length?fotos[i%fotos.length]:'img/ripado-led.jpg';
-  const mvv=[['Missão',cf.missao],['Visão',cf.visao],['Valores',cf.valores]].filter(x=>(x[1]||'').trim());
-  const difs=(cf.difs||[]).filter(x=>x&&x.t&&x.t.trim());
-  if(me.papel==='m8'&&mvv.length<3)falta.push(`Faltam ${['missão','visão','valores'].filter((k,i)=>!(([cf.missao,cf.visao,cf.valores][i])||'').trim()).join(', ')} da MK em Ajustes: a página "Quem somos" sai sem isso.`);
-  abrirDoc(`Contrato ${o.num} · ${c.nome}`,`
-  <section class="pg fix cap" style="background-image:url('${fotos[0]&&fotos[0].startsWith('img/')?fotos[0]:'img/ripado-led.jpg'}')"><img class="lgo" src="img/logo-branca.png" alt="MK Ambientes Planejados">
-   <div><h1>Contrato de prestação de serviços</h1><div class="meta"><div>Contratante<b>${esc(c.nome)}</b></div><div style="text-align:right">${esc(o.titulo)}<br>Orçamento ${esc(o.num)} · ${fext(TODAY)}</div></div></div></section>
-  <section class="pg fix pin"><div class="k">Quem somos</div><h2>${esc(cf.empresa)}</h2><p style="font-size:12.5pt">${esc(cf.sobre)}</p>
-   ${difs.length?`<div class="dif" style="grid-template-columns:repeat(${difs.length},1fr)">${difs.map(x=>`<div><b>${esc(x.t)}</b><span class="mut">${esc(x.d||'')}</span></div>`).join('')}</div>`:''}
-   ${mvv.length?`<div class="mvv" style="grid-template-columns:repeat(${mvv.length},1fr)">${mvv.map(([k,x])=>`<div><b>${k}</b>${esc(x)}</div>`).join('')}</div>`:''}
-   ${cf.frase?`<div class="frase">“${esc(cf.frase)}”<cite>Maxwel, ${esc(cf.empresa)}</cite></div>`:''}
-   <div class="k" style="margin-top:6mm">Trabalhos entregues</div><div class="gal">${fotos.map(galImg).join('')}</div>${rod(o)}</section>
-  <div id="cfolhas"></div>`,extra,falta.filter(Boolean).join('<br>'));
-  let n=0;const box=$('#cfolhas');
-  const nova=()=>{n++;const sec=document.createElement('section');sec.className='pg fix cb';const f=fundo(n);sec.innerHTML=`${f.startsWith('img/')?`<img class="fu" src="${f}" alt="">`:`<img class="fu" data-foto="${f}" alt="">`}<div class="cab"><img src="img/logo.png" alt="MK"><span>Contrato · orçamento ${esc(o.num)}</span></div><div class="ar"></div><div class="pn"><span>${esc(cf.empresa)} · ${esc(cf.tel)} · ${esc(cf.insta)}</span><span></span></div>`;box.appendChild(sec);return sec.querySelector('.ar')};
-  const fila=['<h3 style="margin-top:0">As partes</h3>',...blocos,assinaturas];
-  paginar(fila,nova);hidratar();
-  const tot=$$('#cfolhas .pn span:last-child');tot.forEach((x,i)=>x.textContent=`Página ${i+1} de ${tot.length}`);
+  const extra=PODE?`<button class="btn s zap" data-a="pdfEnviar" id="pdfb" data-r="${esc(icon('zap'))} Enviar PDF" disabled>Preparando PDF...</button>`:`<button class="btn s" data-a="pdfBaixar" id="pdfb" data-r="1. Baixar PDF" disabled>Preparando PDF...</button>${c.tel?`<a class="btn s zap" href="${wa(c.tel,zapTx)}" target="_blank" rel="noopener">${icon('zap')} 2. WhatsApp</a>`:''}`;
+  if(o.assin&&o.assin.remoto)falta.unshift(`<b>Contrato assinado pelo cliente</b> em ${fd(o.assin.quando.slice(0,10))} às ${o.assin.quando.slice(11,16)}.`);
+  else if(url)falta.unshift(`O link para o cliente assinar vai junto na mensagem. Quando ele assinar, a assinatura aparece aqui sozinha. <a href="${esc(url)}" target="_blank" rel="noopener">Ver o que o cliente vê</a>`);
+  const mv=[cf.missao,cf.visao,cf.valores];
+  if(me.papel==='m8'&&mv.some(x=>!(x||'').trim()))falta.push(`Faltam ${['missão','visão','valores'].filter((k,i)=>!(mv[i]||'').trim()).join(', ')} da MK em Ajustes: a página "Quem somos" sai sem isso.`);
+  const d=contratoSnap(o,dia);
+  abrirDoc(`Contrato ${o.num} · ${c.nome}`,capaContrato(d)+'<div id="cfolhas"></div>',extra,falta.filter(Boolean).join('<br>'));
+  folhasContrato(d,$('#cfolhas'),o.assin);hidratar();
   const pb=()=>$('#pdfb');
   st.pdf.p=gerarPdf(st.pdf.nome).then(f=>{if(st.pdf)st.pdf.arq=f;const b=pb();if(b){b.disabled=false;b.innerHTML=b.dataset.r}return f},e=>{const b=pb();if(b){b.disabled=false;b.innerHTML=b.dataset.r}throw e});st.pdf.p.catch(()=>{});
   return;
  }
  st.pdf=null;
+ const {tit,blocos}=contratoBlocos(o,false,o.assin&&o.assin.remoto?dia:undefined);
+ const sgImg=x=>x?`<img src="${esc(x)}" alt="">`:'';
+ const assinaturas=`<div class="sgc"><div>${sgImg(o.assin&&o.assin.img)}CONTRATANTE (CLIENTE)${carimbo(o.assin)}</div><div>${sgImg(cf.assin)}CONTRATADO (EMPRESA)</div></div>`;
  abrirDoc(`Contrato ${o.num} · ${c.nome}`,`<div id="cfolhas"></div>`,'',falta.filter(Boolean).join('<br>'));
  const box=$('#cfolhas');let n=0;
  const nova=()=>{n++;const sec=document.createElement('section');sec.className='pg fix cs';sec.innerHTML=`<img class="agua" src="img/logo-agua.png" alt=""><div class="ar">${n===1?`<div class="topo"><img src="img/logo.png" alt="MK Ambientes Planejados"></div><h1 style="text-align:center;margin-bottom:6mm">${esc(tit)}.</h1>`.replace('..','.'):''}</div>`;box.appendChild(sec);return sec.querySelector('.ar')};
  paginar([...blocos,assinaturas],nova);
+}
+/* link para o cliente assinar (só com a nuvem ligada) */
+const tokenNovo=()=>{const A='abcdefghijkmnopqrstuvwxyzABCDEFGHJKLMNPQRSTUVWXYZ23456789';const a=new Uint8Array(28);crypto.getRandomValues(a);return [...a].map(x=>A[x%A.length]).join('')};
+const sha=async t=>[...new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(t)))].map(b=>b.toString(16).padStart(2,'0')).join('');
+async function linkAssinar(o){
+ if(!NV||!ses||!gestor()||o.assin)return null;
+ const dia=o.link&&o.link.dia||TODAY;let snap=contratoSnap(o,dia,true);let k=await sha(JSON.stringify(snap));
+ if(o.link&&o.link.k===k)return o.link.t;
+ if(o.link)sb('/rest/v1/assinaturas?token=eq.'+encodeURIComponent(o.link.t),{method:'PATCH',headers:{Prefer:'return=minimal'},body:JSON.stringify({cancelado:true})}).catch(()=>{});
+ if(dia!==TODAY){snap=contratoSnap(o,TODAY,true);k=await sha(JSON.stringify(snap))}
+ const t=tokenNovo();
+ await sb('/rest/v1/assinaturas',{method:'POST',headers:{Prefer:'return=minimal'},body:JSON.stringify({token:t,orc_id:o.id,doc:snap})});
+ o.link={t,k,dia:TODAY};save();return t;
+}
+/* traz para o orçamento a assinatura feita pelo link */
+async function buscaAssin(){
+ if(!NV||!ses||!me||!gestor())return false;const pend=S.orcs.filter(o=>o.link&&o.link.t&&!o.assin);
+ if(!pend.length||Date.now()-(nv.ba||0)<45000)return false;nv.ba=Date.now();
+ const rs=await (await sb('/rest/v1/assinaturas?select=token,assinado_em,nome,cpf,img,ip,hash&assinado_em=not.is.null&token=in.('+pend.map(o=>o.link.t.replace(/[^A-Za-z0-9]/g,'')).join(',')+')')).json();
+ let m=false;for(const r of rs){const o=pend.find(x=>x.link.t===r.token);if(!o||o.assin)continue;o.assin={img:r.img,nome:r.nome,quando:quandoLocal(r.assinado_em),cpf:r.cpf,ip:r.ip,hash:r.hash,remoto:true};m=true;toast(`${prim(r.nome)} assinou o contrato ${o.num}`)}
+ if(m)save();return m;
+}
+/* página que o cliente abre pelo link, sem login */
+const cpfOk=d=>{d=String(d||'').replace(/\D/g,'');
+ if(d.length===11){if(/^(\d)\1+$/.test(d))return false;const dv=n=>{let s=0;for(let i=0;i<n;i++)s+=+d[i]*(n+1-i);const r=s*10%11;return r===10?0:r};return dv(9)===+d[9]&&dv(10)===+d[10]}
+ if(d.length===14){if(/^(\d)\1+$/.test(d))return false;const dv=n=>{const w=n===12?[5,4,3,2,9,8,7,6,5,4,3,2]:[6,5,4,3,2,9,8,7,6,5,4,3,2];let s=0;for(let i=0;i<n;i++)s+=+d[i]*w[i];const r=s%11;return r<2?0:11-r};return dv(12)===+d[12]&&dv(13)===+d[13]}
+ return false};
+let asnD=null,asnPad=null;
+const rpc=async(f,b)=>{const r=await fetch(NUVEM.url+'/rest/v1/rpc/'+f,{method:'POST',headers:{apikey:NUVEM.key,Authorization:'Bearer '+NUVEM.key,'Content-Type':'application/json'},body:JSON.stringify(b)});const j=await r.json().catch(()=>null);if(!r.ok){const e=new Error((j&&j.message)||r.statusText);e.status=r.status;throw e}return j};
+function padInline(c){
+ const r=c.getBoundingClientRect(),k=Math.min(devicePixelRatio||1,2);c.width=r.width*k;c.height=r.height*k;const g=c.getContext('2d');g.scale(k,k);g.lineWidth=2.6;g.lineCap='round';g.lineJoin='round';g.strokeStyle='#141210';
+ let on=false,riscou=false;const pt=e=>{const b=c.getBoundingClientRect();return[e.clientX-b.left,e.clientY-b.top]};
+ c.onpointerdown=e=>{on=true;c.setPointerCapture(e.pointerId);g.beginPath();g.moveTo(...pt(e))};
+ c.onpointermove=e=>{if(!on)return;g.lineTo(...pt(e));g.stroke();riscou=true};
+ c.onpointerup=c.onpointercancel=()=>on=false;
+ asnPad={ok:()=>riscou,limpa:()=>{g.clearRect(0,0,c.width,c.height);riscou=false},img:()=>c.toDataURL('image/png')};
+}
+async function renderAssinar(){
+ const t=(location.hash.split('/')[1]||'').replace(/[^A-Za-z0-9]/g,'');
+ document.title='Contrato · MK Ambientes Planejados';
+ const casca=h=>{$('#app').innerHTML=`<main class="asn">${h}</main>`};
+ const topo=(tt,sub,bg)=>`<div class="ah" style="background-image:url('${esc(bg||'img/ripado-led.jpg')}')"><img src="img/logo-branca.png" alt="MK Ambientes Planejados"><h1>${tt}</h1><p>${sub}</p></div>`;
+ casca(topo('Abrindo o contrato...',''));
+ let r=null;if(NUVEM.url&&t.length>=24)try{r=await rpc('contrato_ver',{t})}catch(e){}
+ if(!r||!r.doc)return casca(topo('Link não encontrado','Confira se o link veio inteiro na mensagem ou peça um novo para a MK.'));
+ if(r.cancelado&&!r.assinado_em)return casca(topo('Este link foi trocado','O contrato mudou e a MK mandou um link novo. Use o link mais recente da conversa.'));
+ const d=r.doc;asnD={t,d};
+ const fp=(d.fotos||[]).filter(g=>g.startsWith('img/'));
+ const assinado=r.assinado_em?{img:r.img,nome:r.nome,quando:quandoLocal(r.assinado_em),cpfFim:r.cpf_fim,hash:r.hash,remoto:true}:null;
+ asnD.assinado=assinado;
+ const corpo=`<div class="ac"><p>${esc(d.sobre)}</p>${d.frase?`<div class="frase">“${esc(d.frase)}”<cite>Maxwel, ${esc(d.empresa)}</cite></div>`:''}
+  ${d.mvv&&d.mvv.length?`<div class="mvv">${d.mvv.map(([k,x])=>`<div><b>${esc(k)}</b>${esc(x)}</div>`).join('')}</div>`:''}
+  ${fp.length?`<div class="gal">${fp.slice(0,6).map(g=>`<img src="${esc(g)}" alt="">`).join('')}</div>`:''}
+  <h3>As partes</h3>${(d.blocos||[]).map(limpaHtml).join('')}</div>`;
+ const fim=assinado?`<div class="fm"><div class="okA"><b>Contrato assinado.</b> ${esc(assinado.nome)} assinou em ${fd(assinado.quando.slice(0,10))} às ${assinado.quando.slice(11,16)}.</div>${assinado.img?`<img class="asg" src="${esc(assinado.img)}" alt="Assinatura">`:''}${carimbo(assinado)}<div class="acts"><button class="btn p" data-a="asnPdf">Ver e salvar o contrato assinado</button></div></div>`
+  :`<form class="fm stack" data-f="asn" novalidate><h2>Assinar o contrato</h2><p class="mut" style="margin:0">Leia o contrato acima. Para assinar, confira seu nome, coloque o CPF e assine com o dedo no quadro.</p>
+   <label class="f">Nome completo<input type="text" name="nome" autocomplete="name" value="${esc(d.cliente)}"></label>
+   <label class="f">CPF<input type="text" name="cpf" inputmode="numeric" autocomplete="off" placeholder="000.000.000-00"></label>
+   <div class="f"><span style="font-size:13.5px;font-weight:600">Sua assinatura</span><canvas id="asnpad" aria-label="Quadro para assinar com o dedo"></canvas><button type="button" class="btn s" data-a="asnLimpa" style="justify-self:start">Limpar a assinatura</button></div>
+   <label class="ck"><input type="checkbox" name="li" value="1"> Li o contrato e concordo com tudo o que está nele.</label>
+   <p class="erro" id="asnErro" role="alert"></p>
+   <div class="acts" style="margin-top:0"><button class="btn p" type="submit">Assinar contrato</button></div></form>`;
+ casca(topo('Contrato de prestação de serviços',`Para ${esc(d.cliente)} · ${esc(d.titulo)}`,fp[0])+corpo+fim);
+ if(!assinado)padInline($('#asnpad'));
 }
 
 /* ---------- ações ---------- */
@@ -1237,7 +1352,9 @@ const A={
  rascLimpa:()=>{localStorage.removeItem(KEY+'-rasc');st.rasc=novoOrc('');st.rascRec=false;render()},
  docProp:id=>docProposta(S.orcs.find(x=>x.id===id)),
  docCont:id=>docContrato(S.orcs.find(x=>x.id===id)),
- docContB:id=>{const o=S.orcs.find(x=>x.id===id);if(!cli(o.clienteId).tel)toast('Esse cliente está sem WhatsApp no cadastro');docContrato(o,true)},
+ docContB:async id=>{const o=S.orcs.find(x=>x.id===id);if(!cli(o.clienteId).tel)toast('Esse cliente está sem WhatsApp no cadastro');let t=null;if(NV&&!o.assin){toast('Preparando o link de assinatura...');try{t=await linkAssinar(o)}catch(e){toast('Não deu para criar o link de assinatura. Confira a internet e tente de novo.')}}docContrato(o,true,t)},
+ asnLimpa:()=>asnPad&&asnPad.limpa(),
+ asnPdf:()=>{if(!asnD)return;abrirDoc('Contrato '+asnD.d.num+' · '+asnD.d.cliente,capaContrato(asnD.d)+'<div id="cfolhas"></div>');folhasContrato(asnD.d,$('#cfolhas'),asnD.assinado)},
  docFechar:()=>{const on=$('#doc').classList.contains('on');$('#doc').classList.remove('on');document.title='MK · Gestão';if(on&&docFoco&&document.contains(docFoco))docFoco.focus();docFoco=null},
  imprimir:()=>{try{window.print()}catch(e){toast('Este navegador não deixou imprimir daqui')}},
  assinCli:id=>padModal('Assinatura do cliente',true,(img,nome)=>{const o=S.orcs.find(x=>x.id===id);o.assin={img,nome,quando:new Date(Date.now()-new Date().getTimezoneOffset()*6e4).toISOString()};save();render();toast('Assinatura salva')}),
@@ -1323,6 +1440,14 @@ const F={
   o.pent=t?Math.round((ent+jaP)/t*1000)/10:0;o.entR=ent+jaP;if(fd.has('cond'))o.cond=String(fd.get('cond')||'').trim();o.nparc=resto>0?n:0;o.status='aprovado';const b=S.obras.find(x=>x.id===o.obraId);if(b){b.valor=t;if(fd.get('entr'))b.entrega=fd.get('entr');if(b.etapa==='orcamento')b.etapa='apresentacao'}save();fechar();render();toast('Aprovado. Parcelas lançadas no financeiro')},
  fin:fd=>{const rep=Math.min(24,Math.max(1,Math.round(num(fd.get('rep'))||1)));for(let i=0;i<rep;i++)S.fin.push({id:uid(),tipo:fd.get('tipo'),desc:String(fd.get('desc')).trim()+(rep>1?` (${i+1}/${rep})`:''),valor:num(fd.get('valor')),venc:addM(fd.get('venc'),i),pago:i===0&&!!fd.get('pago'),clienteId:fd.get('cli')||''});st.fm=String(fd.get('venc')).slice(0,7);save();fechar();render();toast('Conta lançada')},
  cfg:fd=>{guardaCfg(fd);render();toast('Ajustes salvos')},
+ asn:async(fd,f)=>{const e=$('#asnErro');const err=m=>{e.textContent=m};const nome=String(fd.get('nome')||'').trim().replace(/\s+/g,' ');const cpf=String(fd.get('cpf')||'').replace(/\D/g,'');
+  if(nome.split(' ').length<2)return err('Escreva o nome completo.');
+  if(!cpfOk(cpf))return err('Confira o CPF: os números não batem.');
+  if(!asnPad||!asnPad.ok())return err('Assine com o dedo no quadro.');
+  if(!fd.get('li'))return err('Marque que leu e concorda com o contrato.');
+  const b=f.querySelector('button[type=submit]');b.disabled=true;b.textContent='Assinando...';err('');
+  try{await rpc('contrato_assinar',{t:asnD.t,nome,cpf,img:asnPad.img()});await renderAssinar();scrollTo(0,document.body.scrollHeight)}
+  catch(x){b.disabled=false;b.textContent='Assinar contrato';err(/já assinado/.test(x.message)?'Este contrato já foi assinado.':/trocado/.test(x.message)?'Este link foi trocado por um novo. Use o link mais recente da conversa.':/CPF/.test(x.message)?'Confira o CPF.':'Não deu para assinar agora. Confira a internet e tente de novo.')}},
  cfgX:fd=>{const c=S.cfg;['empresa','cnpj','tel','end','cidade','insta','sobre','missao','visao','valores','frase','contrato'].forEach(k=>c[k]=String(fd.get(k)||'').trim());c.difs=[0,1,2].map(i=>({t:String(fd.get('dif_t'+i)||'').trim(),d:String(fd.get('dif_d'+i)||'').trim()}));c.validade=num(fd.get('validade'));c.pagamento=fd.getAll('pag');Object.keys(c.msgs).forEach(k=>c.msgs[k]=String(fd.get('msg_'+k)||'').trim());save()},
  senha:async(fd,f)=>{const u=S.users.find(x=>x.id===f.dataset.id);const s=String(fd.get('s')||'');if(s.length<4){toast('Use pelo menos 4 caracteres');return}if(NV){try{await sb('/rest/v1/rpc/trocar_senha',{method:'POST',body:JSON.stringify({alvo:u.id,senha:s})});fechar();toast('Senha trocada')}catch(e){toast('Não deu para trocar. Confira a internet.')}return}u.h=await hashSenha(u.id,s);save();fechar();toast('Senha trocada')},
  mk:fd=>{const f=S.fotos.find(x=>x.id===st.fv.id);const t=String(fd.get('t')||'').trim();let m=null;if(t&&st.fv.pt){m={...st.fv.pt,...(st.fv.p2?{x2:st.fv.p2.x,y2:st.fv.p2.y}:{}),t,por:me.id};f.marcas.push(m)}st.fv.pt=null;st.fv.p2=null;st.fv.txt='';st.fv.add=false;save();fotoModal();render();if(m)toast('Medida na foto',()=>{f.marcas=f.marcas.filter(x=>x!==m);save();render();if($('#ov').classList.contains('on'))fotoModal()})},
@@ -1344,6 +1469,7 @@ document.addEventListener('click',e=>{
   if(el.tagName!=='A'&&el.type!=='checkbox')e.preventDefault();
  a(el.dataset.id,el,e)});
 $('#ov').addEventListener('click',e=>{if(e.target.id==='ov')fechar()});
+document.addEventListener('change',e=>{if(e.target.closest&&e.target.closest('form[data-f=asn]')){const x=$('#asnErro');if(x)x.textContent=''}});
 document.addEventListener('input',e=>{const id=e.target.id;if(['q','cq','oq','fq'].includes(id)){st[id]=e.target.value;const pos=e.target.selectionStart;render();const n=$('#'+id);n.focus();n.setSelectionRange(pos,pos)}
  if(e.target.closest('form[data-f=cfg]'))autoCfg();if(e.target.closest('form[data-f=aprovar]'))aprevAtu();if(e.target.closest('form[data-f=orc]')){autoOrc();if(e.target.classList.contains('inv')){e.target.classList.remove('inv');const p=e.target.closest('label');p&&p.querySelector('.ferr')?.remove()}}
  if(e.target.closest('form[data-f=orc]')&&['qtd','val'].includes(e.target.name)){const tr=e.target.closest('tr');const q=num(tr.querySelector('[name=qtd]').value),v=num(tr.querySelector('[name=val]').value);tr.children[4].textContent=R(q*v);const tot=$$('form[data-f=orc] tbody tr').reduce((a,r)=>a+num(r.querySelector('[name=qtd]').value)*num(r.querySelector('[name=val]').value),0);$('.tot b').textContent=R(tot)}});
