@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-YQFLyXlOTPdZApp+9rooPAUhaPDA3hVBkobZenOzFLg='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self' blob: data:; connect-src 'self' data: blob: https://gtwxkyudwrmmynelifcc.supabase.co; worker-src 'self' blob:; manifest-src 'self'; frame-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-EUaVmwwvn+joYkRfgIjujGBAsUVuFyq7ptgxxqKwWTI='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self' blob: data:; connect-src 'self' data: blob: https://gtwxkyudwrmmynelifcc.supabase.co; worker-src 'self' blob:; manifest-src 'self'; frame-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
 <meta name="robots" content="noindex,nofollow">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>MK · Gestão</title>
@@ -226,6 +226,44 @@ label.f small{font-weight:400;color:var(--mut)}
 .sg img{position:absolute;bottom:100%;left:0;height:20mm;max-width:70mm;object-fit:contain}
 .rod{position:absolute;left:20mm;right:20mm;bottom:10mm;display:flex;justify-content:space-between;font-size:8.5pt;color:var(--mut);border-top:1px solid #e4dfd7;padding-top:3mm}
 .ctr{padding:20mm;white-space:pre-wrap;font-size:11pt}
+/* contrato simples: igual ao papel da MK (moldura, logo e marca d'água) */
+.cs{font-family:Arial,Helvetica,sans-serif;font-size:10.5pt;line-height:1.42;padding:16mm 22mm 16mm;display:flex;flex-direction:column}
+.cs:before{content:'';position:absolute;inset:9mm;border:2px solid #111;pointer-events:none}
+.cs .agua{position:absolute;left:50%;top:50%;width:105mm;transform:translate(-50%,-46%);opacity:.9;pointer-events:none}
+.cs .ar{position:relative;flex:1;overflow:hidden}
+.cs .topo{display:flex;align-items:flex-end;gap:6mm;margin:2mm 0 7mm}
+.cs .topo img{width:32mm}
+.cs h1{font:700 15pt Arial,Helvetica,sans-serif;margin:0 0 1mm;letter-spacing:.01em}
+.cs p{margin:0 0 2.4mm}
+.cs h3{font:700 10.5pt Arial,Helvetica,sans-serif;margin:5mm 0 2.4mm}
+.cs .it{margin:0 0 2mm 7mm}
+.cs .it b{font-style:italic;text-decoration:underline}
+.cs ul{margin:0 0 3mm 7mm;padding-left:5mm}
+.cs ul li{font-style:italic}
+.cs .sgc{display:grid;grid-template-columns:1fr 1fr;gap:16mm;margin-top:14mm}
+.cs .sgc div{border-top:1px solid #111;padding-top:2mm;font-weight:700;font-size:10pt;position:relative;min-height:9mm}
+.cs .sgc img{position:absolute;bottom:100%;left:0;height:18mm;max-width:70mm;object-fit:contain}
+/* contrato para enviar: com fotos das obras e a apresentação da MK */
+.cb{display:flex;flex-direction:column;padding:16mm 20mm 20mm;font-size:10.5pt;line-height:1.55}
+.cb .fu{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.09;pointer-events:none}
+.cb .cab{position:relative;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #d9d2c7;padding-bottom:3mm;margin-bottom:6mm;font-size:8.5pt;letter-spacing:.12em;text-transform:uppercase;color:var(--mut)}
+.cb .cab img{height:9mm}
+.cb .ar{position:relative;flex:1;overflow:hidden}
+.cb p{margin:0 0 2.6mm}
+.cb h3{font-family:'Playfair Display',Georgia,serif;font-weight:600;font-size:15pt;margin:6mm 0 3mm;color:#141210;text-transform:none;letter-spacing:0}
+.cb h3:before{content:'';display:block;width:12mm;height:2px;background:var(--wood2);margin-bottom:2.5mm}
+.cb .pt{display:grid;grid-template-columns:1fr 1fr;gap:6mm;margin:0 0 5mm}
+.cb .pt div{background:rgba(255,255,255,.85);border:1px solid #e4dfd7;padding:4mm 5mm}
+.cb .pt small{display:block;font-size:8.5pt;letter-spacing:.12em;text-transform:uppercase;color:var(--wood);font-weight:700;margin-bottom:1.5mm}
+.cb .it{display:grid;grid-template-columns:38mm 1fr;gap:4mm;border-bottom:1px solid #e4dfd7;padding:2.4mm 0;margin:0}
+.cb .it b{font-weight:700}
+.cb ul{margin:0 0 3mm;padding-left:5mm;columns:2;column-gap:8mm}
+.cb .vl{display:flex;justify-content:space-between;align-items:baseline;background:#141210;color:#fff;padding:3.5mm 5mm;margin:1mm 0 3mm}
+.cb .vl b{font-size:16pt}
+.cb .sgc{display:grid;grid-template-columns:1fr 1fr;gap:16mm;margin-top:16mm}
+.cb .sgc div{border-top:1px solid #141210;padding-top:2mm;font-size:10pt;position:relative;min-height:9mm}
+.cb .sgc img{position:absolute;bottom:100%;left:0;height:18mm;max-width:70mm;object-fit:contain}
+.cb .pn{position:absolute;left:20mm;right:20mm;bottom:9mm;display:flex;justify-content:space-between;font-size:8.5pt;color:var(--mut)}
 .ctr h1{font-size:15pt;text-align:center;margin-bottom:8mm;font-family:'Hanken Grotesk',sans-serif;letter-spacing:.02em}
 @page{size:A4;margin:0}
 @media print{
@@ -437,28 +475,75 @@ const KEY='mk-gestao-v1';
 const CK=NV?KEY+'-nv':KEY;
 let nvOk=false;
 let S;
-const CONTRATO=`CONTRATO DE FABRICAÇÃO E MONTAGEM DE MÓVEIS PLANEJADOS
+const CONTRATO=`CONTRATO DE PRESTAÇÃO DE SERVIÇOS
 
-CONTRATADA: {empresa}, {endereco_empresa}, telefone {telefone_empresa}.
+Contratado: {empresa} CNPJ: {cnpj_empresa}.
+Endereço: {endereco_empresa}.
+Contato: {telefone_empresa}.
 
-CONTRATANTE: {cliente}, CPF/CNPJ {cpf_cliente}, telefone {telefone_cliente}.
-Endereço da obra: {endereco_cliente}.
+Contratante: {cliente} CPF: {cpf_cliente} Contato: {telefone_cliente}
+Endereço: {endereco_cliente}.
 
-1. OBJETO
-Fabricação e montagem dos móveis descritos abaixo, conforme o orçamento nº {numero}, de {data_orcamento}:
+As partes acima identificadas têm, entre si, justas e acertadas o presente contrato de prestação de serviços, que se regerá pelas cláusulas seguintes e pelas condições de preço, forma e termo de pagamento descritos no presente.
+
+OBRIGAÇÕES DO CONTRATADO:
+
+Cláusula 1°. O CONTRATADO promete, através deste instrumento, fabricar, montar e instalar (se contratado) repassando ao CONTRATANTE os itens discriminados a seguir, conforme o orçamento nº {numero}:
+
+MÓVEIS PLANEJADOS:
 {itens}
 
-Materiais: {materiais}
+MATERIAIS:
+{materiais}
 
-2. VALOR E FORMA DE PAGAMENTO
-Valor total: {total}.
-Forma de pagamento: {pagamento}.
-{condicoes}
+INCLUSO INSTALAÇÃO? ( X ) SIM (   ) NÃO
 
-3. PRAZO
-Previsão de entrega e montagem: {entrega}.
+Cláusula 2°. O CONTRATADO não se responsabiliza pelo mau uso de produtos de limpeza, produto que possa ter corantes, química, ou qualquer outro tipo de corrosivo que possa vir a ocasionar manchas e avarias na madeira. O CONTRATANTE fica ciente que o material não é à prova d'água.
+No dia da entrega/instalação dos móveis o CONTRATANTE OU UM RESPONSÁVEL deverá fazer uma VISTORIA em todo material entregue/instalado para que não haja ressalvas e reclamações após a entrega/instalação. Havendo algum defeito comprovado no ato da vistoria, que seja relacionado ao acabamento ou material, o CONTRATADO deverá fazer o reparo em até 10 dias úteis. Caso a vistoria não seja feita, o CONTRATADO se reserva no direito de CONTESTAR QUALQUER RECLAMAÇÃO APÓS A ENTREGA.
+Obs. O CONTRATANTE FICA CIENTE DE QUE O SERVIÇO CONTRATADO FAZ PÓ E SUJEIRA E NÃO ESTÁ INCLUSA FAXINA PÓS INSTALAÇÃO.
+
+OBRIGAÇÕES DO CONTRATANTE:
+
+Cláusula 3°. O CONTRATANTE deve especificar com detalhes todas as informações necessárias para a realização do serviço (passagem de canos, fios, colunas de concreto, vigas, estrutura entre outros) e a forma de como ele deve ser entregue. Não havendo devidas especificações ou detalhamento, o CONTRATANTE ficará responsável por qualquer eventualidade e/ou prejuízos.
+Cláusula 4°. Caso haja alguma ocorrência, qualquer falha ou mau funcionamento do serviço executado, o CONTRATANTE deve comunicar o CONTRATADO tal situação, especificando o tipo de defeito, fornecendo informações necessárias para uma possível correção ou manutenção. O CONTRATADO deverá atender ao chamado em até 10 dias úteis.
+Cláusula 5°. Após o projeto executivo ser aprovado pelo CONTRATANTE para fabricação, se houver alteração, serão cobrados os custos adicionais da modificação do projeto.
+Depois da medição final, caso seja modificado o mármore, gesso ou qualquer tipo de revestimento que mude o projeto, será analisado se será necessária a mudança da data de entrega.
+Cláusula 6°. O eventual fornecimento de outros materiais, solicitados pelo CONTRATANTE, ou necessários na área de instalação, que vierem a alterar o projeto aprovado, poderá demandar maior prazo de execução bem como custos adicionais.
+Cláusula 7°. Os serviços contratados serão fabricados de acordo com o pedido do CONTRATANTE, pois são projetados em caráter exclusivo para cada cliente, e após a assinatura deste contrato o CONTRATANTE afirma estar ciente e de acordo com o projeto apresentado.
+Cláusula 8°. O projeto em questão não inclui instalação elétrica (exceto instalação de LED) e hidráulica.
+
+PRAZO DE ENTREGA E PAGAMENTOS:
+
+Cláusula 9°. O presente serviço será remunerado pela quantia de {total}.
+Pagos da seguinte forma: {pagamento}.
+Cláusula 10°. Os serviços contratados deverão ser entregues em 45 DIAS ÚTEIS, contando a partir do pagamento, de acordo com a forma estabelecida no presente contrato, podendo o mesmo ser alterado desde que acordado previamente entre as partes. O não cumprimento do prazo, após 10 dias corridos, acarretará multa de 10% do valor do contrato, devendo ser paga monetariamente ao CONTRATANTE. Poderá haver atrasos em casos em que o estado seja colocado em fase emergencial novamente, em decorrência da pandemia.
+Obs. Em dias chuvosos não haverá possibilidade de instalação.
+Cláusula 11°. O prazo para instalação é de 1 a 4 dias. Caso o CONTRATANTE, entre esses 4 dias, não esteja no local ou não puder recebê-los, será agendada uma nova data para finalização da instalação do móvel.
+Parágrafo único. O CONTRATADO deverá avisar o CONTRATANTE com no mínimo 3 dias de antecedência que o serviço será entregue, para que ele esteja apto a receber os prestadores de serviço. CASO O CONTRATANTE NÃO ESTEJA APTO PARA RECEBER O SERVIÇO NA DATA COMBINADA, DEVERÁ AGUARDAR UMA NOVA DATA EM QUE A EMPRESA CONTRATADA TENHA DISPONIBILIDADE PARA FAZER A ENTREGA, NÃO PODENDO ULTRAPASSAR 15 DIAS CORRIDOS. CASO TENHA ALGUM VALOR PENDENTE, O CONTRATANTE DEVERÁ FAZER O PAGAMENTO DO VALOR TOTAL NA DATA EM QUE SERIA FEITA A ENTREGA E AGUARDAR A NOVA DATA DE INSTALAÇÃO.
+A tolerância por qualquer uma das partes, com relação ao descumprimento de qualquer termo ou condição aqui ajustado, não será considerada como desistência em exigir o cumprimento de disposição nele contida, nem representará novação com relação à obrigação passada, presente ou futura, no tocante ao termo ou condição cujo descumprimento foi tolerado.
+
+GARANTIA
+
+É oferecida pelo CONTRATADO a garantia de 5 anos em TODO e QUALQUER móvel/serviço fornecido pelo mesmo, sendo estrutura, fixação, ferragens e todo sistema que compõe o móvel. Não será fornecida a garantia quando caracterizado mau uso do CONTRATANTE, como: umidade, queda ou impacto do móvel, cupim etc.
+OBSERVAÇÃO: Não é oferecida pelo CONTRATADO garantia de vida útil de LEDs.
+
+DA RESCISÃO MOTIVADA
+
+Cláusula 12°. A partir da assinatura deste contrato, caso o CONTRATANTE queira rescindir o presente instrumento, ou desistir de algum serviço contratado, em que haja qualquer tipo de motivo relevante, a outra parte deverá ser restituída das despesas que possam ter ocorrido pela compra de materiais, orçamentos, visitas, dentre outras necessárias para a execução do projeto, acrescida de multa de 10% do valor total do serviço cancelado e a não devolução do valor pago na entrada.
+
+DAS CONDIÇÕES GERAIS
+
+Cláusula 13°. Mediante contrato fica estabelecido que o CONTRATANTE está de total acordo e que revisou todas as medidas e o projeto que será executado, e que SE HOUVER QUALQUER MUDANÇA NO PROJETO FICA POR SUA RESPONSABILIDADE ARCAR COM EVENTUAIS CUSTAS, PODENDO TAMBÉM HAVER ALTERAÇÃO NO PRAZO DE ENTREGA.
+Fica pactuada entre as partes a total inexistência de vínculo trabalhista entre as partes contratantes, excluindo as obrigações previdenciárias e os encargos sociais, não havendo entre CONTRATADO e CONTRATANTE qualquer tipo de relação de subordinação.
+
+DO FORO
+
+Cláusula 14°. Para dirimir quaisquer controvérsias oriundas do presente contrato, as partes elegem o foro da comarca de HORTOLÂNDIA-SP. Por estarem assim justos e contratados, firmam o presente instrumento, em duas vias de igual teor.
 
 {cidade}, {hoje}.`;
+// o primeiro modelo do app (antes do contrato do Max): se ainda estiver salvo sem mudança, troca pelo novo
+const ehModeloAntigo=t=>/^CONTRATO DE FABRICAÇÃO E MONTAGEM DE MÓVEIS PLANEJADOS/.test(t||'')&&/\n1\. OBJETO\n/.test(t||'');
+const migraCfg=cf=>{if(!cf)return;if(!cf.contrato||ehModeloAntigo(cf.contrato))cf.contrato=CONTRATO;if(cf.cnpj===undefined)cf.cnpj='58.432.849/0001-14'};
 function seed(){
  const nasc=(ano,n)=>ano+'-'+add(TODAY,n).slice(5);
  const cl=(id,nome,tel,end,nasc,obs='')=>({id,nome,tel,end,nasc,obs,criado:add(TODAY,-60)});
@@ -495,7 +580,7 @@ function seed(){
   {id:'fx1',clienteId:'c1',src:'img/cozinha-vista.jpg',legenda:'Parede da pia (foto de exemplo)',marcas:[{x:28,y:58,t:'2,85 m'},{x:62,y:22,t:'altura 2,60 m'}],t:Date.now()-864e5*30},
   {id:'fx2',clienteId:'c1',src:'img/gourmet.jpg',legenda:'Área gourmet (foto de exemplo)',marcas:[{x:50,y:70,t:'1,90 m'}],t:Date.now()-864e5*30},
   {id:'fx3',clienteId:'c2',src:'img/closet.jpg',legenda:'Parede do closet (foto de exemplo)',marcas:[{x:45,y:50,t:'3,10 m'}],t:Date.now()-864e5*45}];
- S={v:1,cfg:{empresa:'MK Ambientes Planejados',tel:'(19) 99950-7538',end:'Av. Marcus Matiussi Curcio de Souza, 803, Parque Bella Ville, Hortolândia/SP',cidade:'Hortolândia',insta:'@planejados.mk',
+ S={v:1,cfg:{empresa:'MK Ambientes Planejados',cnpj:'58.432.849/0001-14',tel:'(19) 99950-7538',end:'Av. Marcus Matiussi Curcio de Souza, 803, Parque Bella Ville, Hortolândia/SP',cidade:'Hortolândia',insta:'@planejados.mk',
   sobre:'A MK fabrica e monta móveis planejados no Parque Bella Ville, em Hortolândia. O móvel é cortado, fitado e montado por quem trabalha aqui com a gente.',
   missao:'',visao:'',valores:'',frase:'A marcenaria não é minha, mas é do Senhor. Eu apenas administro.',validade:45,pagamento:['Pix','Dinheiro','Cartão de crédito','Cartão de débito'],assin:null,contrato:CONTRATO,
   msgs:{aniv:'Oi {nome}, aqui é o Max, da MK Ambientes Planejados. Passando pra te desejar um feliz aniversário! Que Deus abençoe muito o seu novo ano.',natal:'Oi {nome}, aqui é o Max, da MK. Feliz Natal pra você e sua família! Obrigado pela confiança.',ano:'Oi {nome}, aqui é o Max, da MK. Feliz Ano Novo! Que seja um ano abençoado pra vocês.',maes:'Oi {nome}, aqui é o Max, da MK. Feliz Dia das Mães!',pais:'Oi {nome}, aqui é o Max, da MK. Feliz Dia dos Pais!',cliente:'Oi {nome}, aqui é o Max, da MK. Hoje é o Dia do Cliente e eu queria agradecer por ter escolhido a gente.'}},
@@ -507,7 +592,7 @@ const save=()=>{if(nvOk)nvAgenda();try{localStorage.setItem(CK,JSON.stringify(S)
 try{S=JSON.parse(localStorage.getItem(CK))}catch(e){}
 if(!S||S.v!==1){seed();if(NV){S.users=[];['clientes','obras','orcs','fin','fotos'].forEach(k=>S[k]=[]);S.env={}}save()}
 if(!S.cfg.difs)S.cfg.difs=DIFS.map(x=>({...x}));
-if(S.cfg.contrato.includes('CONTRATANTE: {cliente}, telefone')&&!S.cfg.contrato.includes('{cpf_cliente}'))S.cfg.contrato=S.cfg.contrato.replace('CONTRATANTE: {cliente}, telefone','CONTRATANTE: {cliente}, CPF/CNPJ {cpf_cliente}, telefone');
+migraCfg(S.cfg);
 if(S.clientes.some(c=>c.id==='c6'&&c.pj===undefined&&/sorveteria/i.test(c.nome)))S.clientes.find(c=>c.id==='c6').pj=true;
 save();
 
@@ -545,7 +630,7 @@ const limpaLocal=()=>{base={};desde='';subir=[];grava(BASE,null);grava(DESDE,nul
 const sessaoCaiu=()=>{ses=null;grava(SES,null);me=null;nvOk=false;render();toast('Seu acesso saiu. Entre de novo.')};
 const plano=()=>{const m={};for(const c of COLS)if(podeVer(c))for(const x of S[c])m[c+'/'+x.id]=cj(x);if(podeVer('cfg'))m['cfg/main']=cj(S.cfg);if(podeVer('env'))for(const k of Object.keys(S.env))if(S.env[k])m['env/'+k]='true';return m};
 const parte=k=>{const i=k.indexOf('/');return[k.slice(0,i),k.slice(i+1)]};
-const poe=(c,id,d)=>{if(c==='cfg'){S.cfg=d;if(!S.cfg.difs)S.cfg.difs=DIFS.map(x=>({...x}));return}if(c==='env'){S.env[id]=true;return}const a=S[c];const i=a.findIndex(x=>x.id===id);if(i<0)a.push(d);else{const o=a[i];Object.keys(o).forEach(y=>delete o[y]);Object.assign(o,d)}};
+const poe=(c,id,d)=>{if(c==='cfg'){S.cfg=d;if(!S.cfg.difs)S.cfg.difs=DIFS.map(x=>({...x}));migraCfg(S.cfg);return}if(c==='env'){S.env[id]=true;return}const a=S[c];const i=a.findIndex(x=>x.id===id);if(i<0)a.push(d);else{const o=a[i];Object.keys(o).forEach(y=>delete o[y]);Object.assign(o,d)}};
 const tira=(c,id)=>{if(c==='env'){delete S.env[id];return}if(c==='cfg')return;const i=S[c].findIndex(x=>x.id===id);if(i>=0)S[c].splice(i,1)};
 const nvAgenda=()=>{if(!NV)return;clearTimeout(nv.t);nv.t=setTimeout(()=>nvSync(),500)};
 const nvFoto=id=>{if(!NV)return;subir.push(id);grava(SUBIR,subir)};
@@ -751,7 +836,7 @@ DET.orc=(id,qs)=>{
  const ult=S.orcs.filter(x=>x!==o&&x.materiais.length).sort((a,b)=>a.data<b.data?1:-1)[0];
  const abertas=!o.id&&o.clienteId?S.obras.filter(b=>b.clienteId===o.clienteId&&!['entregue','perdido'].includes(b.etapa)):[];
  return{t:o.id?`Orçamento ${esc(o.num)}`:'Novo orçamento',back:['#orcamentos','Orçamentos'],sub:(o.id?`${esc(cli(o.clienteId).nome)} · <span class="pill s-${o.status}">${OST[o.status]}</span>`:st.rascRec?'Rascunho recuperado. <button class="btn g s" data-a="rascLimpa">Começar do zero</button>':'Preencha e salve. Depois é só mandar a proposta.')+(bloq||o.status==='substituido'?'':` <span class="autos" id="autos" role="status">${o.id?'· Salva sozinho enquanto você digita':''}</span>`),
- tools:o.status==='substituido'?'':o.id?(bloq?`<button class="btn p" data-a="docCont" data-id="${o.id}">${icon('doc')} Contrato</button><button class="btn" data-a="mandar" data-id="${o.id}">${icon('zap')} Mandar proposta</button>`:`<button class="btn zap" data-a="mandar" data-id="${o.id}">${icon('zap')} Mandar proposta</button>`):'',h:`
+ tools:o.status==='substituido'?'':o.id?(bloq?`<button class="btn p" data-a="docCont" data-id="${o.id}">${icon('doc')} Contrato</button><button class="btn zap" data-a="docContB" data-id="${o.id}">${icon('zap')} Contrato para enviar</button><button class="btn" data-a="mandar" data-id="${o.id}">Mandar proposta</button>`:`<button class="btn zap" data-a="mandar" data-id="${o.id}">${icon('zap')} Mandar proposta</button>`):'',h:`
  <form data-f="orc" class="stack" novalidate>
   ${o.status==='aprovado'?`<div class="aviso" style="margin:0"><span><b>Aprovado.</b> Agora é o contrato, no botão lá em cima. A proposta e o contrato ficam travados como o cliente aprovou.</span><span style="display:flex;gap:6px;flex-shrink:0;flex-wrap:wrap">${o.obraId?`<a class="btn s" href="#obra/${o.obraId}">Ver a obra</a>`:''}<button type="button" class="btn s" data-a="novaVersao" data-id="${o.id}">Mudar o orçamento</button></span></div>`:''}${o.status==='substituido'?`<div class="aviso" style="margin:0"><span><b>Este orçamento foi trocado por uma versão nova.</b> As parcelas dele saíram do Financeiro.</span></div>`:''}
   ${o.id&&o.status==='aguardando'?(()=>{const v=valOrc(o);const n=o.enviado?dias(o.enviado,TODAY):0;const tel=cli(o.clienteId).tel;const tx=o.enviado?`Proposta mandada ${n?'há '+n+' dia'+(n>1?'s':''):'hoje'}`:'A proposta ainda não foi mandada';return`<div class="aviso" style="margin:0"><span><b>${tx}.</b> ${v?(v<TODAY?`A validade venceu em ${fd(v)}.`:`Vale até ${fd(v)}.`):''}</span>${o.enviado&&n>=3&&tel?`<a class="btn s" href="${wa(tel,chamarTx(o))}" target="_blank" rel="noopener">${icon('zap')} Chamar o cliente</a>`:''}</div>`})():''}
@@ -856,6 +941,7 @@ VIEWS.ajustes=()=>{
   <div class="card"><h2>Empresa</h2><div class="fg">
    <label class="f">Nome<input type="text" name="empresa" value="${esc(c.empresa)}"></label>
    <label class="f">WhatsApp<input type="tel" name="tel" value="${esc(c.tel)}"></label>
+   <label class="f">CNPJ, sai no contrato<input type="text" name="cnpj" value="${esc(c.cnpj||'')}"></label>
    <label class="f full">Endereço<input type="text" name="end" value="${esc(c.end)}"></label>
    <label class="f">Cidade, sai no fim do contrato<input type="text" name="cidade" value="${esc(c.cidade)}"></label>
    <label class="f">Instagram<input type="text" name="insta" value="${esc(c.insta)}"></label>
@@ -880,7 +966,7 @@ VIEWS.ajustes=()=>{
   </div>
    <h3 style="margin:18px 0 4px">Diferenciais</h3><p class="mut" style="margin:0 0 10px;font-size:14px">Os três destaques da página "Quem somos". Deixe vazio o que não vale para a MK.</p>
    <div class="fg">${[0,1,2].map(i=>`<label class="f">Destaque ${i+1}<input type="text" name="dif_t${i}" value="${esc((c.difs[i]||{}).t)}"></label><label class="f">Explicação<input type="text" name="dif_d${i}" value="${esc((c.difs[i]||{}).d)}"></label>`).join('')}</div></div>
-  <div><h3 style="margin:0 0 8px">Modelo de contrato</h3><p class="mut" style="margin:0 0 12px;font-size:14px">Modelo provisório. Troque pelo contrato que a MK usa. Campos que se preenchem sozinhos: {cliente} {cpf_cliente} {telefone_cliente} {endereco_cliente} {numero} {data_orcamento} {itens} {materiais} {total} {pagamento} {condicoes} {entrega} {empresa} {endereco_empresa} {telefone_empresa} {cidade} {hoje}</p>
+  <div><h3 style="margin:0 0 8px">Modelo de contrato</h3><p class="mut" style="margin:0 0 12px;font-size:14px">O contrato que a MK usa. Sai igual nos dois jeitos: o simples, para assinar na marcenaria, e o de enviar, com fotos e a apresentação da MK. Linha toda em maiúsculas vira título. Campos que se preenchem sozinhos: {cliente} {cpf_cliente} {telefone_cliente} {endereco_cliente} {numero} {data_orcamento} {itens} {materiais} {total} {pagamento} {condicoes} {entrega} {empresa} {cnpj_empresa} {endereco_empresa} {telefone_empresa} {cidade} {hoje}</p>
    <textarea name="contrato" rows="16" style="font-family:ui-monospace,Consolas,monospace;font-size:13px">${esc(c.contrato)}</textarea></div>
   </div></details>
   <div class="card"><h2>Backup</h2><p class="mut" style="margin:-6px 0 12px;font-size:14px">${NV?'Os dados ficam guardados na nuvem e aparecem em todos os aparelhos. Se quiser, baixe uma cópia de vez em quando.':'Enquanto os dados ficam só neste aparelho, baixe um backup de vez em quando. Para trocar de aparelho, baixe aqui e restaure no novo.'} ${c.backup?'Última cópia em '+fd(c.backup)+'.':''}</p><div class="acts" style="margin:0"><button type="button" class="btn" data-a="backup">Baixar backup</button><button type="button" class="btn g" data-a="restaurar">Restaurar de um arquivo</button></div></div>
@@ -1018,13 +1104,79 @@ function docProposta(o,mandar){
   <div class="sg"><div>${cf.assin?`<img src="${cf.assin}" alt="">`:''}${esc(cf.empresa)}</div><div>${o.assin?`<img src="${o.assin.img}" alt="">${esc(o.assin.nome)} · ${fd(o.assin.quando.slice(0,10))}`:esc(c.nome)}</div></div>${rod(o)}</section>`,extra,nota);
  if(st.pdf){const pb=()=>$('#pdfb');st.pdf.p=gerarPdf(st.pdf.nome).then(f=>{if(st.pdf)st.pdf.arq=f;const b=pb();if(b){b.disabled=false;b.innerHTML=b.dataset.r}return f},e=>{const b=pb();if(b){b.disabled=false;b.innerHTML=b.dataset.r}throw e});st.pdf.p.catch(()=>{})}
 }
-function docContrato(o){
+/* contrato: o mesmo texto (Ajustes) em dois jeitos. bonito = para mandar ao cliente que não está na marcenaria */
+function contratoValores(o){
  const c=cli(o.clienteId),cf=S.cfg,ob=S.obras.find(b=>b.id===o.obraId);
- const v={cliente:c.nome,cpf_cliente:c.doc||'____________________',telefone_cliente:c.tel||'',endereco_cliente:c.end||'',numero:o.num,data_orcamento:fd(o.data),itens:o.itens.filter(i=>i.amb||i.desc).map(i=>`- ${i.amb}${i.desc?': '+i.desc:''}${num(i.qtd)>1?' ('+i.qtd+' un.)':''}`).join('\n'),materiais:o.materiais.join(', ')||'conforme combinado',total:R(totOrc(o)),pagamento:(condTodo(o)||'a combinar').replace(/\.\s*$/,''),condicoes:o.pagamento.length?'Formas aceitas: '+o.pagamento.join(', ')+'.':'',entrega:ob&&ob.entrega?fd(ob.entrega):'a combinar',empresa:cf.empresa,endereco_empresa:cf.end,telefone_empresa:cf.tel,cidade:cf.cidade,hoje:fext(TODAY)};
- const corpo=esc(cf.contrato.replace(/\{(\w+)\}/g,(m,k)=>k in v?v[k]:m));
- const [tit,...resto]=corpo.split('\n');
- abrirDoc(`Contrato ${o.num} · ${c.nome}`,`<section class="pg ctr"><h1>${tit}</h1>${resto.join('\n').trim()}
- <div class="sg" style="white-space:normal"><div>${cf.assin?`<img src="${cf.assin}" alt="">`:''}<b>${esc(cf.empresa)}</b><br>Contratada</div><div>${o.assin?`<img src="${o.assin.img}" alt="">`:''}<b>${esc(c.nome)}</b><br>Contratante</div></div></section>`,'',[cf.contrato===CONTRATO?'Modelo provisório de contrato: confira com o Pedro antes de mandar para o cliente.':'',c.doc?'':`Falta o CPF ou CNPJ de ${esc(c.nome)}: no contrato sai uma linha em branco. <a href="#cliente/${c.id}">Abrir o cadastro</a>`].filter(Boolean).join('<br>'));
+ return {cliente:c.nome,cpf_cliente:c.doc||'____________________',telefone_cliente:c.tel||'____________________',endereco_cliente:c.end||'____________________',numero:o.num,data_orcamento:fd(o.data),itens:o.itens.filter(i=>i.amb||i.desc).map(i=>`- ${(i.amb||'Item').toUpperCase()}: ${i.desc||''}${num(i.qtd)>1?' ('+i.qtd+' un.)':''}`).join('\n'),materiais:o.materiais.length?o.materiais.map(m=>'• '+m).join('\n'):'• Conforme combinado',total:R(totOrc(o)),pagamento:(condTodo(o)||'a combinar').replace(/\.\s*$/,''),condicoes:o.pagamento.length?'Formas aceitas: '+o.pagamento.join(', ')+'.':'',entrega:ob&&ob.entrega?fd(ob.entrega):'a combinar',empresa:(cf.empresa||'').toUpperCase(),cnpj_empresa:cf.cnpj||'____________________',endereco_empresa:cf.end,telefone_empresa:cf.tel,cidade:cf.cidade,hoje:fext(TODAY)};
+}
+/* texto do contrato em blocos (um por linha), já com negrito e títulos */
+function contratoBlocos(o,bonito){
+ const v=contratoValores(o);
+ const linhas=S.cfg.contrato.replace(/\{(\w+)\}/g,(m,k)=>k in v?v[k]:m).split('\n');
+ const tit=(linhas.shift()||'').trim();
+ const neg=t=>t.replace(/\b(CONTRATADO|CONTRATANTE|CONTRATADA)\b/g,'<b>$1</b>');
+ const out=[];let ul=null;
+ for(let l of linhas){l=l.trim();if(!l){ul=null;continue}
+  const e=esc(l);
+  if(/^[•·]\s*/.test(l)){if(!ul){ul=[];out.push({ul})}ul.push(esc(l.replace(/^[•·]\s*/,'')));continue}
+  ul=null;
+  let m;
+  if((m=l.match(/^-\s*([^:]{1,60}):\s*(.*)$/)))out.push({h:bonito?`<p class="it"><b>${esc(m[1].charAt(0)+m[1].slice(1).toLowerCase())}</b><span>${esc(m[2])}</span></p>`:`<p class="it"><b>${esc(m[1])}:</b> <i>${esc(m[2])}</i></p>`});
+  else if(!/[a-zà-ú]/.test(l)&&l.length<70&&!/^\(/.test(l)&&!/\?/.test(l))out.push({h:`<h3>${bonito?esc(l.replace(/:$/,'').charAt(0)+l.replace(/:$/,'').slice(1).toLowerCase()):e}</h3>`});
+  else if(/^Contratad[oa]:|^Contratante:|^Endereço:|^Contato:/.test(l))out.push({h:'<p>'+e.replace(/(^|\s)(Contratad[oa]|Contratante|Endereço|Contato|CNPJ|CPF|CEP):/g,'$1<b>$2:</b>')+'</p>'});
+  else if(bonito&&/^Cláusula 9°/.test(l)&&l.includes(v.total))out.push({h:`<p>${neg(e.replace(esc(v.total),'').replace(/\s*\.?\s*$/,'')).replace(/^(Cláusula \d+°\.)/,'<b>$1</b>')}:</p><div class="vl"><span>Valor total</span><b>${esc(v.total)}</b></div>`});
+  else out.push({h:'<p>'+neg(e.replace(/^(Cláusula \d+°\.|Parágrafo único\.|Obs\.|OBSERVAÇÃO:)/,'<b>$1</b>'))+'</p>'});
+ }
+ return {tit,blocos:out.map(b=>b.ul?`<ul>${b.ul.map(x=>`<li>${x}</li>`).join('')}</ul>`:b.h)};
+}
+/* distribui os blocos em folhas A4 de verdade (impressão e PDF saem iguais) */
+function paginar(fila,nova){
+ let ar=nova();const pgs=[ar];
+ for(const h of fila){const t=document.createElement('template');t.innerHTML=h;const el=t.content.firstElementChild?t.content:null;if(!el)continue;
+  const nodes=[...t.content.childNodes];nodes.forEach(n=>ar.appendChild(n));
+  if(ar.scrollHeight>ar.clientHeight+2&&ar.childNodes.length>nodes.length){nodes.forEach(n=>ar.removeChild(n));const ant=ar.lastElementChild;const leva=ant&&ant.tagName==='H3'&&ar.children.length>1?[ant]:[];leva.forEach(n=>ar.removeChild(n));ar=nova();pgs.push(ar);[...leva,...nodes].forEach(n=>ar.appendChild(n))}}
+ return pgs.length;
+}
+function docContrato(o,bonito){
+ const c=cli(o.clienteId),cf=S.cfg;
+ const {tit,blocos}=contratoBlocos(o,bonito);
+ const sgImg=x=>x?`<img src="${x}" alt="">`:'';
+ const assinaturas=bonito?`<div class="sgc"><div>${sgImg(o.assin&&o.assin.img)}<b>${esc(c.nome)}</b><br>Contratante (cliente)</div><div>${sgImg(cf.assin)}<b>${esc(cf.empresa)}</b><br>Contratado (empresa)</div></div>`:`<div class="sgc"><div>${sgImg(o.assin&&o.assin.img)}CONTRATANTE (CLIENTE)</div><div>${sgImg(cf.assin)}CONTRATADO (EMPRESA)</div></div>`;
+ const falta=[c.doc?'':`Falta o CPF ou CNPJ de ${esc(c.nome)}: no contrato sai uma linha em branco. <a href="#cliente/${c.id}">Abrir o cadastro</a>`,c.end?'':`Falta o endereço de ${esc(c.nome)}.`,cf.cnpj?'':'Falta o CNPJ da MK em Ajustes.'];
+ const nomeArq=`Contrato ${o.num} - ${c.nome}.pdf`.replace(/[\\/:*?"<>|]/g,'');
+ let extra='';
+ if(bonito){
+  const zapTx=`Oi ${prim(c.nome)}, tudo bem? Segue o contrato da ${cf.empresa} para ${o.titulo}. Qualquer dúvida é só me chamar.`;
+  const PODE=!!(navigator.canShare&&window.File&&(()=>{try{return navigator.canShare({files:[new File(['x'],'x.pdf',{type:'application/pdf'})]})}catch(e){return false}})());
+  st.pdf={nome:nomeArq,tx:zapTx,tel:c.tel,arq:null,p:null,oid:o.id};
+  extra=PODE?`<button class="btn s zap" data-a="pdfEnviar" id="pdfb" data-r="${esc(icon('zap'))} Enviar PDF" disabled>Preparando PDF...</button>`:`<button class="btn s" data-a="pdfBaixar" id="pdfb" data-r="1. Baixar PDF" disabled>Preparando PDF...</button>${c.tel?`<a class="btn s zap" href="${wa(c.tel,zapTx)}" target="_blank" rel="noopener">${icon('zap')} 2. WhatsApp</a>`:''}`;
+  const fotos=galSel();const fundo=i=>fotos.length?fotos[i%fotos.length]:'img/ripado-led.jpg';
+  const mvv=[['Missão',cf.missao],['Visão',cf.visao],['Valores',cf.valores]].filter(x=>(x[1]||'').trim());
+  const difs=(cf.difs||[]).filter(x=>x&&x.t&&x.t.trim());
+  if(me.papel==='m8'&&mvv.length<3)falta.push(`Faltam ${['missão','visão','valores'].filter((k,i)=>!(([cf.missao,cf.visao,cf.valores][i])||'').trim()).join(', ')} da MK em Ajustes: a página "Quem somos" sai sem isso.`);
+  abrirDoc(`Contrato ${o.num} · ${c.nome}`,`
+  <section class="pg fix cap" style="background-image:url('${fotos[0]&&fotos[0].startsWith('img/')?fotos[0]:'img/ripado-led.jpg'}')"><img class="lgo" src="img/logo-branca.png" alt="MK Ambientes Planejados">
+   <div><h1>Contrato de prestação de serviços</h1><div class="meta"><div>Contratante<b>${esc(c.nome)}</b></div><div style="text-align:right">${esc(o.titulo)}<br>Orçamento ${esc(o.num)} · ${fext(TODAY)}</div></div></div></section>
+  <section class="pg fix pin"><div class="k">Quem somos</div><h2>${esc(cf.empresa)}</h2><p style="font-size:12.5pt">${esc(cf.sobre)}</p>
+   ${difs.length?`<div class="dif" style="grid-template-columns:repeat(${difs.length},1fr)">${difs.map(x=>`<div><b>${esc(x.t)}</b><span class="mut">${esc(x.d||'')}</span></div>`).join('')}</div>`:''}
+   ${mvv.length?`<div class="mvv" style="grid-template-columns:repeat(${mvv.length},1fr)">${mvv.map(([k,x])=>`<div><b>${k}</b>${esc(x)}</div>`).join('')}</div>`:''}
+   ${cf.frase?`<div class="frase">“${esc(cf.frase)}”<cite>Maxwel, ${esc(cf.empresa)}</cite></div>`:''}
+   <div class="k" style="margin-top:6mm">Trabalhos entregues</div><div class="gal">${fotos.map(galImg).join('')}</div>${rod(o)}</section>
+  <div id="cfolhas"></div>`,extra,falta.filter(Boolean).join('<br>'));
+  let n=0;const box=$('#cfolhas');
+  const nova=()=>{n++;const sec=document.createElement('section');sec.className='pg fix cb';const f=fundo(n);sec.innerHTML=`${f.startsWith('img/')?`<img class="fu" src="${f}" alt="">`:`<img class="fu" data-foto="${f}" alt="">`}<div class="cab"><img src="img/logo.png" alt="MK"><span>Contrato · orçamento ${esc(o.num)}</span></div><div class="ar"></div><div class="pn"><span>${esc(cf.empresa)} · ${esc(cf.tel)} · ${esc(cf.insta)}</span><span></span></div>`;box.appendChild(sec);return sec.querySelector('.ar')};
+  const fila=['<h3 style="margin-top:0">As partes</h3>',...blocos,assinaturas];
+  paginar(fila,nova);hidratar();
+  const tot=$$('#cfolhas .pn span:last-child');tot.forEach((x,i)=>x.textContent=`Página ${i+1} de ${tot.length}`);
+  const pb=()=>$('#pdfb');
+  st.pdf.p=gerarPdf(st.pdf.nome).then(f=>{if(st.pdf)st.pdf.arq=f;const b=pb();if(b){b.disabled=false;b.innerHTML=b.dataset.r}return f},e=>{const b=pb();if(b){b.disabled=false;b.innerHTML=b.dataset.r}throw e});st.pdf.p.catch(()=>{});
+  return;
+ }
+ st.pdf=null;
+ abrirDoc(`Contrato ${o.num} · ${c.nome}`,`<div id="cfolhas"></div>`,'',falta.filter(Boolean).join('<br>'));
+ const box=$('#cfolhas');let n=0;
+ const nova=()=>{n++;const sec=document.createElement('section');sec.className='pg fix cs';sec.innerHTML=`<img class="agua" src="img/logo-agua.png" alt=""><div class="ar">${n===1?`<div class="topo"><img src="img/logo.png" alt="MK Ambientes Planejados"></div><h1 style="text-align:center;margin-bottom:6mm">${esc(tit)}.</h1>`.replace('..','.'):''}</div>`;box.appendChild(sec);return sec.querySelector('.ar')};
+ paginar([...blocos,assinaturas],nova);
 }
 
 /* ---------- ações ---------- */
@@ -1085,6 +1237,7 @@ const A={
  rascLimpa:()=>{localStorage.removeItem(KEY+'-rasc');st.rasc=novoOrc('');st.rascRec=false;render()},
  docProp:id=>docProposta(S.orcs.find(x=>x.id===id)),
  docCont:id=>docContrato(S.orcs.find(x=>x.id===id)),
+ docContB:id=>{const o=S.orcs.find(x=>x.id===id);if(!cli(o.clienteId).tel)toast('Esse cliente está sem WhatsApp no cadastro');docContrato(o,true)},
  docFechar:()=>{const on=$('#doc').classList.contains('on');$('#doc').classList.remove('on');document.title='MK · Gestão';if(on&&docFoco&&document.contains(docFoco))docFoco.focus();docFoco=null},
  imprimir:()=>{try{window.print()}catch(e){toast('Este navegador não deixou imprimir daqui')}},
  assinCli:id=>padModal('Assinatura do cliente',true,(img,nome)=>{const o=S.orcs.find(x=>x.id===id);o.assin={img,nome,quando:new Date(Date.now()-new Date().getTimezoneOffset()*6e4).toISOString()};save();render();toast('Assinatura salva')}),
@@ -1170,7 +1323,7 @@ const F={
   o.pent=t?Math.round((ent+jaP)/t*1000)/10:0;o.entR=ent+jaP;if(fd.has('cond'))o.cond=String(fd.get('cond')||'').trim();o.nparc=resto>0?n:0;o.status='aprovado';const b=S.obras.find(x=>x.id===o.obraId);if(b){b.valor=t;if(fd.get('entr'))b.entrega=fd.get('entr');if(b.etapa==='orcamento')b.etapa='apresentacao'}save();fechar();render();toast('Aprovado. Parcelas lançadas no financeiro')},
  fin:fd=>{const rep=Math.min(24,Math.max(1,Math.round(num(fd.get('rep'))||1)));for(let i=0;i<rep;i++)S.fin.push({id:uid(),tipo:fd.get('tipo'),desc:String(fd.get('desc')).trim()+(rep>1?` (${i+1}/${rep})`:''),valor:num(fd.get('valor')),venc:addM(fd.get('venc'),i),pago:i===0&&!!fd.get('pago'),clienteId:fd.get('cli')||''});st.fm=String(fd.get('venc')).slice(0,7);save();fechar();render();toast('Conta lançada')},
  cfg:fd=>{guardaCfg(fd);render();toast('Ajustes salvos')},
- cfgX:fd=>{const c=S.cfg;['empresa','tel','end','cidade','insta','sobre','missao','visao','valores','frase','contrato'].forEach(k=>c[k]=String(fd.get(k)||'').trim());c.difs=[0,1,2].map(i=>({t:String(fd.get('dif_t'+i)||'').trim(),d:String(fd.get('dif_d'+i)||'').trim()}));c.validade=num(fd.get('validade'));c.pagamento=fd.getAll('pag');Object.keys(c.msgs).forEach(k=>c.msgs[k]=String(fd.get('msg_'+k)||'').trim());save()},
+ cfgX:fd=>{const c=S.cfg;['empresa','cnpj','tel','end','cidade','insta','sobre','missao','visao','valores','frase','contrato'].forEach(k=>c[k]=String(fd.get(k)||'').trim());c.difs=[0,1,2].map(i=>({t:String(fd.get('dif_t'+i)||'').trim(),d:String(fd.get('dif_d'+i)||'').trim()}));c.validade=num(fd.get('validade'));c.pagamento=fd.getAll('pag');Object.keys(c.msgs).forEach(k=>c.msgs[k]=String(fd.get('msg_'+k)||'').trim());save()},
  senha:async(fd,f)=>{const u=S.users.find(x=>x.id===f.dataset.id);const s=String(fd.get('s')||'');if(s.length<4){toast('Use pelo menos 4 caracteres');return}if(NV){try{await sb('/rest/v1/rpc/trocar_senha',{method:'POST',body:JSON.stringify({alvo:u.id,senha:s})});fechar();toast('Senha trocada')}catch(e){toast('Não deu para trocar. Confira a internet.')}return}u.h=await hashSenha(u.id,s);save();fechar();toast('Senha trocada')},
  mk:fd=>{const f=S.fotos.find(x=>x.id===st.fv.id);const t=String(fd.get('t')||'').trim();let m=null;if(t&&st.fv.pt){m={...st.fv.pt,...(st.fv.p2?{x2:st.fv.p2.x,y2:st.fv.p2.y}:{}),t,por:me.id};f.marcas.push(m)}st.fv.pt=null;st.fv.p2=null;st.fv.txt='';st.fv.add=false;save();fotoModal();render();if(m)toast('Medida na foto',()=>{f.marcas=f.marcas.filter(x=>x!==m);save();render();if($('#ov').classList.contains('on'))fotoModal()})},
  leg:fd=>{const f=S.fotos.find(x=>x.id===st.fv.id);f.legenda=String(fd.get('leg')||'').trim();save();fotoModal();render();toast('Legenda salva')},
