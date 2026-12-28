@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-1s7SqXZbk8NSO2gvJLm4cVL8D7BcBu5R6G7zz6D3AWk='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self' blob: data:; connect-src 'self' data: blob: https://gtwxkyudwrmmynelifcc.supabase.co https://mk-arquivos.mk-arquivos.workers.dev; worker-src 'self' blob:; manifest-src 'self'; frame-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-drWbdKFmYBaQt/oUCtKxx4EM3TMkKCkf9fhNXpQ2q/Q='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self' blob: data:; connect-src 'self' data: blob: https://gtwxkyudwrmmynelifcc.supabase.co https://mk-arquivos.mk-arquivos.workers.dev; worker-src 'self' blob:; manifest-src 'self'; frame-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
 <meta name="robots" content="noindex,nofollow">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>MK · Gestão</title>
@@ -755,7 +755,7 @@ const linhaPag=f=>{const c=cli(f.clienteId);const late=f.venc<TODAY;return`<div 
 const cardPag=l=>{if(!l.length)return'';const tot=l.reduce((a,f)=>a+f.valor,0),rec=l.filter(f=>f.pago).reduce((a,f)=>a+f.valor,0),ab=l.filter(f=>!f.pago).sort((a,b)=>a.venc<b.venc?-1:1);
  return`<div class="card"><div class="ch"><h2>Pagamentos</h2><small class="mut">recebido ${R(rec)} de ${R(tot)}</small></div>${ab.length?`<p class="pgres">Falta receber <b>${R(tot-rec)}</b></p><div class="mini">${ab.slice(0,4).map(linhaPag).join('')}</div>${ab.length>4?`<p class="mut" style="margin:8px 0 0;font-size:13.5px">e mais ${ab.length-4} parcela${ab.length-4>1?'s':''} no Financeiro</p>`:''}`:'<p class="pgres" style="margin:0">Tudo recebido.</p>'}</div>`};
 /* fotos de trabalhos entregues que podem ir na proposta */
-const GALOPC=['img/cozinha-madeira.jpg','img/closet.jpg','img/sala-ripado.jpg','img/banheiro-cinza.jpg','img/cozinha-preta.jpg','img/quarto.jpg','img/ripado-led.jpg','img/cozinha-balcao.jpg','img/cozinha-vista.jpg','img/gourmet.jpg','img/guarda-roupa.jpg','img/cristaleira.jpg','img/gavetas.jpg','img/jantar.jpg','img/sala-jantar.jpg','img/banheiro.jpg'];
+const GALOPC=['img/cozinha-madeira.jpg','img/closet.jpg','img/sala-ripado.jpg','img/banheiro-cinza.jpg','img/cozinha-preta.jpg','img/quarto.jpg','img/ripado-led.jpg','img/cozinha-balcao.jpg','img/cozinha-vista.jpg','img/gourmet.jpg','img/guarda-roupa.jpg','img/cristaleira.jpg','img/gavetas.jpg','img/cozinha-granito.jpg','img/balcao-ripado.jpg','img/sala-jantar.jpg','img/banheiro.jpg'];
 const galSel=()=>(S.cfg.gal&&S.cfg.gal.length?S.cfg.gal:['img/cozinha-madeira.jpg','img/closet.jpg','img/sala-ripado.jpg','img/banheiro-cinza.jpg','img/cozinha-preta.jpg','img/quarto.jpg']).filter(g=>g.startsWith('img/')||S.fotos.some(f=>f.id===g));
 const galImg=g=>g.startsWith('img/')?`<img src="${g}" alt="">`:`<img data-foto="${g}" alt="">`;
 /* lembrete de aniversário no aparelho */
