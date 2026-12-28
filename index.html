@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-DBpK4WCW4+0QTiJkTwbFSiHztuLURe5k4NBO7e3FQOQ='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self' blob: data:; connect-src 'self' data: blob: https://gtwxkyudwrmmynelifcc.supabase.co https://mk-arquivos.mk-arquivos.workers.dev; worker-src 'self' blob:; manifest-src 'self'; frame-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-MOdYUEoBGPPA6UcwEi6lTHK82X7cTVQsYgHsw+ccIBw='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self' blob: data:; connect-src 'self' data: blob: https://gtwxkyudwrmmynelifcc.supabase.co https://mk-arquivos.mk-arquivos.workers.dev; worker-src 'self' blob:; manifest-src 'self'; frame-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
 <meta name="robots" content="noindex,nofollow">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>MK · Gestão</title>
@@ -572,7 +572,7 @@ Cláusula 14°. Para dirimir quaisquer controvérsias oriundas do presente contr
 {cidade}, {hoje}.`;
 // o primeiro modelo do app (antes do contrato do Max): se ainda estiver salvo sem mudança, troca pelo novo
 const ehModeloAntigo=t=>/^CONTRATO DE FABRICAÇÃO E MONTAGEM DE MÓVEIS PLANEJADOS/.test(t||'')&&/\n1\. OBJETO\n/.test(t||'');
-const migraCfg=cf=>{if(!cf)return;if(!cf.contrato||ehModeloAntigo(cf.contrato))cf.contrato=CONTRATO;if(cf.cnpj===undefined)cf.cnpj='58.432.849/0001-14';if(cf.end)cf.end=cf.end.replace('Marcus Matiussi Curcio','Marcos Matiussi Cúrcio').replace('Parque Bella Ville','Parque Bellaville')};
+const migraCfg=cf=>{if(!cf)return;if(!cf.contrato||ehModeloAntigo(cf.contrato))cf.contrato=CONTRATO;if(cf.cnpj===undefined)cf.cnpj='58.432.849/0001-14';if(cf.end)cf.end=cf.end.replace('Marcus Matiussi Curcio','Marcos Matiussi Cúrcio').replace('Parque Bella Ville','Parque Bellaville');if(cf.sobre)cf.sobre=cf.sobre.replace('Parque Bella Ville','Parque Bellaville')};
 function seed(){
  const nasc=(ano,n)=>ano+'-'+add(TODAY,n).slice(5);
  const cl=(id,nome,tel,end,nasc,obs='')=>({id,nome,tel,end,nasc,obs,criado:add(TODAY,-60)});
@@ -610,7 +610,7 @@ function seed(){
   {id:'fx2',clienteId:'c1',src:'img/gourmet.jpg',legenda:'Área gourmet (foto de exemplo)',marcas:[{x:50,y:70,t:'1,90 m'}],t:Date.now()-864e5*30},
   {id:'fx3',clienteId:'c2',src:'img/closet.jpg',legenda:'Parede do closet (foto de exemplo)',marcas:[{x:45,y:50,t:'3,10 m'}],t:Date.now()-864e5*45}];
  S={v:1,cfg:{empresa:'MK Ambientes Planejados',cnpj:'58.432.849/0001-14',tel:'(19) 99950-7538',end:'Av. Marcos Matiussi Cúrcio de Souza, 803, Parque Bellaville, Hortolândia/SP, CEP 13183-878',cidade:'Hortolândia',insta:'@planejados.mk',
-  sobre:'A MK fabrica e monta móveis planejados no Parque Bella Ville, em Hortolândia. O móvel é cortado, fitado e montado por quem trabalha aqui com a gente.',
+  sobre:'A MK fabrica e monta móveis planejados no Parque Bellaville, em Hortolândia. O móvel é cortado, fitado e montado por quem trabalha aqui com a gente.',
   missao:'',visao:'',valores:'',frase:'A marcenaria não é minha, mas é do Senhor. Eu apenas administro.',validade:45,pagamento:['Pix','Dinheiro','Cartão de crédito','Cartão de débito'],assin:null,contrato:CONTRATO,
   msgs:{aniv:'Oi {nome}, aqui é o Max, da MK Ambientes Planejados. Passando pra te desejar um feliz aniversário! Que Deus abençoe muito o seu novo ano.',natal:'Oi {nome}, aqui é o Max, da MK. Feliz Natal pra você e sua família! Obrigado pela confiança.',ano:'Oi {nome}, aqui é o Max, da MK. Feliz Ano Novo! Que seja um ano abençoado pra vocês.',maes:'Oi {nome}, aqui é o Max, da MK. Feliz Dia das Mães!',pais:'Oi {nome}, aqui é o Max, da MK. Feliz Dia dos Pais!',cliente:'Oi {nome}, aqui é o Max, da MK. Hoje é o Dia do Cliente e eu queria agradecer por ter escolhido a gente.'}},
   users,clientes,obras,orcs,fin,fotos,env:{}};
@@ -776,7 +776,8 @@ addEventListener('beforeinstallprompt',e=>{e.preventDefault();instalar=e;if(me&&
 addEventListener('appinstalled',()=>{instalar=null;try{localStorage.setItem(INST,'1')}catch(x){}});
 if('serviceWorker' in navigator&&location.protocol!=='file:')navigator.serviceWorker.register('sw.js').catch(()=>{});
 const convite=()=>{if(APP||localStorage.getItem(INST))return'';if(instalar)return'<div class="aviso"><span><b>Instale o app da MK</b> neste aparelho: abre direto pelo ícone, em tela cheia.</span><span style="display:flex;gap:6px;flex-shrink:0"><button class="btn s p" data-a="instalar">Instalar</button><button class="btn s g" data-a="instNao">Agora não</button></span></div>';if(IOS)return'<div class="aviso"><span><b>Instale o app da MK:</b> toque em Compartilhar (o quadrado com a seta) e depois em <b>Adicionar à Tela de Início</b>.</span><button class="btn s g" data-a="instNao">Agora não</button></div>';return''};
-const avisoLocal=()=>convite()+(NV?(nv.off?'<div class="aviso"><span><b>Sem internet:</b> o que você mudar fica guardado neste aparelho e sobe quando a conexão voltar.</span></div>':''):falhou?`<div class="aviso" id="falha" style="border-color:var(--bad)"><span><b>A última alteração não foi salva:</b> a memória deste aparelho encheu. Baixe o backup e apague fotos antigas.</span>${gestor()?'<button class="btn s" data-a="backup">Baixar backup</button>':''}</div>`:gestor()?`<div class="aviso"><span><b>Versão de teste:</b> os dados ficam só neste aparelho. ${S.cfg.backup?'Último backup em '+fd(S.cfg.backup)+'.':'Ainda sem backup.'}</span><button class="btn s" data-a="backup">Baixar backup</button></div>`:'<div class="aviso"><span><b>Versão de teste:</b> as fotos que você tirar ficam só neste aparelho.</span></div>');
+const avisoOff=()=>NV&&nv.off?'<div class="aviso"><span><b>Sem internet:</b> o que você mudar fica guardado neste aparelho e sobe quando a conexão voltar.</span></div>':'';
+const avisoLocal=()=>convite()+(NV?'':falhou?`<div class="aviso" id="falha" style="border-color:var(--bad)"><span><b>A última alteração não foi salva:</b> a memória deste aparelho encheu. Baixe o backup e apague fotos antigas.</span>${gestor()?'<button class="btn s" data-a="backup">Baixar backup</button>':''}</div>`:gestor()?`<div class="aviso"><span><b>Versão de teste:</b> os dados ficam só neste aparelho. ${S.cfg.backup?'Último backup em '+fd(S.cfg.backup)+'.':'Ainda sem backup.'}</span><button class="btn s" data-a="backup">Baixar backup</button></div>`:'<div class="aviso"><span><b>Versão de teste:</b> as fotos que você tirar ficam só neste aparelho.</span></div>');
 VIEWS.obras=()=>{
  const EQ=!gestor();const base=S.obras.filter(o=>o.etapa!=='perdido'&&!(EQ&&['orcamento','apresentacao'].includes(o.etapa)));
  const andam=o=>!['entregue','orcamento'].includes(o.etapa);
@@ -1028,7 +1029,7 @@ VIEWS.ajustes=()=>{
 
 VIEWS.acessos=()=>({t:'Acessos',sub:'Só você mexe aqui. Login e senha de cada pessoa.',h:`
  <div class="list">${S.users.map(u=>`<div class="row r4" style="cursor:default"><div><b>${esc(u.nome)}</b><small>login: ${esc(u.login)}</small></div><small>${PAP[u.papel].nome}${u.ativo?'':' · <b class="late">bloqueado</b>'}</small><div class="acts" style="margin:0;justify-content:flex-end"><button class="btn s" data-a="senha" data-id="${u.id}">Trocar senha</button>${u.id!==me.id?`<button class="btn s" data-a="bloq" data-id="${u.id}">${u.ativo?'Bloquear':'Liberar'}</button>`:''}</div><span></span></div>`).join('')}</div>
- <p class="mut" style="font-size:14px;margin-top:12px">Marceneiros e Montadores veem só Obras e a pasta do cliente de cada obra, sem valores. Administração vê tudo menos Ajustes. Maxwel e Ketlyn veem tudo menos esta tela.</p>`});
+ <p class="mut" style="font-size:14px;margin-top:12px">A equipe vê só Obras e a pasta do cliente de cada obra, sem valores. Administração vê tudo menos Ajustes. Maxwel e Ketlyn veem tudo menos esta tela.</p>`});
 
 /* ---------- moldura ---------- */
 function render(){
@@ -1051,7 +1052,7 @@ function render(){
  <main><div class="mtop"><img src="img/logo.png" alt="MK"><span><button class="btn g s ajt" data-a="ajuda">${icon('ajuda')} Ajuda</button>${telas.filter(t=>['ajustes','acessos'].includes(t)).map(t=>`<a class="btn g s" href="#${t}" aria-label="${NAV[t]}">${icon(t)}</a>`).join('')}<button class="sair" data-a="sair">Sair</button></span></div>
  ${r.back?`<a class="back" href="${r.back[0]}">← ${r.back[1]}</a>`:''}
  <header class="top"><div><h1>${r.t}</h1>${r.sub?`<p class="mut">${r.sub}</p>`:''}</div><div class="tools">${r.tools||''}</div></header>
- <section id="view">${r.h}</section></main></div>`;
+ <section id="view">${avisoOff()}${r.h}</section></main></div>`;
  if(r.after)r.after();
 }
 function renderLogin(){
@@ -1128,12 +1129,13 @@ async function gerarPdf(nome){
   if(i)pdf.addPage();let w=210,h=cv.height*210/cv.width;if(h>297){w=297*cv.width/cv.height;h=297}pdf.addImage(cv.toDataURL('image/jpeg',.85),'JPEG',(210-w)/2,0,w,h)}
  return new File([pdf.output('blob')],nome,{type:'application/pdf'})}
 const baixar=f=>{const a=document.createElement('a');a.href=URL.createObjectURL(f);a.download=f.name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000)};
+const podeCompartilhar=()=>TOQUE&&!!(navigator.canShare&&window.File&&(()=>{try{return navigator.canShare({files:[new File(['x'],'x.pdf',{type:'application/pdf'})]})}catch(e){return false}})());
 const rod=o=>`<div class="rod"><span>${esc(S.cfg.empresa)} · ${esc(S.cfg.tel)} · ${esc(S.cfg.insta)}</span><span>Orçamento ${esc(o.num)}</span></div>`;
 function docProposta(o,mandar){
  const c=cli(o.clienteId),cf=S.cfg,tot=totOrc(o);
  const difs=(cf.difs||[]).filter(x=>x&&x.t&&x.t.trim());
  const zapTx=`Oi ${prim(c.nome)}, tudo bem? Segue a proposta da ${cf.empresa}: ${o.titulo}, total de ${R(tot)}. Qualquer dúvida é só me chamar.`;
- const PODE=!!(navigator.canShare&&window.File&&(()=>{try{return navigator.canShare({files:[new File(['x'],'x.pdf',{type:'application/pdf'})]})}catch(e){return false}})());
+ const PODE=podeCompartilhar();
  st.pdf=mandar?{nome:`Proposta ${o.num} - ${c.nome}.pdf`.replace(/[\\/:*?"<>|]/g,''),tx:zapTx,tel:c.tel,arq:null,p:null,oid:o.id}:null;
  const extra=mandar?(PODE?`<button class="btn s zap" data-a="pdfEnviar" id="pdfb" data-r="${esc(icon('zap'))} Enviar PDF" disabled>Preparando PDF...</button>`:`<button class="btn s" data-a="pdfBaixar" id="pdfb" data-r="1. Baixar PDF" disabled>Preparando PDF...</button>${c.tel?`<a class="btn s zap" href="${wa(c.tel,zapTx)}" target="_blank" rel="noopener" data-a="enviou">${icon('zap')} 2. WhatsApp</a>`:''}`):'';
  const falta=[['missão',cf.missao],['visão',cf.visao],['valores',cf.valores]].filter(x=>!x[1].trim()).map(x=>x[0]);
@@ -1231,7 +1233,7 @@ function docContrato(o,bonito,link){
  if(bonito){
   const url=link?location.origin+location.pathname+'#assinar/'+link:'';
   const zapTx=`Oi ${prim(c.nome)}, tudo bem? Segue o contrato da ${cf.empresa} para ${o.titulo}.${url?` Para assinar, é só abrir este link e assinar com o dedo: ${url}`:''} Qualquer dúvida é só me chamar.`;
-  const PODE=!!(navigator.canShare&&window.File&&(()=>{try{return navigator.canShare({files:[new File(['x'],'x.pdf',{type:'application/pdf'})]})}catch(e){return false}})());
+  const PODE=podeCompartilhar();
   st.pdf={nome:nomeArq,tx:zapTx,tel:c.tel,arq:null,p:null,oid:o.id};
   const extra=PODE?`<button class="btn s zap" data-a="pdfEnviar" id="pdfb" data-r="${esc(icon('zap'))} Enviar PDF" disabled>Preparando PDF...</button>`:`<button class="btn s" data-a="pdfBaixar" id="pdfb" data-r="1. Baixar PDF" disabled>Preparando PDF...</button>${c.tel?`<a class="btn s zap" href="${wa(c.tel,zapTx)}" target="_blank" rel="noopener">${icon('zap')} 2. WhatsApp</a>`:''}`;
   if(o.assin&&o.assin.remoto)falta.unshift(`<b>Contrato assinado pelo cliente</b> em ${fd(o.assin.quando.slice(0,10))} às ${o.assin.quando.slice(11,16)}.`);
@@ -1364,7 +1366,7 @@ const A={
   <div class="acts"><button class="btn p" type="submit">Salvar</button></div></form>`)},
  cliNovo:id=>{st.cliDe=id||'';modal(cliForm(null))},
  cliEd:id=>modal(cliForm(S.clientes.find(c=>c.id===id))),
- cliDel:id=>ask('Apagar este cliente?','O cadastro e as fotos dele saem deste aparelho. Não dá para desfazer.',()=>A.cliDelOk(id),'Apagar'),
+ cliDel:id=>ask('Apagar este cliente?',NV?'O cadastro e as fotos dele saem do app, em todos os aparelhos. Não dá para desfazer.':'O cadastro e as fotos dele saem deste aparelho. Não dá para desfazer.',()=>A.cliDelOk(id),'Apagar'),
  cliDelOk:id=>{S.clientes=S.clientes.filter(c=>c.id!==id);S.fotos.filter(f=>f.clienteId===id).forEach(f=>{IDB.del(f.id).catch(()=>{});nvFotoDel(f.id)});S.fotos=S.fotos.filter(f=>f.clienteId!==id);save();fechar();go('#clientes');toast('Cliente apagado')},
  foto:id=>{st.fotoCli=id;$('#arq').value='';$('#arq').click()},
  verFoto:id=>{st.fv={id,add:false,pt:null};fotoModal()},
@@ -1503,7 +1505,7 @@ document.addEventListener('input',e=>{const id=e.target.id;if(['q','cq','oq','fq
 document.addEventListener('change',e=>{if(e.target.closest('form[data-f=cfg]'))autoCfg();if(e.target.closest('form[data-f=aprovar]'))aprevAtu();if(e.target.id==='ord'){st.ord=e.target.value;render()}if(e.target.id==='fe'){st.fe=e.target.value;render()}if(e.target.closest('form[data-f=orc]')&&e.target.name==='val'&&e.target.value.trim())e.target.value=RV(num(e.target.value));if(e.target.closest('form[data-f=orc]')){if(e.target.name==='cli'){const o=orcAtual();if(o&&!o.id){lerOrc(o,new FormData(e.target.form));render();return}}autoOrc()}});
 const b64blob=u=>{const [h,d]=u.split(',');const bin=atob(d);const a=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)a[i]=bin.charCodeAt(i);return new Blob([a],{type:(h.match(/data:([^;]+)/)||[])[1]||'image/jpeg'})};
 $('#bkp').addEventListener('change',async e=>{const file=e.target.files[0];if(!file)return;let d;try{d=JSON.parse(await file.text())}catch(x){toast('Esse arquivo não é um backup da MK');return}if(!d||d.mk!==1||!d.S||d.S.v!==1){toast('Esse arquivo não é um backup da MK');return}
- ask('Restaurar o backup?',`${NV?'Os dados de todos os aparelhos':'Os dados deste aparelho'} serão trocados pelos do backup de ${fd(String(d.quando).slice(0,10))}.`,async()=>{for(const [k,u] of Object.entries(d.fotos||{})){try{await IDB.put(k,b64blob(u));nvFoto(k)}catch(x){}}const us=S.users;S=d.S;if(NV)S.users=us;if(!S.cfg.difs)S.cfg.difs=DIFS.map(x=>({...x}));const u=S.users.find(x=>x.id===me.id);me=u||me;save();render();toast('Backup restaurado')},'Restaurar')});
+ ask('Restaurar o backup?',`${NV?'Os dados de todos os aparelhos':'Os dados deste aparelho'} serão trocados pelos do backup de ${fd(String(d.quando).slice(0,10))}.`,async()=>{for(const [k,u] of Object.entries(d.fotos||{})){try{const ja=await IDB.get(k).catch(()=>null);await IDB.put(k,b64blob(u));if(!ja)nvFoto(k)}catch(x){}}const us=S.users;S=d.S;if(NV)S.users=us;if(!S.cfg.difs)S.cfg.difs=DIFS.map(x=>({...x}));const u=S.users.find(x=>x.id===me.id);me=u||me;save();render();toast('Backup restaurado')},'Restaurar')});
 $('#arq').addEventListener('change',async e=>{const fs=[...e.target.files];if(!fs.length)return;toast('Guardando '+(fs.length>1?fs.length+' fotos':'a foto')+'...');let n=0;
  for(const file of fs){try{const b=await comprimir(file);const id='f'+uid();await IDB.put(id,b);nvFoto(id);S.fotos.push({id,clienteId:st.fotoCli,legenda:'',marcas:[],t:Date.now(),por:me.id});n++}catch(x){}}
  save();render();toast(n?(st.fotoCli==='mk'?`${n} foto${n>1?'s':''} de trabalho guardada${n>1?'s':''}. Toque nela para pôr na proposta.`:`${n} foto${n>1?'s':''} na pasta do cliente`):'Não deu para guardar a foto');if(st.fotoCli==='mk')return;
