@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-MOdYUEoBGPPA6UcwEi6lTHK82X7cTVQsYgHsw+ccIBw='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self' blob: data:; connect-src 'self' data: blob: https://gtwxkyudwrmmynelifcc.supabase.co https://mk-arquivos.mk-arquivos.workers.dev; worker-src 'self' blob:; manifest-src 'self'; frame-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-4kLpVElrEHGYK3VE5PfXymg4m0h5GqYgg7jtPKMzOUc='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self' blob: data:; connect-src 'self' data: blob: https://gtwxkyudwrmmynelifcc.supabase.co https://mk-arquivos.mk-arquivos.workers.dev; worker-src 'self' blob:; manifest-src 'self'; frame-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
 <meta name="robots" content="noindex,nofollow">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>MK · Gestão</title>
@@ -1029,7 +1029,7 @@ VIEWS.ajustes=()=>{
 
 VIEWS.acessos=()=>({t:'Acessos',sub:'Só você mexe aqui. Login e senha de cada pessoa.',h:`
  <div class="list">${S.users.map(u=>`<div class="row r4" style="cursor:default"><div><b>${esc(u.nome)}</b><small>login: ${esc(u.login)}</small></div><small>${PAP[u.papel].nome}${u.ativo?'':' · <b class="late">bloqueado</b>'}</small><div class="acts" style="margin:0;justify-content:flex-end"><button class="btn s" data-a="senha" data-id="${u.id}">Trocar senha</button>${u.id!==me.id?`<button class="btn s" data-a="bloq" data-id="${u.id}">${u.ativo?'Bloquear':'Liberar'}</button>`:''}</div><span></span></div>`).join('')}</div>
- <p class="mut" style="font-size:14px;margin-top:12px">A equipe vê só Obras e a pasta do cliente de cada obra, sem valores. Administração vê tudo menos Ajustes. Maxwel e Ketlyn veem tudo menos esta tela.</p>`});
+ <p class="mut" style="font-size:14px;margin-top:12px">A equipe vê só Obras e a pasta do cliente de cada obra, sem valores. Maxwel e Ketlyn veem tudo menos esta tela.</p>`});
 
 /* ---------- moldura ---------- */
 function render(){
