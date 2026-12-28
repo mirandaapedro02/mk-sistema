@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-a+r0nUlHvbg/iUNeXH37d1HruakeDN5aRfe4OZRNYrM='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self' blob: data:; connect-src 'self' data: blob: https://gtwxkyudwrmmynelifcc.supabase.co https://mk-arquivos.mk-arquivos.workers.dev; worker-src 'self' blob:; manifest-src 'self'; frame-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-DBpK4WCW4+0QTiJkTwbFSiHztuLURe5k4NBO7e3FQOQ='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self' blob: data:; connect-src 'self' data: blob: https://gtwxkyudwrmmynelifcc.supabase.co https://mk-arquivos.mk-arquivos.workers.dev; worker-src 'self' blob:; manifest-src 'self'; frame-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
 <meta name="robots" content="noindex,nofollow">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>MK · Gestão</title>
@@ -657,26 +657,27 @@ const sb=async(p,o={})=>{const t=await tok();const json=o.body&&!(o.body instanc
  if(!r.ok){const tx=await r.text().catch(()=>'');const e=new Error(tx||r.statusText);e.status=r.status;throw e}return r};
 const fmtTam=b=>b<1024?b+' B':b<1048576?Math.round(b/1024)+' KB':b<1073741824?(b/1048576).toFixed(b<10485760?1:0).replace('.',',')+' MB':(b/1073741824).toFixed(1).replace('.',',')+' GB';
 const arqOn=()=>!!(NV&&ARQ&&gestor());
+const pastaCli=n=>String(n||'').normalize('NFC').replace(/[\\/:*?"<>|\u0000-\u001f]/g,'_').replace(/\s+/g,' ').trim().replace(/[. ]+$/,'').slice(0,100)||'Sem nome';
 const arqUrl=c=>ARQ+'/a/'+c.split('/').map(encodeURIComponent).join('/');
 let arqVez=0;
-async function arqCarrega(obra){const el=$('#arqLista');if(!el)return;const vez=++arqVez;
- try{const r=await fetch(ARQ+'/o/'+encodeURIComponent(obra),{headers:{Authorization:'Bearer '+await tok()}});if(!r.ok)throw r.status;const j=await r.json();
-  const e2=$('#arqLista');if(!e2||vez!==arqVez||e2.dataset.obra!==obra)return;
-  e2.innerHTML=j.arqs.length?j.arqs.map(a=>`<div class="pgl"><span style="min-width:0;overflow-wrap:anywhere"><b>${esc(a.nome)}</b><br><small class="mut">${fmtTam(a.tam)} · ${fdc(String(a.quando).slice(0,10))}</small></span><span class="acts" style="margin:0;flex-wrap:nowrap"><button class="btn s" data-a="arqBaixa" data-id="${esc(a.chave)}">Baixar</button><button class="btn g bad s" data-a="arqDel" data-id="${esc(a.chave)}" aria-label="Apagar ${esc(a.nome)}">Apagar</button></span></div>`).join(''):'<p class="mut" style="margin:0;font-size:14px">Suba aqui o arquivo do projeto para abrir em outro computador do escritório.</p>';
+async function arqCarrega(pasta){const el=$('#arqLista');if(!el)return;const vez=++arqVez;
+ try{const r=await fetch(ARQ+'/p/'+encodeURIComponent(pasta),{headers:{Authorization:'Bearer '+await tok()}});if(!r.ok)throw r.status;const j=await r.json();
+  const e2=$('#arqLista');if(!e2||vez!==arqVez||e2.dataset.pasta!==pasta)return;
+  e2.innerHTML=j.arqs.length?j.arqs.map(a=>`<div class="pgl"><span style="min-width:0;overflow-wrap:anywhere"><b>${esc(a.nome)}</b><br><small class="mut">${fmtTam(a.tam)} · ${fdc(String(a.quando).slice(0,10))}</small></span><span class="acts" style="margin:0;flex-wrap:nowrap"><button class="btn s" data-a="arqBaixa" data-id="${esc(a.chave)}">Baixar</button><button class="btn g bad s" data-a="arqDel" data-id="${esc(a.chave)}" aria-label="Apagar ${esc(a.nome)}">Apagar</button></span></div>`).join(''):'<p class="mut" style="margin:0;font-size:14px">Nenhum arquivo ainda. Salve o projeto na pasta do cliente no computador ou suba por aqui.</p>';
   const u=$('#arqUso');if(u)u.textContent=j.usado>j.limite*.8?'Espaço quase cheio: '+fmtTam(j.usado)+' de '+fmtTam(j.limite):'';
  }catch(e){const e2=$('#arqLista');if(e2&&vez===arqVez)e2.innerHTML='<p class="mut" style="margin:0;font-size:14px">Não deu para carregar os arquivos. Confira a internet e abra a obra de novo.</p>'}}
-async function arqSobe(obra,files){const st2=$('#arqEnv');
+async function arqSobe(pasta,files){const st2=$('#arqEnv');
  for(const f of files){
   if(f.size>95*1048576){toast(f.name+' passa de 95 MB');continue}
   if(!f.size){toast(f.name+' está vazio');continue}
   let t;try{t=await tok()}catch(e){toast('Entre de novo para subir arquivos');return}
-  const res=await new Promise(ok=>{const x=new XMLHttpRequest();x.open('PUT',ARQ+'/o/'+encodeURIComponent(obra)+'/'+encodeURIComponent(f.name));x.setRequestHeader('Authorization','Bearer '+t);
+  const res=await new Promise(ok=>{const x=new XMLHttpRequest();x.open('PUT',ARQ+'/p/'+encodeURIComponent(pasta)+'/'+encodeURIComponent(f.name));x.setRequestHeader('Authorization','Bearer '+t);
    x.upload.onprogress=e=>{const s=$('#arqEnv');if(s&&e.lengthComputable)s.textContent='Enviando '+f.name+': '+Math.round(e.loaded/e.total*100)+'%'};
    x.onload=()=>ok(x.status);x.onerror=()=>ok(0);x.send(f)});
   if(res!==201)toast(res===507?'Espaço cheio. Apague arquivos antigos para subir mais.':res===413?'Arquivo grande demais (máximo 95 MB)':'Não deu para enviar '+f.name+'. Confira a internet.');
   else toast(f.name+' guardado na nuvem');
  }
- const s=$('#arqEnv');if(s)s.textContent='';arqCarrega(obra)}
+ const s=$('#arqEnv');if(s)s.textContent='';arqCarrega(pasta)}
 const limpaLocal=()=>{base={};desde='';subir=[];grava(BASE,null);grava(DESDE,null);grava(SUBIR,null);try{localStorage.removeItem(CK)}catch(e){}};
 const sessaoCaiu=()=>{ses=null;grava(SES,null);me=null;nvOk=false;render();toast('Seu acesso saiu. Entre de novo.')};
 const plano=()=>{const m={};for(const c of COLS)if(podeVer(c))for(const x of S[c])m[c+'/'+x.id]=cj(x);if(podeVer('cfg'))m['cfg/main']=cj(S.cfg);if(podeVer('env'))for(const k of Object.keys(S.env))if(S.env[k])m['env/'+k]='true';return m};
@@ -812,7 +813,7 @@ DET.obra=id=>{
  ${o.etapa==='perdido'?'<div class="aviso">Esse orçamento não fechou.</div>':`<div class="steps" role="group" aria-label="Status da obra">${ETAPAS.map(([k,n],i)=>`<button class="step ${i<idx?'feito':''} ${i===idx?'on':''}" data-a="etapa" data-id="${o.id}" data-v="${k}" aria-pressed="${i===idx}" ${!gestor()&&i>idx+1?'disabled':''}><small>${i<idx?'Feito':i===idx?'Agora':'Passo '+(i+1)}</small><b>${n}</b></button>`).join('')}</div>${!gestor()&&idx<4?`<p class="mut" style="font-size:13.5px;margin:-8px 0 14px">Terminou esta etapa? Toque em <b>${ETAPAS[idx+1][1]}</b>.</p>`:''}`}
  ${(()=>{const cFotos=`<div class="card"><div class="ch"><h2>Fotos das medidas</h2></div>
    <div class="fotos">${fs.map(f=>`<button class="ft" data-a="verFoto" data-id="${f.id}"><img data-foto="${f.id}" alt="${esc(f.legenda||'Foto')}"><span>${esc(f.legenda||'Sem legenda')}</span>${f.marcas.length?`<i>${f.marcas.length} medida${f.marcas.length>1?'s':''}</i>`:''}</button>`).join('')}<button class="addft" data-a="foto" data-id="${c.id}">${icon('cam','style="width:24px;height:24px"')}Tirar ou escolher foto</button></div></div>`;
-  const cArq=arqOn()?`<div class="card"><div class="ch"><h2>Arquivos do projeto</h2><small class="late" id="arqUso"></small></div><div class="mini" id="arqLista" data-obra="${esc(o.id)}"><p class="mut" style="margin:0;font-size:14px">Carregando...</p></div><p class="mut" id="arqEnv" aria-live="polite" style="margin:8px 0 0;font-size:13.5px"></p><div class="acts"><label class="btn s">Subir arquivo<input type="file" multiple data-arq="${esc(o.id)}" hidden></label></div></div>`:'';
+  const cArq=arqOn()?`<div class="card"><div class="ch"><h2>Arquivos do projeto</h2><small class="late" id="arqUso"></small></div><p class="mut" style="margin:-4px 0 8px;font-size:13.5px">No computador: pasta <b>MK Projetos › ${esc(pastaCli(c.nome))}</b>. Salvou lá, aparece aqui e no outro computador em até 2 minutos.</p><div class="mini" id="arqLista" data-pasta="${esc(pastaCli(c.nome))}"><p class="mut" style="margin:0;font-size:14px">Carregando...</p></div><p class="mut" id="arqEnv" aria-live="polite" style="margin:8px 0 0;font-size:13.5px"></p><div class="acts"><label class="btn s">Subir arquivo<input type="file" multiple data-arq="${esc(pastaCli(c.nome))}" hidden></label></div></div>`:'';
   const cObs=o.obs?`<div class="card"><h2>Observações</h2><p style="margin:0;white-space:pre-wrap">${esc(o.obs)}</p></div>`:'';
   const ns=o.notas||[],nab=ns.filter(n=>!n.feito),nok=ns.filter(n=>n.feito).slice(-3);
   const cNotas=`<div class="card"><div class="ch"><h2>Pendências e anotações</h2>${nab.length?`<small class="late">${nab.length} em aberto</small>`:''}</div>
@@ -825,7 +826,7 @@ DET.obra=id=>{
    ${gestor()&&o.valor?`<dt>Valor</dt><dd>${R(o.valor)}</dd>`:''}
   </dl><div class="acts"><a class="btn s" href="#cliente/${c.id}">Pasta do cliente</a>${gestor()&&orc?`<a class="btn s" href="#orc/${orc.id}">Orçamento ${esc(orc.num)}</a>`:''}</div></div>`;
   return gestor()?`<div class="g21"><div class="stack">${cFotos}${cArq}${cNotas}${cObs}</div><div class="stack">${cObra}${cardPag(finDe(o.id,o.clienteId))}</div></div>`
-   :`<div class="g21"><div class="stack">${cObra}${cObs}${cNotas}</div><div class="stack">${cFotos}</div></div>`})()}`,after:()=>{hidratar();if(arqOn())arqCarrega(o.id);const s=$('.steps'),on=$('.step.on');if(s&&on&&s.scrollWidth>s.clientWidth)s.scrollLeft=on.offsetLeft-s.offsetLeft-16}};
+   :`<div class="g21"><div class="stack">${cObra}${cObs}${cNotas}</div><div class="stack">${cFotos}</div></div>`})()}`,after:()=>{hidratar();if(arqOn())arqCarrega(pastaCli(c.nome));const s=$('.steps'),on=$('.step.on');if(s&&on&&s.scrollWidth>s.clientWidth)s.scrollLeft=on.offsetLeft-s.offsetLeft-16}};
 };
 
 VIEWS.clientes=()=>{
@@ -1322,7 +1323,7 @@ async function renderAssinar(){
 const go=h=>{location.hash=h};
 const A={
  arqBaixa:async c=>{toast('Baixando...');try{const r=await fetch(arqUrl(c),{headers:{Authorization:'Bearer '+await tok()}});if(!r.ok)throw r.status;const nome=decodeURIComponent(r.headers.get('X-Nome')||'arquivo');const b=await r.blob();const u=URL.createObjectURL(b);const a=document.createElement('a');a.href=u;a.download=nome;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),60000);toast(nome+' baixado')}catch(e){toast('Não deu para baixar. Confira a internet.')}},
- arqDel:c=>ask('Apagar este arquivo?','Ele sai da nuvem e ninguém do escritório consegue mais baixar. Não dá para desfazer.',async()=>{try{const r=await fetch(arqUrl(c),{method:'DELETE',headers:{Authorization:'Bearer '+await tok()}});if(!r.ok)throw r.status;toast('Arquivo apagado')}catch(e){toast('Não deu para apagar. Confira a internet.')}arqCarrega(c.split('/')[1])},'Apagar'),
+ arqDel:c=>ask('Apagar este arquivo?','Ele sai da nuvem e dos computadores do escritório. Fica 15 dias guardado: se apagar sem querer, chame o suporte.',async()=>{try{const r=await fetch(arqUrl(c),{method:'DELETE',headers:{Authorization:'Bearer '+await tok()}});if(!r.ok)throw r.status;toast('Arquivo apagado')}catch(e){toast('Não deu para apagar. Confira a internet.')}arqCarrega(c.split('/')[1])},'Apagar'),
  sair:async()=>{if(NV){await nvSync();const t=ses&&ses.access_token;if(t)fetch(NUVEM.url+'/auth/v1/logout',{method:'POST',headers:{apikey:NUVEM.key,Authorization:'Bearer '+t}}).catch(()=>{});ses=null;grava(SES,null);nvOk=false;limpaLocal()}me=null;sessionStorage.removeItem(KEY+'-me');location.hash='';render()},
  fechar,
  ok:()=>{const f=pend;pend=null;fechar();f&&f()},
