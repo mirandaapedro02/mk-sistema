@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-4kLpVElrEHGYK3VE5PfXymg4m0h5GqYgg7jtPKMzOUc='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self' blob: data:; connect-src 'self' data: blob: https://gtwxkyudwrmmynelifcc.supabase.co https://mk-arquivos.mk-arquivos.workers.dev; worker-src 'self' blob:; manifest-src 'self'; frame-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-1s7SqXZbk8NSO2gvJLm4cVL8D7BcBu5R6G7zz6D3AWk='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self' blob: data:; connect-src 'self' data: blob: https://gtwxkyudwrmmynelifcc.supabase.co https://mk-arquivos.mk-arquivos.workers.dev; worker-src 'self' blob:; manifest-src 'self'; frame-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
 <meta name="robots" content="noindex,nofollow">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>MK · Gestão</title>
@@ -869,7 +869,7 @@ VIEWS.orcamentos=()=>{
  const parados=S.orcs.filter(o=>o.status==='aguardando'&&o.enviado&&dias(o.enviado,TODAY)>=5);
  return{t:'Orçamentos',sub:'Monte, mande e acompanhe a aprovação',tools:'<a class="btn w" href="#orc/novo">+ Novo orçamento</a>',h:`
  <div class="bar"><div class="chips">${[['aguardando','Aguardando aprovação'],['aprovado','Aprovados'],['recusado','Recusados'],['todos','Todos']].map(([k,n])=>`<button class="chip ${st.os===k?'on':''}" data-a="os" data-id="${k}" aria-pressed="${st.os===k}">${n}<b>${cnt(k)}</b></button>`).join('')}</div><span class="sp"></span><input type="search" id="oq" placeholder="Buscar cliente ou número" value="${esc(st.oq)}" aria-label="Buscar orçamento"></div>
- ${semAss?`<div class="aviso"><span><b>Assine pela empresa em Ajustes:</b> a assinatura sai pronta em toda proposta e contrato.</span><span style="display:flex;gap:6px;flex-shrink:0"><a class="btn s" href="#ajustes">Assinar</a><button class="btn s g" data-a="setupNao">Agora não</button></span></div>`:''}
+ ${semAss?`<div class="aviso"><span><b>Ligue a assinatura da MK em Ajustes:</b> o carimbo sai pronto em toda proposta e contrato.</span><span style="display:flex;gap:6px;flex-shrink:0"><a class="btn s" href="#ajustes">Assinar</a><button class="btn s g" data-a="setupNao">Agora não</button></span></div>`:''}
  ${parados.length?`<div class="aviso"><span><b>Sem resposta há mais de 5 dias:</b> ${parados.map(o=>`<a href="#orc/${o.id}">${esc(prim(cli(o.clienteId).nome))}</a>`).join(', ')}. Vale chamar de novo.</span></div>`:''}
  <div class="list">${l.map(o=>`<a class="row" href="#orc/${o.id}"><div><b>${esc(cli(o.clienteId).nome)}</b><small>${esc(o.num)} · ${esc(o.titulo)}${o.status==='aguardando'?segue(o):''}</small></div><small>${fd(o.data)}</small><div><span class="pill s-${o.status}">${OST[o.status]}</span></div><b style="font-size:15px">${R(totOrc(o))}</b><span class="go">›</span></a>`).join('')||'<p class="empty">Nenhum orçamento aqui</p>'}</div>`};
 };
@@ -990,8 +990,8 @@ VIEWS.ajustes=()=>{
  return{t:'Ajustes',sub:'Dados que aparecem na proposta, no contrato e nas mensagens. <span class="autos" id="cfgs" role="status">Salva sozinho.</span>',h:`
  <form data-f="cfg" class="stack">
   <div class="card" ${c.assin?'':'style="border-color:var(--wood)"'}><h2>Assinatura da empresa</h2>
-   <div class="ch" style="margin:0 0 8px"><span class="mut" style="font-size:14px">${c.assin?'Assine uma vez e ela já sai pronta em toda proposta e contrato.':'<b style="color:var(--ink)">Ainda sem assinatura.</b> Assine uma vez e ela já sai pronta em toda proposta e contrato.'}</span><button type="button" class="btn s ${c.assin?'':'p'}" data-a="assinEmp">${icon('pen')} ${c.assin?'Refazer':'Assinar'}</button></div>
-   ${c.assin?`<div class="assin"><img src="${c.assin}" alt="Assinatura da empresa"></div>`:''}</div>
+   <div class="ch" style="margin:0 0 8px"><span class="mut" style="font-size:14px">${c.assin==='carimbo'?'Toda proposta e contrato sai com este carimbo, com a data do documento.':c.assin?'Assinatura à mão em uso. Troque pelo carimbo eletrônico da MK.':'<b style="color:var(--ink)">Ainda sem assinatura.</b> Ligue o carimbo eletrônico da MK e ele sai pronto em toda proposta e contrato.'}</span>${c.assin==='carimbo'?'':`<button type="button" class="btn s p" data-a="assinEmp">${icon('pen')} Usar o carimbo da MK</button>`}</div>
+   ${c.assin?`<div class="assin"><img src="${assinEmpImg(TODAY)}" alt="Assinatura da empresa" style="height:72px;max-width:100%"></div>`:''}</div>
   <div class="card"><h2>Empresa</h2><div class="fg">
    <label class="f">Nome<input type="text" name="empresa" value="${esc(c.empresa)}"></label>
    <label class="f">WhatsApp<input type="tel" name="tel" value="${esc(c.tel)}"></label>
@@ -1129,6 +1129,19 @@ async function gerarPdf(nome){
   if(i)pdf.addPage();let w=210,h=cv.height*210/cv.width;if(h>297){w=297*cv.width/cv.height;h=297}pdf.addImage(cv.toDataURL('image/jpeg',.85),'JPEG',(210-w)/2,0,w,h)}
  return new File([pdf.output('blob')],nome,{type:'application/pdf'})}
 const baixar=f=>{const a=document.createElement('a');a.href=URL.createObjectURL(f);a.download=f.name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000)};
+/* assinatura da empresa em carimbo eletrônico (no lugar do desenho à mão). Sai com a data do documento. */
+const CARIMBOS={};
+const razaoEmp=()=>{const n=(S.cfg.empresa||'').toUpperCase().trim();return /\b(LTDA|EIRELI|ME|S\.?A\.?)$/.test(n)?n:n+' LTDA'};
+const carimboEmp=dia=>{const cf=S.cfg;const k=dia+'|'+cf.empresa+'|'+cf.cnpj+'|'+cf.cidade;if(CARIMBOS[k])return CARIMBOS[k];
+ const W=1280,H=360,cv=document.createElement('canvas');cv.width=W;cv.height=H;const g=cv.getContext('2d');g.fillStyle='#141210';g.textBaseline='top';
+ const quebra=(t,max,fonte)=>{g.font=fonte;const ps=String(t).split(/\s+/);const ls=[];let l='';for(const p of ps){const x=l?l+' '+p:p;if(g.measureText(x).width>max&&l){ls.push(l);l=p}else l=x}if(l)ls.push(l);return ls};
+ const nome=razaoEmp();let tam=58,ls;do{ls=quebra(nome,400,`600 ${tam}px Arial, Helvetica, sans-serif`);tam-=4}while((ls.length>3||ls.length*tam*1.2>H-40)&&tam>30);
+ g.font=`600 ${tam+4}px Arial, Helvetica, sans-serif`;const y0=(H-ls.length*(tam+4)*1.15)/2;ls.forEach((l,i)=>g.fillText(l,10,y0+i*(tam+4)*1.15));
+ g.fillStyle='#8a5a2b';g.fillRect(418,24,5,H-48);g.fillStyle='#141210';
+ const det=['Assinado eletronicamente por',nome,cf.cnpj?'CNPJ '+cf.cnpj:'',(cf.cidade?cf.cidade+' · ':'')+'Data: '+fd(dia),'Razão: emitente deste documento'].filter(Boolean);
+ const fd2='44px Arial, Helvetica, sans-serif';const lin=det.flatMap(t=>quebra(t,825,fd2).slice(0,2)).slice(0,6);let y=(H-lin.length*53)/2;g.font=fd2;for(const l of lin){g.fillText(l,443,y);y+=53}
+ return CARIMBOS[k]=cv.toDataURL('image/png')};
+const assinEmpImg=dia=>S.cfg.assin==='carimbo'?carimboEmp(dia||TODAY):S.cfg.assin||null;
 const podeCompartilhar=()=>TOQUE&&!!(navigator.canShare&&window.File&&(()=>{try{return navigator.canShare({files:[new File(['x'],'x.pdf',{type:'application/pdf'})]})}catch(e){return false}})());
 const rod=o=>`<div class="rod"><span>${esc(S.cfg.empresa)} · ${esc(S.cfg.tel)} · ${esc(S.cfg.insta)}</span><span>Orçamento ${esc(o.num)}</span></div>`;
 function docProposta(o,mandar){
@@ -1157,7 +1170,7 @@ function docProposta(o,mandar){
   <div class="cols"><div>${o.materiais.length?`<b>Materiais</b><ul style="margin:2mm 0 0;padding-left:5mm">${o.materiais.map(m=>`<li>${esc(m)}</li>`).join('')}</ul>`:''}</div>
   <div><b>Pagamento</b><p style="margin:2mm 0 0">${[condAuto(o),o.cond].filter(Boolean).map(esc).join('<br>')||'a combinar'}${o.pagamento.length?`<br><span class="mut">Aceitamos ${esc(o.pagamento.join(', '))}</span>`:''}</p>${val?`<p style="margin:3mm 0 0"><b>Validade</b><br>até ${fd(val)}</p>`:''}</div></div>
   ${o.obs?`<p style="margin-top:5mm"><b>Observações</b><br>${esc(o.obs)}</p>`:''}
-  <div class="sg"><div>${cf.assin?`<img src="${cf.assin}" alt="">`:''}${esc(cf.empresa)}</div><div>${o.assin?`<img src="${o.assin.img}" alt="">${esc(o.assin.nome)} · ${fd(o.assin.quando.slice(0,10))}`:esc(c.nome)}</div></div>${rod(o)}</section>`,extra,nota);
+  <div class="sg"><div>${assinEmpImg(o.data)?`<img src="${assinEmpImg(o.data)}" alt="">`:''}${esc(cf.empresa)}</div><div>${o.assin?`<img src="${o.assin.img}" alt="">${esc(o.assin.nome)} · ${fd(o.assin.quando.slice(0,10))}`:esc(c.nome)}</div></div>${rod(o)}</section>`,extra,nota);
  if(st.pdf){const pb=()=>$('#pdfb');st.pdf.p=gerarPdf(st.pdf.nome).then(f=>{if(st.pdf)st.pdf.arq=f;const b=pb();if(b){b.disabled=false;b.innerHTML=b.dataset.r}return f},e=>{const b=pb();if(b){b.disabled=false;b.innerHTML=b.dataset.r}throw e});st.pdf.p.catch(()=>{})}
 }
 /* contrato: o mesmo texto (Ajustes) em dois jeitos. bonito = para mandar ao cliente que não está na marcenaria */
@@ -1205,7 +1218,7 @@ function contratoSnap(o,dia,publico){
  const c=cli(o.clienteId),cf=S.cfg;const {tit,blocos}=contratoBlocos(o,true,dia);const fotos=galSel();const fp=fotos.filter(g=>g.startsWith('img/'));
  return {v:1,num:o.num,titulo:o.titulo,cliente:c.nome,empresa:cf.empresa,tel:cf.tel,insta:cf.insta,sobre:cf.sobre||'',frase:cf.frase||'',
   difs:(cf.difs||[]).filter(x=>x&&x.t&&x.t.trim()).map(x=>({t:x.t,d:x.d||''})),mvv:[['Missão',cf.missao],['Visão',cf.visao],['Valores',cf.valores]].filter(x=>(x[1]||'').trim()),
-  fotos:publico?(fp.length?fp:GAL):fotos,assinEmp:cf.assin||null,tit,blocos,dia:dia||TODAY};
+  fotos:publico?(fp.length?fp:GAL):fotos,assinEmp:assinEmpImg(dia||TODAY),tit,blocos,dia:dia||TODAY};
 }
 function capaContrato(d){
  const capa=(d.fotos||[]).find(g=>g.startsWith('img/'))||'img/ripado-led.jpg';
@@ -1250,7 +1263,7 @@ function docContrato(o,bonito,link){
  st.pdf=null;
  const {tit,blocos}=contratoBlocos(o,false,o.assin&&o.assin.remoto?dia:undefined);
  const sgImg=x=>x?`<img src="${esc(x)}" alt="">`:'';
- const assinaturas=`<div class="sgc"><div>${sgImg(o.assin&&o.assin.img)}CONTRATANTE (CLIENTE)${carimbo(o.assin)}</div><div>${sgImg(cf.assin)}CONTRATADO (EMPRESA)</div></div>`;
+ const assinaturas=`<div class="sgc"><div>${sgImg(o.assin&&o.assin.img)}CONTRATANTE (CLIENTE)${carimbo(o.assin)}</div><div>${sgImg(assinEmpImg(o.assin&&o.assin.remoto&&dia||TODAY))}CONTRATADO (EMPRESA)</div></div>`;
  abrirDoc(`Contrato ${o.num} · ${c.nome}`,`<div id="cfolhas"></div>`,'',falta.filter(Boolean).join('<br>'));
  const box=$('#cfolhas');let n=0;
  const nova=()=>{n++;const sec=document.createElement('section');sec.className='pg fix cs';sec.innerHTML=`<img class="agua" src="img/logo-agua.png" alt=""><div class="ar">${n===1?`<div class="topo"><img src="img/logo.png" alt="MK Ambientes Planejados"></div><h1 style="text-align:center;margin-bottom:6mm">${esc(tit)}.</h1>`.replace('..','.'):''}</div>`;box.appendChild(sec);return sec.querySelector('.ar')};
@@ -1388,7 +1401,7 @@ const A={
  imprimir:()=>{try{window.print()}catch(e){toast('Este navegador não deixou imprimir daqui')}},
  assinCli:id=>padModal('Assinatura do cliente',true,(img,nome)=>{const o=S.orcs.find(x=>x.id===id);o.assin={img,nome,quando:new Date(Date.now()-new Date().getTimezoneOffset()*6e4).toISOString()};save();render();toast('Assinatura salva')}),
  assinDel:id=>{const o=S.orcs.find(x=>x.id===id);o.assin=null;save();render()},
- assinEmp:()=>padModal('Assinatura da empresa',false,img=>{S.cfg.assin=img;save();render();toast('Assinatura da empresa salva')}),
+ assinEmp:()=>ask('Usar o carimbo da MK?',`Toda proposta e contrato vai sair com o carimbo "Assinado eletronicamente por ${esc(razaoEmp())}${S.cfg.cnpj?', CNPJ '+esc(S.cfg.cnpj):''}" e a data do documento.`,()=>{S.cfg.assin='carimbo';save();render();toast('Carimbo da MK ligado')},'Usar o carimbo'),
  padLimpa:()=>padFn&&padFn.limpa(),
  aprovar:id=>{const o=S.orcs.find(x=>x.id===id);const t=totOrc(o);const obA=S.obras.find(b=>b.id===o.obraId);const pc=o.pent!=null?o.pent:(+((o.cond||'').match(/(\d{1,3})\s*%/)||[])[1]||40);const mN=(o.cond||'').match(/(\d{1,2})\s*(x|vezes|parcelas)/i);const np=o.nparc!=null?o.nparc:mN?+mN[1]:/entrega/i.test(o.cond||'')?0:4;const ja=S.fin.filter(f=>f.tipo==='r'&&o.obraId&&f.obraId===o.obraId);const jaP=ja.filter(f=>f.pago).reduce((a,f)=>a+f.valor,0),jaA=ja.filter(f=>!f.pago);const entD=Math.max(0,Math.round(t*pc)/100-jaP);modal(`<h2>Cliente aprovou</h2><p class="mut" style="margin-top:-6px">${esc(cli(o.clienteId).nome)} · ${R(t)}. A obra vai para Apresentação do projeto e as parcelas entram no financeiro.</p>${ja.length?`<div class="aviso" style="margin:0 0 12px"><span>Esta obra já tem ${jaP?`<b>${R(jaP)} recebido</b>, que conta neste total`:'parcelas lançadas'}${jaA.length?`${jaP?' e ':': '}${jaA.length} em aberto, que saem e dão lugar às novas`:''}.</span></div>`:''}
   <form data-f="aprovar" data-id="${o.id}" data-t="${t}" data-p="${jaP}"><div class="fg">
