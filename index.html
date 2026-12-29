@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-lA4iuqe7aIoSlrZEZgKjPIXK14+NDBUqtx94htFYU4Q='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self' blob: data:; connect-src 'self' data: blob: https://gtwxkyudwrmmynelifcc.supabase.co https://mk-arquivos.mk-arquivos.workers.dev; worker-src 'self' blob:; manifest-src 'self'; frame-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-QbeRa7iAAm+3L+8TdUm2gLHkJh73F/orpDPXz1HPU5E='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self' blob: data:; connect-src 'self' data: blob: https://gtwxkyudwrmmynelifcc.supabase.co https://mk-arquivos.mk-arquivos.workers.dev; worker-src 'self' blob:; manifest-src 'self'; frame-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
 <meta name="robots" content="noindex,nofollow">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>MK · Gestão</title>
@@ -215,7 +215,7 @@ label.f small{font-weight:400;color:var(--mut)}
 .gal img{width:100%;aspect-ratio:1;object-fit:cover;display:block}
 .tb{width:100%;border-collapse:collapse;margin:4mm 0}
 .tb th{text-align:left;font-size:9pt;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);border-bottom:1.5px solid #141210;padding:2mm 2mm}
-.tb td{border-bottom:1px solid #e4dfd7;padding:3mm 2mm;vertical-align:top}
+.tb td{border-bottom:1px solid #e4dfd7;padding:3mm 2mm;vertical-align:top}.tb ul.dl{margin:0;padding-left:4mm}.tb ul.dl li{margin:0 0 1mm}
 .tb td:first-child{width:36mm}.tb td:last-child,.tb th:last-child{text-align:right;white-space:nowrap}
 .tb small{color:var(--mut)}
 .tt{display:flex;justify-content:space-between;align-items:baseline;background:#141210;color:#fff;padding:4mm 5mm;margin:2mm 0 6mm}
@@ -545,7 +545,7 @@ PRAZO DE ENTREGA E PAGAMENTOS:
 
 Cláusula 9°. O presente serviço será remunerado pela quantia de {total}.
 Pagos da seguinte forma: {pagamento}.
-Cláusula 10°. Os serviços contratados deverão ser entregues em 45 DIAS ÚTEIS, contando a partir do pagamento, de acordo com a forma estabelecida no presente contrato, podendo o mesmo ser alterado desde que acordado previamente entre as partes. O não cumprimento do prazo, após 10 dias corridos, acarretará multa de 10% do valor do contrato, devendo ser paga monetariamente ao CONTRATANTE. Poderá haver atrasos em casos em que o estado seja colocado em fase emergencial novamente, em decorrência da pandemia.
+Cláusula 10°. Os serviços contratados deverão ser entregues em 45 DIAS ÚTEIS, contados a partir da medição final, de acordo com a forma estabelecida no presente contrato, podendo o mesmo ser alterado desde que acordado previamente entre as partes. O não cumprimento do prazo, após 10 dias corridos, acarretará multa de 10% do valor do contrato, devendo ser paga monetariamente ao CONTRATANTE. Poderá haver atrasos em casos em que o estado seja colocado em fase emergencial novamente, em decorrência da pandemia.
 Obs. Em dias chuvosos não haverá possibilidade de instalação.
 Cláusula 11°. O prazo para instalação é de 1 a 4 dias. Caso o CONTRATANTE, entre esses 4 dias, não esteja no local ou não puder recebê-los, será agendada uma nova data para finalização da instalação do móvel.
 Parágrafo único. O CONTRATADO deverá avisar o CONTRATANTE com no mínimo 3 dias de antecedência que o serviço será entregue, para que ele esteja apto a receber os prestadores de serviço. CASO O CONTRATANTE NÃO ESTEJA APTO PARA RECEBER O SERVIÇO NA DATA COMBINADA, DEVERÁ AGUARDAR UMA NOVA DATA EM QUE A EMPRESA CONTRATADA TENHA DISPONIBILIDADE PARA FAZER A ENTREGA, NÃO PODENDO ULTRAPASSAR 15 DIAS CORRIDOS. CASO TENHA ALGUM VALOR PENDENTE, O CONTRATANTE DEVERÁ FAZER O PAGAMENTO DO VALOR TOTAL NA DATA EM QUE SERIA FEITA A ENTREGA E AGUARDAR A NOVA DATA DE INSTALAÇÃO.
@@ -572,11 +572,11 @@ Cláusula 14°. Para dirimir quaisquer controvérsias oriundas do presente contr
 {cidade}, {hoje}.`;
 // o primeiro modelo do app (antes do contrato do Max): se ainda estiver salvo sem mudança, troca pelo novo
 const ehModeloAntigo=t=>/^CONTRATO DE FABRICAÇÃO E MONTAGEM DE MÓVEIS PLANEJADOS/.test(t||'')&&/\n1\. OBJETO\n/.test(t||'');
-const migraCfg=cf=>{if(!cf)return;if(!cf.contrato||ehModeloAntigo(cf.contrato))cf.contrato=CONTRATO;if(cf.cnpj===undefined)cf.cnpj='58.432.849/0001-14';if(cf.end)cf.end=cf.end.replace('Marcus Matiussi Curcio','Marcos Matiussi Cúrcio').replace('Parque Bella Ville','Parque Bellaville');if(cf.sobre)cf.sobre=cf.sobre.replace('Parque Bella Ville','Parque Bellaville')};
+const migraCfg=cf=>{if(!cf)return;if(cf.contrato)cf.contrato=cf.contrato.replace('45 DIAS ÚTEIS, contando a partir do pagamento,','45 DIAS ÚTEIS, contados a partir da medição final,');if(!cf.contrato||ehModeloAntigo(cf.contrato))cf.contrato=CONTRATO;if(cf.cnpj===undefined)cf.cnpj='58.432.849/0001-14';if(cf.end)cf.end=cf.end.replace('Marcus Matiussi Curcio','Marcos Matiussi Cúrcio').replace('Parque Bella Ville','Parque Bellaville');if(cf.sobre)cf.sobre=cf.sobre.replace('Parque Bella Ville','Parque Bellaville')};
 function seed(){
  const nasc=(ano,n)=>ano+'-'+add(TODAY,n).slice(5);
  const cl=(id,nome,tel,end,nasc,obs='')=>({id,nome,tel,end,nasc,obs,criado:add(TODAY,-60)});
- const users=[['u0','Pedro (M8)','pedro','m8'],['u1','Maxwel','maxwel','dono'],['u2','Ketlyn','ketlyn','dono'],['u3','Administração','administracao','adm'],['u4','Marceneiros','marceneiro','equipe'],['u5','Montadores','montador','equipe']].map(([id,nome,login,papel])=>({id,nome,login,papel,ativo:true,h:{u0:'0bff64f0bd7943da5926fb9076f216738a44cb776999abd46cde9789ee5db49b',u1:'b49a6e0a4bd93559750178ff5ffcd7c8d7db67a64b29de8adb2a612cf0eba31f',u2:'cf2808ef7c98599fc9ff25c995436716035c31e620ea36b319c3f5655e08e0ab',u3:'b26eb0088c7aaec71888b6fa61ec460934f1f2791c5666cec80e84122ce7c979',u4:'c0f6e841909886f02418ac6cf18697f58eafb6b1b3112bb113a89950d0252e54',u5:'ab2fcc5640120bb9e1ce32f09f29a87c08c0b9a9b34eab81e57cfb74ef3cdf13'}[id]}));
+ const users=[['u0','Pedro (M8)','pedro','m8'],['u1','Maxwel','maxwel','dono'],['u2','Kethlen','kethlen','dono'],['u3','Administração','administracao','adm'],['u4','Marceneiros','marceneiro','equipe'],['u5','Montadores','montador','equipe']].map(([id,nome,login,papel])=>({id,nome,login,papel,ativo:true,h:{u0:'0bff64f0bd7943da5926fb9076f216738a44cb776999abd46cde9789ee5db49b',u1:'b49a6e0a4bd93559750178ff5ffcd7c8d7db67a64b29de8adb2a612cf0eba31f',u2:'cf2808ef7c98599fc9ff25c995436716035c31e620ea36b319c3f5655e08e0ab',u3:'b26eb0088c7aaec71888b6fa61ec460934f1f2791c5666cec80e84122ce7c979',u4:'c0f6e841909886f02418ac6cf18697f58eafb6b1b3112bb113a89950d0252e54',u5:'ab2fcc5640120bb9e1ce32f09f29a87c08c0b9a9b34eab81e57cfb74ef3cdf13'}[id]}));
  const clientes=[
   cl('c1','Marcos e Juliana Prado','(19) 99812-4410','Rua das Palmeiras, 120, Jardim Amanda, Hortolândia',nasc(1987,5),'Casal com duas crianças. Preferem falar com a Juliana.'),
   cl('c2','Aline Moraes','(19) 99734-2208','Rua Ipê Roxo, 45, Parque Ortolândia, Hortolândia',nasc(1991,0)),
@@ -885,7 +885,7 @@ DET.orc=(id,qs)=>{
  const ob=o.obraId?S.obras.find(b=>b.id===o.obraId):null;
  const ent=o.id?(ob&&ob.entrega)||'':o.entrega||'';
  const bloq=['aprovado','substituido'].includes(o.status);
- const tr=(i,k)=>`<tr><td><input type="text" name="amb" value="${esc(i.amb)}" placeholder="Ambiente (ex.: Cozinha)" aria-label="Ambiente"></td><td><input type="text" name="desc" value="${esc(i.desc)}" placeholder="O que vai ser feito" aria-label="Descrição"></td><td data-l="Qtd."><input type="number" name="qtd" value="${esc(i.qtd)}" min="1" step="1" aria-label="Quantidade"></td><td data-l="Valor (R$)"><input type="text" inputmode="decimal" name="val" value="${i.val===''?'':esc(RV(num(i.val)))}" placeholder="0,00" aria-label="Valor"></td><td>${R(num(i.qtd)*num(i.val))}</td><td>${o.itens.length>1&&!bloq?`<button type="button" class="btn g s" data-a="itDel" data-id="${k}" aria-label="Tirar item">✕</button>`:''}</td></tr>`;
+ const tr=(i,k)=>`<tr><td><input type="text" name="amb" value="${esc(i.amb)}" placeholder="Ambiente (ex.: Cozinha)" aria-label="Ambiente"></td><td><textarea name="desc" rows="3" placeholder="O que vai ser feito (Enter cria outro tópico)" aria-label="Descrição">${esc(i.desc)}</textarea></td><td data-l="Qtd."><input type="number" name="qtd" value="${esc(i.qtd)}" min="1" step="1" aria-label="Quantidade"></td><td data-l="Valor (R$)"><input type="text" inputmode="decimal" name="val" value="${i.val===''?'':esc(RV(num(i.val)))}" placeholder="0,00" aria-label="Valor"></td><td>${R(num(i.qtd)*num(i.val))}</td><td>${o.itens.length>1&&!bloq?`<button type="button" class="btn g s" data-a="itDel" data-id="${k}" aria-label="Tirar item">✕</button>`:''}</td></tr>`;
  const mats=(()=>{const cont={};S.orcs.filter(x=>x!==o).forEach(x=>x.materiais.forEach(m=>{cont[m]=(cont[m]||0)+1}));return Object.keys(cont).filter(m=>!o.materiais.includes(m)).sort((a,b)=>cont[b]-cont[a]).slice(0,8)})();
  const ult=S.orcs.filter(x=>x!==o&&x.materiais.length).sort((a,b)=>a.data<b.data?1:-1)[0];
  const abertas=!o.id&&o.clienteId?S.obras.filter(b=>b.clienteId===o.clienteId&&!['entregue','perdido'].includes(b.etapa)):[];
@@ -902,7 +902,7 @@ DET.orc=(id,qs)=>{
    <details class="mais" ${ent?'open':''}><summary>Data, validade e previsão de entrega</summary><div class="fg">
    <label class="f">Data<input type="date" name="data" value="${esc(o.data)}"></label>
    <label class="f">Vale por quantos dias<input type="number" name="validade" value="${esc(o.validade)}" min="0"></label>
-   <label class="f">Previsão de entrega (opcional)<input type="date" name="entrega" value="${esc(ent)}"></label></div></details>
+   <label class="f">Previsão de entrega (opcional, não sai no contrato)<input type="date" name="entrega" value="${esc(ent)}"></label></div></details>
   </div></div>
   <div class="card"><h2>Serviços</h2>
    <table class="itens"><thead><tr><th>Ambiente</th><th>Descrição</th><th>Qtd.</th><th>Valor</th><th style="text-align:right">Subtotal</th><th></th></tr></thead><tbody>${o.itens.map(tr).join('')}</tbody></table>
@@ -916,7 +916,7 @@ DET.orc=(id,qs)=>{
     <label class="f" style="margin-top:12px">Observações<textarea name="obs" rows="2" placeholder="Aparece no fim do orçamento">${esc(o.obs)}</textarea></label></div>
   </div>
   </fieldset>
-  ${o.id?`<div class="card"><div class="ch"><h2>Assinatura do cliente</h2>${o.assin?'':`<button type="button" class="btn s" data-a="assinCli" data-id="${o.id}">${icon('pen')} Assinar aqui no aparelho</button>`}</div>
+  ${o.id&&o.assin?`<div class="card"><div class="ch"><h2>Assinatura do cliente</h2></div>
    ${o.assin?`<div class="assin"><img src="${o.assin.img}" alt="Assinatura de ${esc(o.assin.nome)}"><div><b>${esc(o.assin.nome)}</b><br><small class="mut">Assinado em ${fd(o.assin.quando.slice(0,10))} às ${o.assin.quando.slice(11,16)}</small></div><span class="sp" style="flex:1"></span>${bloq?'':`<button type="button" class="btn g s" data-a="assinDel" data-id="${o.id}">Refazer</button>`}</div>`:'<p class="mut" style="margin:0">Por enquanto o cliente assina com o dedo aqui no aparelho, na hora da visita. A assinatura entra na proposta e no contrato.</p>'}</div>`:''}
   ${bloq?'':`<div class="bar sbar">
    ${o.id?'':'<button class="btn p" type="submit">Salvar</button>'}
@@ -1029,7 +1029,7 @@ VIEWS.ajustes=()=>{
 
 VIEWS.acessos=()=>({t:'Acessos',sub:'Só você mexe aqui. Login e senha de cada pessoa.',h:`
  <div class="list">${S.users.map(u=>`<div class="row r4" style="cursor:default"><div><b>${esc(u.nome)}</b><small>login: ${esc(u.login)}</small></div><small>${PAP[u.papel].nome}${u.ativo?'':' · <b class="late">bloqueado</b>'}</small><div class="acts" style="margin:0;justify-content:flex-end"><button class="btn s" data-a="senha" data-id="${u.id}">Trocar senha</button>${u.id!==me.id?`<button class="btn s" data-a="bloq" data-id="${u.id}">${u.ativo?'Bloquear':'Liberar'}</button>`:''}</div><span></span></div>`).join('')}</div>
- <p class="mut" style="font-size:14px;margin-top:12px">A equipe vê só Obras e a pasta do cliente de cada obra, sem valores. Maxwel e Ketlyn veem tudo menos esta tela.</p>`});
+ <p class="mut" style="font-size:14px;margin-top:12px">A equipe vê só Obras e a pasta do cliente de cada obra, sem valores. Maxwel e Kethlen veem tudo menos esta tela.</p>`});
 
 /* ---------- moldura ---------- */
 function render(){
@@ -1142,6 +1142,8 @@ const carimboEmp=dia=>{const cf=S.cfg;const k=dia+'|'+cf.empresa+'|'+cf.cnpj+'|'
  const fd2='44px Arial, Helvetica, sans-serif';const lin=det.flatMap(t=>quebra(t,825,fd2).slice(0,2)).slice(0,6);let y=(H-lin.length*53)/2;g.font=fd2;for(const l of lin){g.fillText(l,443,y);y+=53}
  return CARIMBOS[k]=cv.toDataURL('image/png')};
 const assinEmpImg=dia=>S.cfg.assin==='carimbo'?carimboEmp(dia||TODAY):S.cfg.assin||null;
+const topicos=d=>String(d||'').split(/\n/).map(s=>s.replace(/^\s*[•·\-]\s*/,'').trim()).filter(Boolean);
+const descHtml=d=>{const ts=topicos(d);return ts.length>1?'<ul class="dl">'+ts.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul>':esc(ts[0]||'')};
 const podeCompartilhar=()=>TOQUE&&!!(navigator.canShare&&window.File&&(()=>{try{return navigator.canShare({files:[new File(['x'],'x.pdf',{type:'application/pdf'})]})}catch(e){return false}})());
 const rod=o=>`<div class="rod"><span>${esc(S.cfg.empresa)} · ${esc(S.cfg.tel)} · ${esc(S.cfg.insta)}</span><span>Orçamento ${esc(o.num)}</span></div>`;
 function docProposta(o,mandar){
@@ -1165,7 +1167,7 @@ function docProposta(o,mandar){
   <div class="k" style="margin-top:6mm">Trabalhos entregues</div><div class="gal">${galSel().map(galImg).join('')}</div>${rod(o)}</section>
  <section class="pg pin" style="padding-bottom:26mm"><div class="k">Orçamento ${esc(o.num)}</div><h2>${esc(o.titulo)}</h2>
   <div class="cols" style="margin-bottom:4mm"><div><span class="mut">Cliente</span><br><b>${esc(c.nome)}</b><br>${esc(c.tel)}</div><div><span class="mut">Endereço da obra</span><br>${esc(c.end||'a combinar')}</div></div>
-  ${(()=>{const q1=o.itens.every(i=>num(i.qtd)<=1);return`<table class="tb"><thead><tr><th>Ambiente</th><th>Descrição</th>${q1?'':'<th>Qtd.</th>'}<th>Valor</th></tr></thead><tbody>${o.itens.filter(i=>i.amb||i.desc).map(i=>`<tr><td><b>${esc(i.amb)}</b></td><td>${esc(i.desc)}</td>${q1?'':`<td>${esc(i.qtd)}</td>`}<td>${R(num(i.qtd)*num(i.val))}</td></tr>`).join('')}</tbody></table>`})()}
+  ${(()=>{const q1=o.itens.every(i=>num(i.qtd)<=1);return`<table class="tb"><thead><tr><th>Ambiente</th><th>Descrição</th>${q1?'':'<th>Qtd.</th>'}<th>Valor</th></tr></thead><tbody>${o.itens.filter(i=>i.amb||i.desc).map(i=>`<tr><td><b>${esc(i.amb)}</b></td><td>${descHtml(i.desc)}</td>${q1?'':`<td>${esc(i.qtd)}</td>`}<td>${R(num(i.qtd)*num(i.val))}</td></tr>`).join('')}</tbody></table>`})()}
   <div class="tt"><span>Total</span><b>${R(tot)}</b></div>
   <div class="cols"><div>${o.materiais.length?`<b>Materiais</b><ul style="margin:2mm 0 0;padding-left:5mm">${o.materiais.map(m=>`<li>${esc(m)}</li>`).join('')}</ul>`:''}</div>
   <div><b>Pagamento</b><p style="margin:2mm 0 0">${[condAuto(o),o.cond].filter(Boolean).map(esc).join('<br>')||'a combinar'}${o.pagamento.length?`<br><span class="mut">Aceitamos ${esc(o.pagamento.join(', '))}</span>`:''}</p>${val?`<p style="margin:3mm 0 0"><b>Validade</b><br>até ${fd(val)}</p>`:''}</div></div>
@@ -1176,7 +1178,7 @@ function docProposta(o,mandar){
 /* contrato: o mesmo texto (Ajustes) em dois jeitos. bonito = para mandar ao cliente que não está na marcenaria */
 function contratoValores(o,dia){
  const c=cli(o.clienteId),cf=S.cfg,ob=S.obras.find(b=>b.id===o.obraId);
- return {cliente:c.nome,cpf_cliente:c.doc||'____________________',telefone_cliente:c.tel||'____________________',endereco_cliente:c.end||'____________________',numero:o.num,data_orcamento:fd(o.data),itens:o.itens.filter(i=>i.amb||i.desc).map(i=>`- ${(i.amb||'Item').toUpperCase()}: ${i.desc||''}${num(i.qtd)>1?' ('+i.qtd+' un.)':''}`).join('\n'),materiais:o.materiais.length?o.materiais.map(m=>'• '+m).join('\n'):'• Conforme combinado',total:R(totOrc(o)),pagamento:(condTodo(o)||'a combinar').replace(/\.\s*$/,''),condicoes:o.pagamento.length?'Formas aceitas: '+o.pagamento.join(', ')+'.':'',entrega:ob&&ob.entrega?fd(ob.entrega):'a combinar',empresa:(cf.empresa||'').toUpperCase(),cnpj_empresa:cf.cnpj||'____________________',endereco_empresa:cf.end,telefone_empresa:cf.tel,cidade:cf.cidade,hoje:fext(dia||TODAY)};
+ return {cliente:c.nome,cpf_cliente:c.doc||'____________________',telefone_cliente:c.tel||'____________________',endereco_cliente:c.end||'____________________',numero:o.num,data_orcamento:fd(o.data),itens:o.itens.filter(i=>i.amb||i.desc).map(i=>{const ts=topicos(i.desc),un=num(i.qtd)>1?' ('+i.qtd+' un.)':'';return ts.length>1?`- ${(i.amb||'Item').toUpperCase()}:${un}\n`+ts.map(x=>'• '+x).join('\n'):`- ${(i.amb||'Item').toUpperCase()}: ${ts[0]||''}${un}`}).join('\n'),materiais:o.materiais.length?o.materiais.map(m=>'• '+m).join('\n'):'• Conforme combinado',total:R(totOrc(o)),pagamento:(condTodo(o)||'a combinar').replace(/\.\s*$/,''),condicoes:o.pagamento.length?'Formas aceitas: '+o.pagamento.join(', ')+'.':'',entrega:ob&&ob.entrega?fd(ob.entrega):'a combinar',empresa:(cf.empresa||'').toUpperCase(),cnpj_empresa:cf.cnpj||'____________________',endereco_empresa:cf.end,telefone_empresa:cf.tel,cidade:cf.cidade,hoje:fext(dia||TODAY)};
 }
 /* texto do contrato em blocos (um por linha), já com negrito e títulos */
 function contratoBlocos(o,bonito,dia){
@@ -1184,19 +1186,21 @@ function contratoBlocos(o,bonito,dia){
  const linhas=S.cfg.contrato.replace(/\{(\w+)\}/g,(m,k)=>k in v?v[k]:m).split('\n');
  const tit=(linhas.shift()||'').trim();
  const neg=t=>t.replace(/\b(CONTRATADO|CONTRATANTE|CONTRATADA)\b/g,'<b>$1</b>');
- const out=[];let ul=null;
+ const out=[];let ul=null,itb=null;
  for(let l of linhas){l=l.trim();if(!l){ul=null;continue}
   const e=esc(l);
-  if(/^[•·]\s*/.test(l)){if(!ul){ul=[];out.push({ul})}ul.push(esc(l.replace(/^[•·]\s*/,'')));continue}
-  ul=null;
+  if(/^[•·]\s*/.test(l)){const x=esc(l.replace(/^[•·]\s*/,''));if(itb){itb.lis.push(x);continue}if(!ul){ul=[];out.push({ul})}ul.push(x);continue}
+  ul=null;itb=null;
   let m;
+  if((m=l.match(/^-\s*([^:]{1,60}):\s*(\(\d+ un\.\))?\s*$/))){itb={n:m[1],u:m[2]||'',lis:[]};out.push({itb});continue}
   if((m=l.match(/^-\s*([^:]{1,60}):\s*(.*)$/)))out.push({h:bonito?`<p class="it"><b>${esc(m[1].charAt(0)+m[1].slice(1).toLowerCase())}</b><span>${esc(m[2])}</span></p>`:`<p class="it"><b>${esc(m[1])}:</b> <i>${esc(m[2])}</i></p>`});
   else if(!/[a-zà-ú]/.test(l)&&l.length<70&&!/^\(/.test(l)&&!/\?/.test(l))out.push({h:`<h3>${bonito?esc(l.replace(/:$/,'').charAt(0)+l.replace(/:$/,'').slice(1).toLowerCase()):e}</h3>`});
   else if(/^Contratad[oa]:|^Contratante:|^Endereço:|^Contato:/.test(l))out.push({h:'<p>'+e.replace(/(^|\s)(Contratad[oa]|Contratante|Endereço|Contato|CNPJ|CPF|CEP):/g,'$1<b>$2:</b>')+'</p>'});
   else if(bonito&&/^Cláusula 9°/.test(l)&&l.includes(v.total))out.push({h:`<p>${neg(e.replace(esc(v.total),'').replace(/\s*\.?\s*$/,'')).replace(/^(Cláusula \d+°\.)/,'<b>$1</b>')}:</p><div class="vl"><span>Valor total</span><b>${esc(v.total)}</b></div>`});
   else out.push({h:'<p>'+neg(e.replace(/^(Cláusula \d+°\.|Parágrafo único\.|Obs\.|OBSERVAÇÃO:)/,'<b>$1</b>'))+'</p>'});
  }
- return {tit,blocos:out.map(b=>b.ul?`<ul>${b.ul.map(x=>`<li>${x}</li>`).join('')}</ul>`:b.h)};
+ const itH=({n,u,lis})=>bonito?`<p class="it"><b>${esc(n.charAt(0)+n.slice(1).toLowerCase())}${u?' '+esc(u):''}</b><span>${lis.join('<br>')}</span></p>`:`<p class="it"><b>${esc(n)}:</b>${u?' '+esc(u):''}${lis.length?'<br><i>'+lis.map(x=>'• '+x).join('<br>')+'</i>':''}</p>`;
+ return {tit,blocos:out.map(b=>b.ul?`<ul>${b.ul.map(x=>`<li>${x}</li>`).join('')}</ul>`:b.itb?itH(b.itb):b.h)};
 }
 /* distribui os blocos em folhas A4 de verdade (impressão e PDF saem iguais) */
 function paginar(fila,nova){
@@ -1211,7 +1215,7 @@ const fotoTag=(g,cls)=>g.startsWith('img/')?`<img${cls?` class="${cls}"`:''} src
 const fmtDoc=d=>{d=String(d||'').replace(/\D/g,'');return d.length===11?d.replace(/(\d{3})(\d{3})(\d{3})(\d{2})/,'$1.$2.$3-$4'):d.length===14?d.replace(/(\d{2})(\d{3})(\d{3})(\d{4})(\d{2})/,'$1.$2.$3/$4-$5'):d};
 const quandoLocal=iso=>{const t=Date.parse(iso);return isNaN(t)?String(iso||''):new Date(t-new Date().getTimezoneOffset()*6e4).toISOString()};
 const carimbo=a=>a&&a.remoto?`<small class="crb">Assinado eletronicamente pelo link em ${fd(a.quando.slice(0,10))} às ${a.quando.slice(11,16)}${a.cpf?` · CPF ${esc(fmtDoc(a.cpf))}`:a.cpfFim?` · CPF terminado em ${esc(a.cpfFim)}`:''}${a.ip?` · IP ${esc(a.ip)}`:''}${a.hash?` · código ${esc(a.hash.slice(0,12).toUpperCase())}`:''}</small>`:'';
-const limpaHtml=h=>{const t=document.createElement('template');t.innerHTML=String(h||'');const ok={P:1,B:1,I:1,H3:1,UL:1,LI:1,DIV:1,SPAN:1};
+const limpaHtml=h=>{const t=document.createElement('template');t.innerHTML=String(h||'');const ok={P:1,B:1,I:1,H3:1,UL:1,LI:1,DIV:1,SPAN:1,BR:1};
  const anda=n=>[...n.childNodes].forEach(x=>{if(x.nodeType===1){if(!ok[x.tagName]){x.replaceWith(document.createTextNode(x.textContent));return}[...x.attributes].forEach(a=>{if(a.name!=='class')x.removeAttribute(a.name)});anda(x)}else if(x.nodeType!==3)x.remove()});
  anda(t.content);const d=document.createElement('div');d.appendChild(t.content);return d.innerHTML};
 function contratoSnap(o,dia,publico){
@@ -1409,7 +1413,7 @@ const A={
    <label class="f">Data da entrada<input type="date" name="dent" value="${TODAY}"></label>
    <label class="f">Restante em quantas vezes <small>0 = na entrega</small><input type="number" name="n" value="${np}" min="0" max="36"></label>
    <label class="f">Primeira parcela<input type="date" name="d1" value="${addM(TODAY,1)}"></label>
-   <label class="f">Previsão de entrega (sai no contrato)<input type="date" name="entr" value="${esc(obA&&obA.entrega||'')}"></label></div>
+   <label class="f">Previsão de entrega (só pra vocês, não sai no contrato)<input type="date" name="entr" value="${esc(obA&&obA.entrega||'')}"></label></div>
    <p class="cprev" id="aprev" style="grid-column:1/-1;margin:0"></p>
    <label class="f">Mais alguma condição (sai na proposta e no contrato)<input type="text" name="cond" value="${esc(o.cond)}" placeholder="Ex.: restante pago na entrega dos móveis"></label>
    <div class="cks"><label><input type="checkbox" name="pago">Já recebi a entrada</label></div>
@@ -1502,6 +1506,8 @@ const F={
 const enviar=async f=>{const h=F[f.dataset.f];if(h)await h(new FormData(f),f)};
 document.addEventListener('submit',e=>{e.preventDefault();if(e.target.dataset.f)enviar(e.target)});
 document.addEventListener('click',e=>{const b=e.target.closest('button');if(b&&b.form&&b.form.dataset.f&&(b.type==='submit')&&!b.dataset.a){e.preventDefault();if(b.form.dataset.f==='orc'||b.form.reportValidity())enviar(b.form)}},true);
+/* descrição do serviço: cada Enter vira um tópico novo */
+document.addEventListener('keydown',e=>{if(e.key!=='Enter'||e.shiftKey||e.isComposing||!e.target.matches('textarea[name=desc]'))return;e.preventDefault();const t=e.target;let v=t.value,a=t.selectionStart,b=t.selectionEnd;if(v.trim()&&!/^[•·]/.test(v)){v='• '+v;a+=2;b+=2}t.value=v.slice(0,a)+'\n• '+v.slice(b);t.selectionStart=t.selectionEnd=a+3;t.dispatchEvent(new Event('input',{bubbles:true}))});
 document.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.isComposing&&e.target.matches('form[data-f] input:not([type=checkbox]):not([type=radio])')){e.preventDefault();const f=e.target.form;if(f.dataset.f==='orc'){if(e.target.name==='titulo')enviar(f);return}if(f.reportValidity())enviar(f)}
  if(e.key==='Tab'&&$('#ov').classList.contains('on')){const fs=$$('#box button:not([disabled]),#box input,#box select,#box textarea,#box a[href]').filter(x=>x.offsetParent);if(fs.length){const a=fs[0],z=fs[fs.length-1];if(e.shiftKey&&document.activeElement===a){e.preventDefault();z.focus()}else if(!e.shiftKey&&document.activeElement===z){e.preventDefault();a.focus()}}}if(e.key==='Escape'){if($('#doc').classList.contains('on'))A.docFechar();else if($('#ov').classList.contains('on'))fechar()}});
 document.addEventListener('click',e=>{
