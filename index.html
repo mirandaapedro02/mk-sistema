@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-BX+i3qCxbaHws9887wMmhzhJ/7o6I2dvZNBJ75vUQ4A='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self' blob: data:; connect-src 'self' data: blob: https://gtwxkyudwrmmynelifcc.supabase.co https://mk-arquivos.mk-arquivos.workers.dev; worker-src 'self' blob:; manifest-src 'self'; frame-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-XUqH0r3FQWe9MkLVYR/GBKwbj3X8bQ33L2lJL+J83Qc='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self' blob: data:; connect-src 'self' data: blob: https://gtwxkyudwrmmynelifcc.supabase.co https://mk-arquivos.mk-arquivos.workers.dev; worker-src 'self' blob:; manifest-src 'self'; frame-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
 <meta name="robots" content="noindex,nofollow">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>MK · Gestão</title>
@@ -806,8 +806,9 @@ VIEWS.obras=()=>{
  <div class="list">${l.map(linhaObra).join('')||'<p class="empty">Nenhuma obra aqui</p>'}</div>`};
 };
 
+const eqOculta=o=>!gestor()&&['orcamento','aprovado','apresentacao'].includes(o.etapa); // a equipe só vê a obra a partir de Em produção
 DET.obra=id=>{
- const o=S.obras.find(x=>x.id===id);if(!o)return null;const c=cli(o.clienteId);
+ const o=S.obras.find(x=>x.id===id);if(!o||eqOculta(o))return null;const c=cli(o.clienteId);
  const orc=S.orcs.filter(x=>x.obraId===o.id).pop();const fs=fotosDe(c.id);
  const idx=ETAPAS.findIndex(([k])=>k===o.etapa);
  return{t:esc(c.nome),back:['#obras','Obras'],sub:`${esc(o.ambiente)} · ${ENOME[o.etapa]}`,tools:`${c.tel?`<a class="btn zap" href="${wa(c.tel)}" target="_blank" rel="noopener">${icon('zap')} WhatsApp</a>`:''}${gestor()?`<button class="btn" data-a="obraEd" data-id="${o.id}">Editar</button>`:''}`,h:`
@@ -840,7 +841,7 @@ VIEWS.clientes=()=>{
 
 DET.cliente=id=>{
  const c=S.clientes.find(x=>x.id===id);if(!c)return null;
- const ob=S.obras.filter(o=>o.clienteId===c.id&&o.etapa!=='perdido');const os=S.orcs.filter(o=>o.clienteId===c.id);const fs=fotosDe(c.id);
+ const ob=S.obras.filter(o=>o.clienteId===c.id&&o.etapa!=='perdido'&&!eqOculta(o));const os=S.orcs.filter(o=>o.clienteId===c.id);const fs=fotosDe(c.id);
  const an=proxAniv(c);
  return{t:esc(c.nome),back:gestor()?['#clientes','Clientes']:['#obras','Obras'],sub:'Pasta do cliente',tools:`${c.tel?`<a class="btn zap" href="${wa(c.tel)}" target="_blank" rel="noopener">${icon('zap')} WhatsApp</a>`:''}${gestor()?`<button class="btn" data-a="cliEd" data-id="${c.id}">Editar</button>`:''}`,h:`
  <div class="g21"><div class="stack">
@@ -1355,7 +1356,7 @@ const A={
  filt:()=>{st.filt=true;render()},
  setupNao:()=>{try{localStorage.setItem(KEY+'-setup','1')}catch(x){}render()},
  enviou:()=>{const p=st.pdf;const o=p&&S.orcs.find(x=>x.id===p.oid);if(o&&o.status!=='aprovado'){o.enviado=TODAY;save()}},
- etapa:(id,el)=>{const o=S.obras.find(x=>x.id===id);const v=el.dataset.v;if(o.etapa===v)return;const i0=ETAPAS.findIndex(([k])=>k===o.etapa),i1=ETAPAS.findIndex(([k])=>k===v);if(!gestor()&&i1<i0){toast('Avançou por engano? Peça ao escritório para voltar a etapa.');return}if(!gestor()&&i1!==i0+1)return;const nm=esc(prim(cli(o.clienteId).nome));const pend=(o.notas||[]).filter(n=>!n.feito);
+ etapa:(id,el)=>{const o=S.obras.find(x=>x.id===id);const v=el.dataset.v;if(!o||o.etapa===v||eqOculta(o))return;const i0=ETAPAS.findIndex(([k])=>k===o.etapa),i1=ETAPAS.findIndex(([k])=>k===v);if(!gestor()&&i1<i0){toast('Avançou por engano? Peça ao escritório para voltar a etapa.');return}if(!gestor()&&i1!==i0+1)return;const nm=esc(prim(cli(o.clienteId).nome));const pend=(o.notas||[]).filter(n=>!n.feito);
   const faz=()=>{const ant={etapa:o.etapa,entrega:o.entrega,etPor:o.etPor,entregueEm:o.entregueEm};if(v==='entregue')o.entregueEm=TODAY;o.etapa=v;if(!gestor())o.etPor={nome:me.nome,dia:TODAY,v};save();render();const falta=v==='entregue'&&gestor()?finDe(o.id,o.clienteId).filter(f=>!f.pago).reduce((a,f)=>a+f.valor,0):0;toast(`${prim(cli(o.clienteId).nome)}: ${ENOME[v]}${falta?'. Falta receber '+R(falta):''}`,()=>{Object.assign(o,ant);save();render()})};
   if(!gestor()&&v==='entregue')return ask(`Obra de ${nm} entregue?`,pend.length?`Ainda tem ${pend.length} pendência${pend.length>1?'s':''} em aberto: ${pend.map(n=>esc(n.t)).join('; ')}. Entregar assim?`:'O escritório vê o aviso na tela de Obras.',faz,'Sim, entreguei');
   if(gestor()&&(i1>i0+1||i1<i0))return ask(i1<i0?`Voltar para ${ENOME[v]}?`:`Pular para ${ENOME[v]}?`,i1<i0?`A obra de ${nm} volta para uma etapa anterior.`:`A obra de ${nm} pula ${i1-i0-1} etapa${i1-i0-1>1?'s':''}.`,faz,i1<i0?'Voltar':'Pular');
