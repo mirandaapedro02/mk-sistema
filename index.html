@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-drWbdKFmYBaQt/oUCtKxx4EM3TMkKCkf9fhNXpQ2q/Q='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self' blob: data:; connect-src 'self' data: blob: https://gtwxkyudwrmmynelifcc.supabase.co https://mk-arquivos.mk-arquivos.workers.dev; worker-src 'self' blob:; manifest-src 'self'; frame-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-lA4iuqe7aIoSlrZEZgKjPIXK14+NDBUqtx94htFYU4Q='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self' blob: data:; connect-src 'self' data: blob: https://gtwxkyudwrmmynelifcc.supabase.co https://mk-arquivos.mk-arquivos.workers.dev; worker-src 'self' blob:; manifest-src 'self'; frame-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
 <meta name="robots" content="noindex,nofollow">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>MK · Gestão</title>
@@ -866,9 +866,9 @@ VIEWS.orcamentos=()=>{
  const l=S.orcs.filter(o=>(st.os==='todos'||o.status===st.os)&&(!q||norm(cli(o.clienteId).nome+' '+o.titulo+' '+o.num).includes(q))).sort((a,b)=>a.data<b.data?1:-1);
  const cnt=k=>S.orcs.filter(o=>k==='todos'||o.status===k).length;
  const semAss=P().telas.includes('ajustes')&&!S.cfg.assin&&!localStorage.getItem(KEY+'-setup');
- const parados=S.orcs.filter(o=>o.status==='aguardando'&&o.enviado&&dias(o.enviado,TODAY)>=5);
+ const parados=S.orcs.filter(o=>o.status==='aguardando'&&o.enviado&&dias(o.enviado,TODAY)>=5&&dias(o.enviado,TODAY)<=30);
  return{t:'Orçamentos',sub:'Monte, mande e acompanhe a aprovação',tools:'<a class="btn w" href="#orc/novo">+ Novo orçamento</a>',h:`
- <div class="bar"><div class="chips">${[['aguardando','Aguardando aprovação'],['aprovado','Aprovados'],['recusado','Recusados'],['todos','Todos']].map(([k,n])=>`<button class="chip ${st.os===k?'on':''}" data-a="os" data-id="${k}" aria-pressed="${st.os===k}">${n}<b>${cnt(k)}</b></button>`).join('')}</div><span class="sp"></span><input type="search" id="oq" placeholder="Buscar cliente ou número" value="${esc(st.oq)}" aria-label="Buscar orçamento"></div>
+ <div class="bar"><div class="chips">${[['aguardando','Aguardando aprovação'],['aprovado','Aprovados'],['todos','Todos']].map(([k,n])=>`<button class="chip ${st.os===k?'on':''}" data-a="os" data-id="${k}" aria-pressed="${st.os===k}">${n}<b>${cnt(k)}</b></button>`).join('')}</div><span class="sp"></span><input type="search" id="oq" placeholder="Buscar cliente ou número" value="${esc(st.oq)}" aria-label="Buscar orçamento"></div>
  ${semAss?`<div class="aviso"><span><b>Ligue a assinatura da MK em Ajustes:</b> o carimbo sai pronto em toda proposta e contrato.</span><span style="display:flex;gap:6px;flex-shrink:0"><a class="btn s" href="#ajustes">Assinar</a><button class="btn s g" data-a="setupNao">Agora não</button></span></div>`:''}
  ${parados.length?`<div class="aviso"><span><b>Sem resposta há mais de 5 dias:</b> ${parados.map(o=>`<a href="#orc/${o.id}">${esc(prim(cli(o.clienteId).nome))}</a>`).join(', ')}. Vale chamar de novo.</span></div>`:''}
  <div class="list">${l.map(o=>`<a class="row" href="#orc/${o.id}"><div><b>${esc(cli(o.clienteId).nome)}</b><small>${esc(o.num)} · ${esc(o.titulo)}${o.status==='aguardando'?segue(o):''}</small></div><small>${fd(o.data)}</small><div><span class="pill s-${o.status}">${OST[o.status]}</span></div><b style="font-size:15px">${R(totOrc(o))}</b><span class="go">›</span></a>`).join('')||'<p class="empty">Nenhum orçamento aqui</p>'}</div>`};
@@ -920,10 +920,10 @@ DET.orc=(id,qs)=>{
    ${o.assin?`<div class="assin"><img src="${o.assin.img}" alt="Assinatura de ${esc(o.assin.nome)}"><div><b>${esc(o.assin.nome)}</b><br><small class="mut">Assinado em ${fd(o.assin.quando.slice(0,10))} às ${o.assin.quando.slice(11,16)}</small></div><span class="sp" style="flex:1"></span>${bloq?'':`<button type="button" class="btn g s" data-a="assinDel" data-id="${o.id}">Refazer</button>`}</div>`:'<p class="mut" style="margin:0">Por enquanto o cliente assina com o dedo aqui no aparelho, na hora da visita. A assinatura entra na proposta e no contrato.</p>'}</div>`:''}
   ${bloq?'':`<div class="bar sbar">
    ${o.id?'':'<button class="btn p" type="submit">Salvar</button>'}
-   ${o.id&&o.status==='aguardando'?`<button type="button" class="btn w" data-a="aprovar" data-id="${o.id}">Cliente aprovou</button><button type="button" class="btn g bad" data-a="recusar" data-id="${o.id}">Não fechou</button>`:''}
+   ${o.id&&o.status==='aguardando'?`<button type="button" class="btn w" data-a="aprovar" data-id="${o.id}">Cliente aprovou</button>`:''}
    ${o.id&&o.status==='recusado'?`<button type="button" class="btn" data-a="reabrir" data-id="${o.id}">Reabrir</button>`:''}
   </div>`}
-  ${o.id?`<div class="acts fim"><button type="button" class="btn g s" data-a="duplicar" data-id="${o.id}">Usar como modelo</button>${bloq?'':`<button type="button" class="btn g bad s" data-a="orcDel" data-id="${o.id}">Apagar orçamento</button>`}</div>`:''}
+  ${o.id?`<div class="acts fim"><button type="button" class="btn g s" data-a="duplicar" data-id="${o.id}">Usar como modelo</button></div>`:''}
  </form>`};
 };
 const tituloAuto=o=>o.titulo||o.itens.map(i=>i.amb).filter(Boolean).join(' e ')||'Orçamento';
@@ -1414,7 +1414,6 @@ const A={
    <label class="f">Mais alguma condição (sai na proposta e no contrato)<input type="text" name="cond" value="${esc(o.cond)}" placeholder="Ex.: restante pago na entrega dos móveis"></label>
    <div class="cks"><label><input type="checkbox" name="pago">Já recebi a entrada</label></div>
    <div class="acts"><button class="btn w" type="submit">Confirmar aprovação</button></div></form>`);aprevAtu()},
- recusar:id=>ask('Marcar que não fechou?','O orçamento vai para Recusados e a obra sai da lista. Dá para reabrir depois.',()=>{const o=S.orcs.find(x=>x.id===id);o.status='recusado';const b=S.obras.find(x=>x.id===o.obraId);if(b)b.etapa='perdido';save();render()},'Não fechou'),
  reabrir:id=>{const o=S.orcs.find(x=>x.id===id);o.status='aguardando';const b=S.obras.find(x=>x.id===o.obraId);if(b)b.etapa='orcamento';save();render()},
  orcDel:id=>ask('Apagar este orçamento?','Ele some da lista junto com a obra de orçamento.',()=>{const o=S.orcs.find(x=>x.id===id);S.orcs=S.orcs.filter(x=>x.id!==id);S.obras=S.obras.filter(b=>!(b.id===o.obraId&&['orcamento','perdido'].includes(b.etapa)));save();go('#orcamentos');toast('Orçamento apagado')},'Apagar'),
  pago:id=>{const f=S.fin.find(x=>x.id===id);f.pago=!f.pago;save();render();toast(f.pago?(f.tipo==='r'?'Marcado como recebido':'Marcado como pago'):'Voltou para em aberto',()=>{f.pago=!f.pago;save();render()})},
