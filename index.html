@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-XUqH0r3FQWe9MkLVYR/GBKwbj3X8bQ33L2lJL+J83Qc='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self' blob: data:; connect-src 'self' data: blob: https://gtwxkyudwrmmynelifcc.supabase.co https://mk-arquivos.mk-arquivos.workers.dev; worker-src 'self' blob:; manifest-src 'self'; frame-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-ym3rTNW2WZADCQWFODov4B7O1OnfMB0qsjSrh1YmKU4='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self' blob: data:; connect-src 'self' data: blob: https://gtwxkyudwrmmynelifcc.supabase.co https://mk-arquivos.mk-arquivos.workers.dev; worker-src 'self' blob:; manifest-src 'self'; frame-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
 <meta name="robots" content="noindex,nofollow">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>MK · Gestão</title>
@@ -1077,7 +1077,7 @@ const cliForm=c=>`<h2>${c?'Editar cliente':'Novo cliente'}</h2><form data-f="cli
  <label class="f">Data de nascimento (para o lembrete de aniversário)<input type="date" name="nasc" value="${esc(c?c.nasc:'')}"></label>
  <div class="cks"><label><input type="checkbox" name="pj" ${c&&c.pj?'checked':''}> É empresa (fica fora do Dia das Mães e dos Pais)</label></div>
  <label class="f">Observação<textarea name="obs" rows="2">${esc(c?c.obs:'')}</textarea></label>
- <div class="acts"><button class="btn p" type="submit">Salvar</button>${c&&!S.obras.some(o=>o.clienteId===c.id)&&!S.orcs.some(o=>o.clienteId===c.id)?`<button type="button" class="btn g bad" data-a="cliDel" data-id="${c.id}">Apagar cliente</button>`:''}</div></form>`;
+ <div class="acts"><button class="btn p" type="submit">Salvar</button>${c?`<button type="button" class="btn g bad" data-a="cliDel" data-id="${c.id}">Apagar cliente</button>`:''}</div></form>`;
 
 function fotoModal(){
  const f=S.fotos.find(x=>x.id===st.fv.id);if(!f)return fechar();
@@ -1384,8 +1384,9 @@ const A={
   <div class="acts"><button class="btn p" type="submit">Salvar</button></div></form>`)},
  cliNovo:id=>{st.cliDe=id||'';modal(cliForm(null))},
  cliEd:id=>modal(cliForm(S.clientes.find(c=>c.id===id))),
- cliDel:id=>ask('Apagar este cliente?',NV?'O cadastro e as fotos dele saem do app, em todos os aparelhos. Não dá para desfazer.':'O cadastro e as fotos dele saem deste aparelho. Não dá para desfazer.',()=>A.cliDelOk(id),'Apagar'),
- cliDelOk:id=>{S.clientes=S.clientes.filter(c=>c.id!==id);S.fotos.filter(f=>f.clienteId===id).forEach(f=>{IDB.del(f.id).catch(()=>{});nvFotoDel(f.id)});S.fotos=S.fotos.filter(f=>f.clienteId!==id);save();fechar();go('#clientes');toast('Cliente apagado')},
+ cliDel:id=>{const n=(a,s,p)=>a.length?a.length+' '+(a.length>1?p:s):'';const junto=[n(S.orcs.filter(o=>o.clienteId===id),'orçamento','orçamentos'),n(S.obras.filter(o=>o.clienteId===id),'obra','obras'),n(S.fin.filter(f=>f.clienteId===id),'lançamento do financeiro','lançamentos do financeiro')].filter(Boolean);
+  ask('Apagar este cliente?',`O cadastro${junto.length?', '+junto.join(', '):''} e as fotos dele saem ${NV?'do app, em todos os aparelhos':'deste aparelho'}. Não dá para desfazer.`,()=>A.cliDelOk(id),'Apagar')},
+ cliDelOk:id=>{S.clientes=S.clientes.filter(c=>c.id!==id);S.orcs=S.orcs.filter(o=>o.clienteId!==id);S.obras=S.obras.filter(o=>o.clienteId!==id);S.fin=S.fin.filter(f=>f.clienteId!==id);S.fotos.filter(f=>f.clienteId===id).forEach(f=>{IDB.del(f.id).catch(()=>{});nvFotoDel(f.id)});S.fotos=S.fotos.filter(f=>f.clienteId!==id);save();fechar();go('#clientes');toast('Cliente apagado')},
  foto:id=>{st.fotoCli=id;$('#arq').value='';$('#arq').click()},
  verFoto:id=>{st.fv={id,add:false,pt:null};fotoModal()},
  mkModo:()=>{st.fv.add=!st.fv.add;fotoModal()},
